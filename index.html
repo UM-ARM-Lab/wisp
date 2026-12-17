@@ -736,7 +736,7 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </ul>
 <h3>Weight-Space Programming: The Policy Is the Interface</h3>
 <blockquote>
-<p><strong>What if the agent directly outputs the neural network policy itself?</strong></p>
+<p><strong>What if the agent directly outputs the neural network policy?</strong></p>
 </blockquote>
 <p>In WISP, the agent designs a compact neural network from scratch and writes its weights directly. Editing the weights of a large pretrained policy is generally difficult—millions of entangled, opaque parameters make the physical effect of local weight changes hard to predict. Synthesizing a <strong>small network from scratch</strong> sidesteps this bottleneck: because the agent chooses the architecture itself, it knows what each input, internal state, and weight matrix represents.</p>
 <p>This makes the policy itself a transparent interface. The agent encodes smooth, coupled sensor-to-joint reflexes that run locally at 20 Hz on a CPU, then inspects videos and sensor traces between rollouts to revise the weights directly—without gradients, reward functions, or demonstrations.</p>
