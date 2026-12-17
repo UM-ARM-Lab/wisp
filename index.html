@@ -640,24 +640,6 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </figure>
 <p>Watch the gap between the white nut and the black base. Over the same 9.8 seconds, the four-finger policy moves the nut farther down the bolt.</p>
 <h3 id="simulation-results">Simulation results</h3>
-<div class="sim-replays" role="group" aria-label="Selected simulation rollouts">
-  <figure>
-    <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="1920" height="480" poster="media/simulation/tennis.jpg?v=228" src="media/simulation/tennis.mp4?v=228"></video>
-  </figure>
-  <figure>
-    <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="1920" height="480" poster="media/simulation/nut.jpg" src="media/simulation/nut.mp4"></video>
-  </figure>
-  <figure>
-    <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="1920" height="480" poster="media/simulation/screwdriver.jpg" src="media/simulation/screwdriver.mp4"></video>
-  </figure>
-  <figure>
-    <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each push</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg" src="media/simulation/perturbation.mp4"></video>
-  </figure>
-</div>
 <p>How many rollouts does it take to develop a policy? Across three simulated tasks, WISP used <strong>at most 32 rollouts</strong>. Proximal policy optimization (PPO) <a href="#ref-2">[2]</a> used <strong>20,480 to 275,594</strong>. Their success rates were within <strong>2.5 percentage points</strong> on all three tasks.</p>
 <p>We also tested <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, our code-as-policy baseline <a href="#ref-4">[4]</a>. Its coding agent revises a controller program after each rollout. WISP revises a neural network’s architecture and weights. Both methods used ChatGPT Astra 6.3 with the same observations and a budget of up to 32 rollouts. The agent could stop early.</p>
 <figure class="chart inset">
@@ -703,6 +685,24 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
       </details>
     </figure>
 <p>For each method and condition, we ran 10 independent sessions and tested each final policy on the same 16 unseen starting positions. In perturbed runs, we poked the ball twice at random times from 4 to 16 s. Each changed the ball’s lateral velocity by 1 m/s. Success required holding the ball for 20 s and turning it at least 3.14 rad.</p>
+<div class="sim-replays" role="group" aria-label="Selected simulation rollouts">
+  <figure>
+    <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="1920" height="480" poster="media/simulation/tennis.jpg?v=228" src="media/simulation/tennis.mp4?v=228"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="1920" height="480" poster="media/simulation/nut.jpg" src="media/simulation/nut.mp4"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="1920" height="480" poster="media/simulation/screwdriver.jpg" src="media/simulation/screwdriver.mp4"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each push</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg" src="media/simulation/perturbation.mp4"></video>
+  </figure>
+</div>
 </div></section>
 <section id="paradigm" class="section"><div class="copy-col"><div class="heading"><h2>A New Paradigm for Agentic Robotics</h2></div><p>Turning a screwdriver with a four-fingered hand leaves little margin for delay: the fingers must keep the shaft aligned while alternating contact to twist and re-grasp the handle. If a finger releases a fraction of a second too early or pushes off-axis, the screwdriver tilts or slips. Frontier VLM agents can reason about these physical interactions and diagnose <em>why</em> a rollout failed, yet querying them takes seconds—far too slow for the 20 Hz (every 50 ms) closed-loop feedback our 16-DoF hand uses.</p>
 <blockquote>
