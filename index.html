@@ -45,10 +45,10 @@ button { background:none; border:0; padding:0 }
 .credit p { display:flex; flex-wrap:wrap; justify-content:center; gap:3px 22px; text-wrap:balance }
 .authors sup:first-of-type,.credit sup { font-size:.7em }
 .credit strong { font-weight:500 }
-.resources,.resources button,.expand,.toggle,.dialog-bar,.jump,.chart figcaption { display:flex; align-items:center }
-.resources { justify-content:center; gap:10px; margin:20px auto 0 }
-.resources button { height:36px; gap:6px; justify-content:center; padding:0 15px; border-radius:99px; font-size:14px; font-weight:500; line-height:1; white-space:nowrap; border:1px solid #d2d2d7; color:var(--ink); background:#fff }
-.resources button:first-child { color:#fff; background:var(--blue); border-color:var(--blue) }
+.resources,.resources :is(a,button),.expand,.toggle,.dialog-bar,.jump,.chart figcaption { display:flex; align-items:center }
+.resources { flex-wrap:wrap; justify-content:center; gap:10px; margin:20px auto 0 }
+.resources :is(a,button) { height:36px; gap:6px; justify-content:center; padding:0 15px; border-radius:99px; font-size:14px; font-weight:500; line-height:1; white-space:nowrap; border:1px solid #d2d2d7; color:var(--ink); background:#fff }
+.resources a:first-child { color:#fff; background:var(--blue); border-color:var(--blue) }
 .resources button:disabled { opacity:1; cursor:default; -webkit-text-fill-color:currentColor }
 .resources svg { width:15px }
 #demos { padding-top:clamp(18px,2.6vh,30px) }
@@ -302,7 +302,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
  .roles { margin-top:7px; font-size:13px }
  .credit { margin-top:6px; font-size:clamp(13px,3.65vw,15px) }
  .resources { margin:18px auto 0; gap:8px }
- .resources button { padding:0 11px; gap:5px; height:32px; font-size:12px }
+ .resources :is(a,button) { padding:0 11px; gap:5px; height:32px; font-size:12px }
  .resources svg { width:13px }
  #demos { padding-top:18px }
  .demo-notes { font-size:14px; text-wrap:balance }
@@ -343,7 +343,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 }
 @media (max-width:375px) {
  .project-name { font-size:42px }
- .resources button { font-size:11px; padding:0 8px; gap:4px }
+ .resources :is(a,button) { font-size:11px; padding:0 8px; gap:4px }
  .demo figcaption { font-size:14px }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -381,7 +381,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
   <p class="authors" aria-label="Authors"><span><a href="https://wzzzzq.github.io">Ziqian Wang</a><sup>1</sup><sup>&#42;</sup></span><span><a href="https://william-hywu.github.io">Haoyang Wu</a><sup>1</sup><sup>&#42;</sup></span><span><a href="https://fanyangr.github.io">Fan Yang</a><sup>1</sup><sup>&#42;</sup></span><span><a href="https://berenson.robotics.umich.edu">Dmitry Berenson</a><sup>1,2</sup></span></p>
   <p class="roles"><sup>&#42;</sup> Equal contribution</p>
   <div class="credit"><p><strong><sup>1</sup> <a href="https://arm.robotics.umich.edu/">ARM Lab, Robotics Department, University of Michigan</a></strong> <strong><sup>2</sup> Samsung Research America</strong></p></div>
-  <div class="resources"><button type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8M8 16h6"/></svg>arXiv · Coming soon</button><button type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code · Coming soon</button></div>
+  <div class="resources"><a href="WISP.pdf">Paper (PDF)</a><button type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8M8 16h6"/></svg>arXiv · Coming soon</button><button type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code · Coming soon</button></div>
 </header>
 <section id="demos" class="wide" aria-label="Robot hand videos">
   <template id="pause-icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg></template>
