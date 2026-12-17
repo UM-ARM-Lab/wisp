@@ -238,7 +238,10 @@ tbody tr:last-child :is(td,th) { border:0 }
 .hardware td:not(:first-child) { white-space:nowrap }
 .success { font-weight:600; color:var(--blue) }
 a[href^="#ref-"] { white-space:nowrap; font-weight:500; font-size:.85em; vertical-align:.12em }
-#acknowledgments { border-top:1px solid var(--rule); padding:50px 0; }
+#acknowledgments { border-top:1px solid var(--rule); padding:clamp(32px,5vw,50px) 0 }
+#acknowledgments p { margin-top:16px; font-size:clamp(16px,1.6vw,17px); line-height:1.55; letter-spacing:normal; text-wrap:pretty }
+#acknowledgments p + p { margin-top:12px; font-size:clamp(14px,1.4vw,15px); color:#595961 }
+#acknowledgments span { white-space:nowrap }
 #references { border-top:1px solid var(--rule); padding:50px 0 35px; font-size:15px; line-height:1.55; overflow-wrap:anywhere }
 #acknowledgments h2,#references h2,.citation h2 { font-size:34px }
 #references ol { padding-left:26px; margin:22px 0 0 }
@@ -786,7 +789,8 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 <p>We are also continuing to investigate the structure of the networks WISP produces and how it produces them and will post analyses as they become available.</p></div></section>
 <section id="acknowledgments" class="copy-col" aria-labelledby="acknowledgments-title">
   <h2 id="acknowledgments-title">Acknowledgments</h2>
-  <p>This work was supported in part by the Office of Naval Research under grant N00014-24-1-2036, NSF grant IIS-2220876, and Samsung Research America. This article solely reflects the opinions and conclusions of its authors and should not be interpreted as necessarily representing the official policies, either expressed or implied, of the sponsors.</p>
+  <p>This work was supported in part by the Office of Naval Research under grant <span>N00014-24-1-2036</span>, NSF grant <span>IIS-2220876</span>, and Samsung Research America.</p>
+  <p>This article solely reflects the opinions and conclusions of its authors and should not be interpreted as necessarily representing the official policies, either expressed or implied, of the sponsors.</p>
 </section>
 <section id="references" class="copy-col" aria-labelledby="references-title">
   <h2 id="references-title">References</h2>
