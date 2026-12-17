@@ -354,9 +354,9 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-counts { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin-top:4px; text-align:center }
 .sim-counts small { color:#555660; font:400 14px/1.3 Inter,sans-serif; font-variant-numeric:tabular-nums }
 .sim-counts b { font-weight:500; color:var(--ink) }
-@media(max-width:580px) {
+@media(max-width:740px) {
   .sim-counts b { display:block }
-  .sim-counts small { font-size:clamp(11px,3.25vw,14px) }
+  .sim-counts small { font-size:clamp(11px,3.25vw,14px); text-wrap:balance }
 }
 .sim-replays video { display:block; width:100%; height:auto; border:0; border-radius:0; box-shadow:none; cursor:pointer }
 .sim-replays figcaption { margin:0 0 8px; font:600 18px/1.4 var(--display) }
@@ -696,26 +696,27 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
       </details>
     </figure>
 <p>For each method and condition, we ran 10 independent sessions and tested each final policy on the same 16 unseen starting positions. In perturbed runs, we poked the ball twice at random times from 4 to 16 s. Each changed the ball’s lateral velocity by 1 m/s. Success required holding the ball for 20 s and turning it at least 3.14 rad.</p>
+<p>In the sessions shown below, WISP and ASPIRE each had a budget of 32 rollouts. WISP used all 32 in every session. ASPIRE chose to stop early in both tennis ball sessions and the screwdriver session, using all 32 only for the nut.</p>
 <div class="sim-replays" role="group" aria-label="Selected simulation rollouts">
   <figure>
     <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
     <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="1920" height="480" poster="media/simulation/tennis.jpg?v=228" src="media/simulation/tennis.mp4?v=228"></video>
-    <div class="sim-counts"><small><b>WISP</b> 32 rollouts</small><small><b>ASPIRE</b> 22 rollouts</small><small><b>PPO</b> 154,941 rollouts</small></div>
+    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 22 rollouts</small><small><b>PPO</b> after 154,941 rollouts</small></div>
   </figure>
   <figure>
     <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
     <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="1920" height="480" poster="media/simulation/nut.jpg" src="media/simulation/nut.mp4"></video>
-    <div class="sim-counts"><small><b>WISP</b> 32 rollouts</small><small><b>ASPIRE</b> 32 rollouts</small><small><b>PPO</b> 20,480 rollouts</small></div>
+    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 32 rollouts</small><small><b>PPO</b> after 20,480 rollouts</small></div>
   </figure>
   <figure>
     <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
     <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="1920" height="480" poster="media/simulation/screwdriver.jpg" src="media/simulation/screwdriver.mp4"></video>
-    <div class="sim-counts"><small><b>WISP</b> 32 rollouts</small><small><b>ASPIRE</b> 10 rollouts</small><small><b>PPO</b> 275,594 rollouts</small></div>
+    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 10 rollouts</small><small><b>PPO</b> after 275,594 rollouts</small></div>
   </figure>
   <figure>
     <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each push</span></figcaption>
     <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg" src="media/simulation/perturbation.mp4"></video>
-    <div class="sim-counts"><small><b>WISP</b> 32 rollouts</small><small><b>ASPIRE</b> 24 rollouts</small></div>
+    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 24 rollouts</small></div>
   </figure>
 </div>
 </div></section>
