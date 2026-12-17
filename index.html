@@ -107,7 +107,7 @@ body:has(dialog[open]) { overflow:hidden }
 .jump { position:sticky; z-index:5; top:0; justify-content:center; gap:clamp(15px,4vw,55px); padding:16px 0; background:rgb(255 255 255 / 94%); backdrop-filter:blur(18px); border-block:1px solid #e6e7ec }
 .jump a,footer a { color:var(--ink); font-weight:500; font-size:14px; letter-spacing:-.01em }
 .jump a:hover,footer a:hover { color:var(--blue) }
-/* A single recording keeps both trials frame-aligned when seeking. */
+/* A single recording keeps both rollouts frame-aligned when seeking. */
 #from-two-fingers-to-four { margin-top:56px; font-size:clamp(30px,4vw,42px) }
 .nut-pair { margin:25px 0 14px }
 .pair-frame { position:relative; overflow:hidden; border-radius:18px; background:var(--band) }
@@ -251,6 +251,7 @@ a[href^="#ref-"] { white-space:nowrap; font-weight:500; font-size:.85em; vertica
 }
 @media (max-width:380px) {
   .hardware :is(th,td) { padding:10px 5px; font-size:12px }
+  .hardware th:last-child { white-space:normal }
 }
 .citation { margin-bottom:24px; font-size:14px }
 .citation pre { margin-top:14px; border-radius:12px; background:var(--band) }
@@ -373,7 +374,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Align a screwdriver" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Align a screwdriver</span><small>13 trials</small></figcaption>
+      <figcaption><span>Align a screwdriver</span><small>13 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-turn" aria-label="Turn a screwdriver">
       <div class="movie">
@@ -382,7 +383,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Turn a screwdriver" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Turn a screwdriver</span><small>11 trials</small></figcaption>
+      <figcaption><span>Turn a screwdriver</span><small>11 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-thread" aria-label="Align and thread a nut">
       <div class="movie">
@@ -391,7 +392,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Align and thread a nut" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Align and thread a nut</span><small>7 trials</small></figcaption>
+      <figcaption><span>Align and thread a nut</span><small>7 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-pvc" aria-label="Spin a PVC pipe">
       <div class="movie">
@@ -400,7 +401,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Spin a PVC pipe" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Spin a PVC pipe</span><small>9 trials</small></figcaption>
+      <figcaption><span>Spin a PVC pipe</span><small>9 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-tennis" aria-label="Rotate a tennis ball">
       <div class="movie">
@@ -409,7 +410,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Rotate a tennis ball" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Rotate a tennis ball</span><small>4 trials</small></figcaption>
+      <figcaption><span>Rotate a tennis ball</span><small>4 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-bottle" aria-label="Unscrew a bottle cap">
       <div class="movie">
@@ -418,7 +419,7 @@ footer a { flex:none; color:var(--blue) }
         <button class="toggle" type="button" aria-label="Play Unscrew a bottle cap" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Unscrew a bottle cap</span><small>2 trials</small></figcaption>
+      <figcaption><span>Unscrew a bottle cap</span><small>2 rollouts</small></figcaption>
     </figure>
   </div>
   <dialog aria-labelledby="player-title">
@@ -430,16 +431,16 @@ footer a { flex:none; color:var(--blue) }
 </section>
 
 <div class="highlights wide">
-  <dl><div><dt>Trials per task</dt><dd>2–13</dd></div><div><dt>Total wall-clock time</dt><dd>3.3–20 min</dd></div><div><dt>Control rate</dt><dd>20 Hz</dd></div><div><dt>Gradient updates</dt><dd>0</dd></div></dl>
+  <dl><div><dt>Rollouts per task</dt><dd>2–13</dd></div><div><dt>Total wall-clock time</dt><dd>3.3–20 min</dd></div><div><dt>Control rate</dt><dd>20 Hz</dd></div><div><dt>Gradient updates</dt><dd>0</dd></div></dl>
 </div>
 <nav class="jump" aria-label="On this page">
   <a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#paradigm">Approaches</a><a href="#limits">Limits</a><a href="#references">References</a>
 </nav>
 <article>
-<section id="overview" class="section" aria-labelledby="opening-line"><div class="heading wide"><p class="scope">No demonstrations, no simulation, no reward function, no architecture search, no gradients, no thinking/planning delays, no agentic coding.</p><h2 id="opening-line">One prompt and a few trials enable real-world dexterous manipulation</h2></div><div class="copy-col"><p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p></div></section>
+<section id="overview" class="section" aria-labelledby="opening-line"><div class="heading wide"><p class="scope">No demonstrations, no simulation, no reward function, no architecture search, no gradients, no thinking/planning delays, no agentic coding.</p><h2 id="opening-line">One prompt and a few rollouts enable real-world dexterous manipulation</h2></div><div class="copy-col"><p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p></div></section>
 <section id="method" class="section"><div class="copy-col"><div class="heading"><h2>WISP: Weight-space Iterative Synthesis of Policies</h2></div><figure class="scheme inset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 376" role="img" aria-labelledby="loop-title loop-desc">
 <title id="loop-title">How WISP creates a closed-loop policy</title>
-<desc id="loop-desc">Between trials the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each trial.</desc>
+<desc id="loop-desc">Between rollouts, the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each rollout.</desc>
 <style>
  .hand-still {display:none}
  @media (prefers-reduced-motion:reduce) {
@@ -469,7 +470,7 @@ footer a { flex:none; color:var(--blue) }
 <rect x="6" y="10" width="386" height="279" rx="21" fill="#f5f5f7"/>
 <rect x="426" y="10" width="508" height="279" rx="21" fill="#eef4fc"/>
 <g font-family="Inter, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#1d1d1f" font-size="19">
- <g font-size="22" font-weight="600" fill="#1f4e9c"><text x="199" y="47">Between trials</text><text x="680" y="47">During a trial · 20 Hz</text></g>
+ <g font-size="22" font-weight="600" fill="#1f4e9c"><text x="199" y="47">Between rollouts</text><text x="680" y="47">During a rollout · 20 Hz</text></g>
  <use href="#agent-icon" x="85" y="147"/>
  <use href="#matrix" transform="translate(309 147) scale(.96) translate(-126 -155)"/>
  <use href="#net" transform="translate(517 147) translate(-438 -157)"/>
@@ -482,23 +483,23 @@ footer a { flex:none; color:var(--blue) }
  </g>
  <text x="197" y="131">Outputs</text>
  <text x="660" y="101">Joint targets</text><text x="660" y="212">Sensor data</text>
- <text x="470" y="359">After the trial · video frames and sensor traces</text>
+ <text x="470" y="359">After the rollout · video frames and sensor traces</text>
 </g>
 <g fill="none" stroke="#1f4e9c" stroke-width="2.7"><path d="M143 147H250" marker-end="url(#arrow)"/><path d="M367 147H456" marker-end="url(#arrow)"/><path d="M580 117H746" marker-end="url(#arrow)"/><path d="M746 181H580" marker-end="url(#arrow)"/><path d="M834 290V304Q834 322 816 322H103Q85 322 85 304V264" marker-end="url(#arrow)"/></g>
 <g stroke-linecap="round" stroke-width="4.7" stroke="#ee9140" fill="none" visibility="hidden"><path d="M143 147H250" pathLength="100" class="pulse"/><path d="M367 147H456" pathLength="100" class="pulse"/><path d="M580 117H746" pathLength="100" class="pulse fast"/><path d="M746 181H580" pathLength="100" class="pulse fast"/><path d="M834 290V304Q834 322 816 322H103Q85 322 85 304V264" pathLength="100" class="pulse"/></g>
 </svg>
 <svg class="flow-small" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 439" role="img" aria-labelledby="flow-caption">
-<title id="flow-caption">Between trials the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each trial.</title>
+<title id="flow-caption">Between rollouts, the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each rollout.</title>
 <defs><marker id="smallarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1f4e9c"/></marker></defs>
 <rect x="20" y="3" width="300" height="142" rx="14" fill="#f5f5f7"/>
 <rect x="20" y="182" width="300" height="192" rx="14" fill="#eef4fc"/>
 <g font-family="Inter, Arial, sans-serif" fill="#1d1d1f" text-anchor="middle" font-size="14">
- <text x="170" y="25" fill="#1f4e9c" font-size="15" font-weight="600">Between trials</text>
+ <text x="170" y="25" fill="#1f4e9c" font-size="15" font-weight="600">Between rollouts</text>
  <use href="#agent-icon" transform="translate(76 68) scale(.64)"/>
  <use href="#matrix" transform="translate(248 68) scale(.62) translate(-126 -155)"/>
  <text x="161" y="58">Outputs</text>
  <g font-weight="600"><text x="76" y="119">VLM agent</text><text x="248" y="114">Architecture</text><text x="248" y="131">&amp; weights</text></g>
- <text x="170" y="206" fill="#1f4e9c" font-size="15" font-weight="600">During a trial · 20 Hz</text>
+ <text x="170" y="206" fill="#1f4e9c" font-size="15" font-weight="600">During a rollout · 20 Hz</text>
  <use href="#net" transform="translate(77 277) scale(.71) translate(-438 -157)"/>
  <use href="#turning" transform="translate(201 222) scale(.65)"/>
  <text x="77" y="356" font-weight="600">Neural policy</text><text x="248" y="356" font-weight="600">Allegro V5</text>
@@ -510,7 +511,7 @@ footer a { flex:none; color:var(--blue) }
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
 <p>WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural network policies directly through real-world interaction.</p>
-<p><em>Between trials, the agent revises the network using frames, sensor traces and the outcome. During a trial, the network controls the hand using live sensor feedback.</em></p>
+<p><em>Between rollouts, the agent revises the network using frames, sensor traces and the outcome. During a rollout, the network controls the hand using live sensor feedback.</em></p>
 <p>WISP <em>deliberately</em> strips away task-specific scaffolding—there are no reward functions, demonstrations, or simulators.</p>
 <p>Inside an isolated <strong>Python sandbox</strong>, the agent only has access to basic numerical tools (for constructing network architectures and computing weight matrices) along with a concise specification of the task and hardware.</p>
 <details class="prompt"><summary>The tennis ball prompt</summary>
@@ -551,26 +552,26 @@ save_network({&quot;activation&quot;: &quot;elu&quot;, &quot;history&quot;: H, &
 
 Call `run_trial()` to test the saved network. Inspect the overview, operator label and `/work/data/trial_&lt;k&gt;.npz`. Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.
 </code></pre></div></details>
-<p>The agent repeats three steps for up to <em>N</em> trials. For the tennis ball, Astra used 4 of the 20 trials available.</p>
+<p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
 <h3 class="step"><span>1.</span> Synthesize weights in the sandbox</h3>
-<p>Reasoning from physical priors (and any previous attempts), the agent uses Python to define a compact neural network and explicitly write its weights via <code>save_network()</code>.</p>
+<p>Reasoning from physical priors (and any previous rollouts), the agent uses Python to define a compact neural network and explicitly write its weights via <code>save_network()</code>.</p>
 <h3 class="step"><span>2.</span> Execute on real hardware</h3>
-<p>Calling <code>run_trial()</code> requests a trial on the Allegro V5 hand.</p>
-<p>Once the operator starts the trial, the network maps live sensor readings to 16 joint commands locally, at 20 Hz in this example. The hand never queries the agent during execution.</p>
+<p>Calling <code>run_trial()</code> requests a rollout on the Allegro V5 hand.</p>
+<p>Once the operator starts the rollout, the network maps live sensor readings to 16 joint commands locally, at 20 Hz in this example. The hand never queries the agent during execution.</p>
 <h3 class="step"><span>3.</span> Inspect the rollout and revise</h3>
-<p>Once the trial ends, the harness returns the rollout video, sensor recordings, and trial outcome.<sup><a href="#trial-outcome" aria-label="How the tennis ball trial is labeled">†</a></sup></p>
-<p>Through <code>view_trial()</code>, the agent examines what happened physically, diagnoses the failure mode, and writes a new set of weights for the next trial.</p>
-<p class="outcome-note" id="trial-outcome" role="note">† For the tennis ball task, the operator labels each run as a success or failure. The agent can review this label after the run.</p>
+<p>After each rollout, the harness returns the video, sensor recordings, and outcome.<sup><a href="#trial-outcome" aria-label="How the tennis ball rollout is labeled">†</a></sup></p>
+<p>Through <code>view_trial()</code>, the agent examines what happened physically, diagnoses the failure mode, and writes a new set of weights for the next rollout.</p>
+<p class="outcome-note" id="trial-outcome" role="note">† For the tennis ball task, the operator labels each rollout as a success or failure. The agent can then review the label.</p>
 <hr />
 <p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, exactly the same setup can be used for both.</p></div></section>
-<section id="experiments" class="section"><div class="copy-col"><div class="heading"><p class="eyebrow">Hardware and simulation</p><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> with 16 degrees of freedom and pressure sensors at the fingertips. For the tennis ball task, the policy receives 44 values at each step, comprising 16 joint angles, 16 joint targets and 12 fingertip coordinates. It receives no images, ball state or force readings. A camera records the hand so the agent can review each trial afterward.</p>
+<section id="experiments" class="section"><div class="copy-col"><div class="heading"><p class="eyebrow">Hardware and simulation</p><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> with 16 degrees of freedom and pressure sensors at the fingertips. For the tennis ball task, the policy receives 44 values at each step, comprising 16 joint angles, 16 joint targets and 12 fingertip coordinates. It receives no images, ball state or force readings. A camera records the hand so the agent can review each rollout afterward.</p>
 <h3>Real-world results</h3>
-<p>Each row reports the trials used to develop a policy and the number of successes in 30 separate evaluations on the hand. Select a task to watch the corresponding recording.</p>
+<p>For each task, we report how many rollouts Astra used to develop the policy and how many of 30 separate evaluation rollouts the policy completed successfully. Select a task to watch the corresponding recording.</p>
 <div class="hardware"><table aria-label="Policy development and hardware evaluations">
 <thead>
 <tr>
 <th>Task</th>
-<th style="text-align: right;">Trials</th>
+<th style="text-align: right;">Rollouts</th>
 <th style="text-align: right;">Successes</th>
 <th style="text-align: right;">Time (min)<a class="note-link" href="#development-time" aria-label="What the development time includes">†</a></th>
 </tr>
@@ -590,7 +591,7 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </tr>
 <tr>
 <td><a href="#demo-thread">Align and thread a nut</a></td>
-<td style="text-align: right;">7<a class="note-link" href="#nut-trials" aria-label="Note on nut trials">*</a></td>
+<td style="text-align: right;">7<a class="note-link" href="#nut-trials" aria-label="Note on nut rollouts">*</a></td>
 <td style="text-align: right;"><span class="success">30/30</span></td>
 <td style="text-align: right;">8</td>
 </tr>
@@ -614,10 +615,10 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </tr>
 </tbody>
 </table></div>
-<p id="nut-trials" class="table-note" role="note">* The hand first succeeded on trial 5. On trial 7, Astra found a faster <a href="#from-two-fingers-to-four">four-finger strategy</a>.</p>
-<p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets. The 30 evaluation runs are excluded from both time and trial counts.</p>
+<p id="nut-trials" class="table-note" role="note">* The hand first succeeded on rollout 5. On rollout 7, Astra found a faster <a href="#from-two-fingers-to-four">four-finger strategy</a>.</p>
+<p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets. We exclude the 30 evaluation rollouts from both the development time and the rollout count.</p>
 <h3 id="from-two-fingers-to-four">Astra found a faster way without being asked</h3>
-<p>We asked Astra to align and thread a nut onto a bolt. On <strong>trial 5</strong>, the hand succeeded for the first time using two fingers. By <strong>trial 7</strong>, Astra had revised the policy to use all four.</p>
+<p>We asked Astra to align and thread a nut onto a bolt. On <strong>rollout 5</strong>, the hand succeeded for the first time using two fingers. By <strong>rollout 7</strong>, Astra had revised the policy to use all four.</p>
 <figure class="nut-pair" aria-label="Threading a nut with two fingers (left) and four fingers (right)">
   <div class="pair-frame">
     <video muted playsinline loop controls preload="metadata" poster="media/nut-comparison.jpg" src="media/nut-comparison.mp4" aria-label="Two fingers on the left and four on the right turn a nut on a bolt"></video>
@@ -633,8 +634,8 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </figure>
 <p>Watch the gap between the white nut and the black base. Over the same 9.8 seconds, the four-finger policy moves the nut farther down the bolt.</p>
 <h3>Simulation results</h3>
-<p>How many episodes does it take to develop a policy? Across three simulated tasks, WISP used <strong>at most 32 episodes</strong>. Proximal policy optimization (PPO) <a href="#ref-2">[2]</a> used <strong>20,480 to 275,594</strong>. Their success rates were within <strong>2.5 percentage points</strong> on all three tasks.</p>
-<p>We also tested <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, our code-as-policy baseline <a href="#ref-4">[4]</a>. Its coding agent revises a controller program after each episode. WISP revises a neural network’s architecture and weights. Both methods used ChatGPT Astra 6.3 with the same observations and a budget of up to 32 episodes. The agent could stop early.</p>
+<p>How many rollouts does it take to develop a policy? Across three simulated tasks, WISP used <strong>at most 32 rollouts</strong>. Proximal policy optimization (PPO) <a href="#ref-2">[2]</a> used <strong>20,480 to 275,594</strong>. Their success rates were within <strong>2.5 percentage points</strong> on all three tasks.</p>
+<p>We also tested <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, our code-as-policy baseline <a href="#ref-4">[4]</a>. Its coding agent revises a controller program after each rollout. WISP revises a neural network’s architecture and weights. Both methods used ChatGPT Astra 6.3 with the same observations and a budget of up to 32 rollouts. The agent could stop early.</p>
 <figure class="chart inset">
       <figcaption>Simulation
         <span class="metrics" role="group" aria-label="Chart metric">
@@ -645,19 +646,19 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
       <div class="legend"><span class="series s0">WISP</span><span class="series s1">ASPIRE</span><span class="series s2">PPO</span></div>
       <div class="graph rates"><div class="measure"><b>Tennis ball</b><div><div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div><div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div><div class="meter s2"><i style="width:68.75%"></i><span class="sr-only">PPO </span>68.75%</div></div></div><div class="measure"><b>Nut</b><div><div class="meter s0"><i style="width:97.50%"></i><span class="sr-only">WISP </span>97.50%</div><div class="meter s1"><i style="width:88.13%"></i><span class="sr-only">ASPIRE </span>88.13%</div><div class="meter s2"><i style="width:100.00%"></i><span class="sr-only">PPO </span>100.00%</div></div></div><div class="measure"><b>Screwdriver</b><div><div class="meter s0"><i style="width:88.13%"></i><span class="sr-only">WISP </span>88.13%</div><div class="meter s1"><i style="width:60.00%"></i><span class="sr-only">ASPIRE </span>60.00%</div><div class="meter s2"><i style="width:87.50%"></i><span class="sr-only">PPO </span>87.50%</div></div></div></div>
       <div class="graph angles"><div class="measure"><b>Tennis ball</b><div><div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div><div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div><div class="meter s2"><i style="width:70.36%"></i><span class="sr-only">PPO </span>17.59</div></div></div><div class="measure"><b>Nut</b><div><div class="meter s0"><i style="width:89.32%"></i><span class="sr-only">WISP </span>22.33</div><div class="meter s1"><i style="width:63.20%"></i><span class="sr-only">ASPIRE </span>15.80</div><div class="meter s2"><i style="width:86.36%"></i><span class="sr-only">PPO </span>21.59</div></div></div><div class="measure"><b>Screwdriver</b><div><div class="meter s0"><i style="width:76.00%"></i><span class="sr-only">WISP </span>19.00</div><div class="meter s1"><i style="width:31.64%"></i><span class="sr-only">ASPIRE </span>7.91</div><div class="meter s2"><i style="width:62.56%"></i><span class="sr-only">PPO </span>15.64</div></div></div></div>
-      <details><summary>View all results, including episodes and update times</summary>
+      <details><summary>View all results, including rollouts and update times</summary>
         <div class="scroll"><table aria-label="Simulation results">
-          <thead><tr><th scope="col">Method</th><th scope="col">Episodes</th>
+          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
           <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
           <th scope="col">Median update<br>(s)</th></tr></thead>
           <tbody><tr><th scope="rowgroup" colspan="5">Tennis ball</th></tr><tr><th scope="row">WISP</th><td>32.0</td><td>67.50</td><td>9.71</td><td>9.65</td></tr><tr><th scope="row">ASPIRE</th><td>29.1</td><td>38.75</td><td>5.87</td><td>10.70</td></tr><tr><th scope="row">PPO</th><td>154,941</td><td>68.75</td><td>17.59</td><td>—</td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="5">Nut</th></tr><tr><th scope="row">WISP</th><td>27.8</td><td>97.50</td><td>22.33</td><td>8.10</td></tr><tr><th scope="row">ASPIRE</th><td>23.2</td><td>88.13</td><td>15.80</td><td>9.05</td></tr><tr><th scope="row">PPO</th><td>20,480</td><td>100.00</td><td>21.59</td><td>—</td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="5">Screwdriver</th></tr><tr><th scope="row">WISP</th><td>30.8</td><td>88.13</td><td>19.00</td><td>6.15</td></tr><tr><th scope="row">ASPIRE</th><td>18.6</td><td>60.00</td><td>7.91</td><td>8.05</td></tr><tr><th scope="row">PPO</th><td>275,594</td><td>87.50</td><td>15.64</td><td>—</td></tr></tbody>
         </table></div>
       </details>
     </figure>
-<p>The episode count measures how many attempts each method used to develop its policy. For WISP and ASPIRE, we report the average count and the median time spent revising the policy between attempts.</p>
+<p>We count only rollouts used to develop the policy. For WISP and ASPIRE, we report the average rollout count and the median time spent revising the policy between rollouts.</p>
 <p><strong>How far did the ball turn?</strong> WISP and PPO succeeded almost equally often on the tennis ball (67.50% and 68.75%). Yet PPO rotated it nearly twice as far on average (17.59 vs. 9.71 radians). WISP and PPO turned the nut about equally far. On the screwdriver, WISP averaged 19.00 radians and PPO averaged 15.64.</p>
 <p><strong>How did WISP compare with ASPIRE?</strong> ASPIRE stopped earlier on average. WISP achieved higher success rates and greater mean rotation on all three tasks. Its median update time was also slightly shorter on each task. The largest success rate gaps were on the tennis ball and screwdriver, about 28 percentage points each.</p></div></section>
-<section id="paradigm" class="section"><div class="copy-col"><div class="heading"><h2>A New Paradigm for Agentic Robotics</h2></div><p>Turning a screwdriver with a four-fingered hand leaves little margin for delay: the fingers must keep the shaft aligned while alternating contact to twist and re-grasp the handle. If a finger releases a fraction of a second too early or pushes off-axis, the screwdriver tilts or slips. Frontier VLM agents can reason about these physical interactions and diagnose <em>why</em> an attempt failed, yet querying them takes seconds—far too slow for the 20 Hz (every 50 ms) closed-loop feedback our 16-DoF hand uses.</p>
+<section id="paradigm" class="section"><div class="copy-col"><div class="heading"><h2>A New Paradigm for Agentic Robotics</h2></div><p>Turning a screwdriver with a four-fingered hand leaves little margin for delay: the fingers must keep the shaft aligned while alternating contact to twist and re-grasp the handle. If a finger releases a fraction of a second too early or pushes off-axis, the screwdriver tilts or slips. Frontier VLM agents can reason about these physical interactions and diagnose <em>why</em> a rollout failed, yet querying them takes seconds—far too slow for the 20 Hz (every 50 ms) closed-loop feedback our 16-DoF hand uses.</p>
 <blockquote>
 <p><strong>How can a slow reasoning agent produce fast, closed-loop dexterous control?</strong></p>
 </blockquote>
@@ -672,7 +673,7 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 <p><strong>What if the agent directly outputs the neural network policy itself?</strong></p>
 </blockquote>
 <p>In WISP, the agent designs a compact neural network from scratch and writes its weights directly. Editing the weights of a large pretrained policy is generally difficult—millions of entangled, opaque parameters make the physical effect of local weight changes hard to predict. Synthesizing a <strong>small network from scratch</strong> sidesteps this bottleneck: because the agent chooses the architecture itself, it knows what each input, internal state, and weight matrix represents.</p>
-<p>This makes the policy itself a transparent interface. The agent encodes smooth, coupled sensor-to-joint reflexes that run locally at 20 Hz on a CPU, then inspects rollout videos and sensor traces between trials to revise the weights directly—without gradients, reward functions, or demonstrations.</p>
+<p>This makes the policy itself a transparent interface. The agent encodes smooth, coupled sensor-to-joint reflexes that run locally at 20 Hz on a CPU, then inspects videos and sensor traces between rollouts to revise the weights directly—without gradients, reward functions, or demonstrations.</p>
 <p>We summarize the typical trade-offs across these paradigms below:</p>
 <div class="comparison inset"><table aria-label="Comparison of approaches to agentic robotics">
 <thead>
@@ -704,7 +705,7 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 <td data-method="Direct Control">Too slow for reactive feedback</td>
 <td data-method="Agent + VLA / WAM">Bounded by pretrained distribution</td>
 <td data-method="Agentic Coding">Brittle rules for coupled multi-joint contact</td>
-<td data-method="WISP (Ours)"><strong>Smooth sensor-to-joint weights revised across trials</strong></td>
+<td data-method="WISP (Ours)"><strong>Smooth sensor-to-joint weights revised across rollouts</strong></td>
 </tr>
 <tr>
 <th scope="row"><strong>Control rate</strong></th>
