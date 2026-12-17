@@ -539,7 +539,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
 <p>WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural network policies directly through real-world interaction.</p>
-<p><em>Between rollouts, the agent revises the network using frames, sensor traces and the outcome. During a rollout, the network controls the hand using live sensor feedback.</em></p>
+<p><em>Between rollouts, the agent revises the network using frames and sensor traces. During a rollout, the network controls the hand using live sensor feedback.</em></p>
 <p>WISP <em>deliberately</em> strips away task-specific scaffolding—there are no reward functions, demonstrations, or simulators.</p>
 <p>The agent only has access to a <strong>Python sandbox</strong> with basic math and image tools, such as NumPy, SciPy, and Matplotlib. The sandbox contains no simulation of the task, so a policy can only be tested by running it on the robot, which counts toward the budget. The sandbox gives the agent the flexibility to run basic computations and write python scripts. We found that giving the agent too much freedom can be harmful; when we also gave the agent internet access it tried to write its own simulator, which was not accurate enough, and performance degraded.</p>
 <details class="prompt"><summary>A real-world prompt (excerpt)</summary>
@@ -554,7 +554,7 @@ Estimate net turns from the recordings and report uncertainty when the markings 
 
 # Experiment
 
-Design one closed-loop policy from scratch for a real right Allegro V5 B hand, fixed palm up. Write the weights yourself without training or fitting. You have 20 trials of one run each. The operator resets the hand, places the ball (about 67 mm across, 58 g), starts each run, stops it on a drop and labels success or failure. Placement varies. Use live feedback to adapt to the hand and ball. The preview may show the empty hand before Reset.
+Design one closed-loop policy from scratch for a real right Allegro V5 B hand, fixed palm up. Write the weights yourself without training or fitting. You have 20 trials of one run each. The operator resets the hand, places the ball (about 67 mm across, 58 g), starts each run and stops it on a drop. Placement varies. Use live feedback to adapt to the hand and ball. The preview may show the empty hand before Reset.
 
 # Interface
 
@@ -576,7 +576,7 @@ from handnet import save_network
 save_network({&quot;activation&quot;: &quot;elu&quot;, &quot;history&quot;: H, &quot;memory&quot;: M, &quot;layers&quot;: [(W1, b1), ..., (Wn, bn)]})
 ```
 
-Call `run_trial()` to test the saved network. Inspect the overview, operator label and `/work/data/trial_&lt;k&gt;.npz`. Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.
+Call `run_trial()` to test the saved network. Inspect the overview and `/work/data/trial_&lt;k&gt;.npz`. Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.
 </code></pre></div></details>
 <p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
 <h3 class="step"><span>1.</span> Synthesize weights in the sandbox</h3>
@@ -585,9 +585,8 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 <p>Calling <code>run_trial()</code> requests a rollout on the Allegro V5 hand.</p>
 <p>Once the operator starts the rollout, the network maps live sensor readings to 16 joint commands locally, at 20 Hz in this example. The hand never queries the agent during execution.</p>
 <h3 class="step"><span>3.</span> Inspect the rollout and revise</h3>
-<p>After each rollout, the harness returns the video, sensor recordings, and outcome.<sup><a href="#trial-outcome" aria-label="How the tennis ball rollout is labeled">†</a></sup></p>
+<p>After each rollout, the harness returns the video and sensor recordings. The agent is never told whether the rollout succeeded.</p>
 <p>Through <code>view_trial()</code>, the agent examines what happened physically, diagnoses the failure mode, and writes a new set of weights for the next rollout.</p>
-<p class="outcome-note" id="trial-outcome" role="note">† For the tennis ball task, the operator labels each rollout as a success or failure. The agent can then review the label.</p>
 <hr />
 <p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, exactly the same setup can be used for both.</p></div></section>
 <section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> hand with 16 degrees of freedom. Across all six real-world tasks, the policy combines joint measurements with tactile feedback from the fingertips at 20 Hz. A camera records each rollout for the agent to review afterward.</p>
