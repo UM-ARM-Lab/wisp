@@ -660,7 +660,66 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
     </figure>
 <p>We count only rollouts used to develop the policy. For WISP and ASPIRE, we report the average rollout count and the median time spent revising the policy between rollouts.</p>
 <p><strong>How far did the ball turn?</strong> WISP and PPO succeeded almost equally often on the tennis ball (67.50% and 68.75%). Yet PPO rotated it nearly twice as far on average (17.59 vs. 9.71 radians). WISP and PPO turned the nut about equally far. On the screwdriver, WISP averaged 19.00 radians and PPO averaged 15.64.</p>
-<p><strong>How did WISP compare with ASPIRE?</strong> ASPIRE stopped earlier on average. WISP achieved higher success rates and greater mean rotation on all three tasks. Its median update time was also slightly shorter on each task. The largest success rate gaps were on the tennis ball and screwdriver, about 28 percentage points each.</p></div></section>
+<p><strong>How did WISP compare with ASPIRE?</strong> ASPIRE stopped earlier on average. WISP achieved higher success rates and greater mean rotation on all three tasks. Its median update time was also slightly shorter on each task. The largest success rate gaps were on the tennis ball and screwdriver, about 28 percentage points each.</p>
+<p><strong>How did the hand respond to pokes?</strong> When the ball was poked during both development and evaluation, WISP succeeded in 115 of 160 runs (71.88%) and ASPIRE in 48 (30.00%). When the agent was warned about pokes but encountered them only at evaluation, success rates were 41.25% and 28.75%, respectively.</p>
+<figure class="chart inset" id="tennis-pokes">
+      <figcaption>Tennis ball pokes
+        <span class="metrics" role="group" aria-label="Tennis ball poke metric">
+          <label><input type="radio" name="poke-metric" value="rate" checked>Success rate</label>
+          <label><input type="radio" name="poke-metric" value="rotation">Mean rotation (rad)</label>
+        </span>
+      </figcaption>
+      <div class="legend"><span class="series s0">WISP</span><span class="series s1">ASPIRE</span></div>
+      <div class="graph rates">
+        <div class="measure"><b>No pokes</b><div>
+          <div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div>
+          <div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div>
+        </div></div>
+        <div class="measure"><b>Pokes in trials and evaluation</b><div>
+          <div class="meter s0"><i style="width:71.88%"></i><span class="sr-only">WISP </span>71.88%</div>
+          <div class="meter s1"><i style="width:30.00%"></i><span class="sr-only">ASPIRE </span>30.00%</div>
+        </div></div>
+        <div class="measure"><b>Pokes in evaluation only</b><div>
+          <div class="meter s0"><i style="width:41.25%"></i><span class="sr-only">WISP </span>41.25%</div>
+          <div class="meter s1"><i style="width:28.75%"></i><span class="sr-only">ASPIRE </span>28.75%</div>
+        </div></div>
+      </div>
+      <div class="graph angles">
+        <div class="measure"><b>No pokes</b><div>
+          <div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div>
+          <div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div>
+        </div></div>
+        <div class="measure"><b>Pokes in trials and evaluation</b><div>
+          <div class="meter s0"><i style="width:35.72%"></i><span class="sr-only">WISP </span>8.93</div>
+          <div class="meter s1"><i style="width:15.00%"></i><span class="sr-only">ASPIRE </span>3.75</div>
+        </div></div>
+        <div class="measure"><b>Pokes in evaluation only</b><div>
+          <div class="meter s0"><i style="width:28.60%"></i><span class="sr-only">WISP </span>7.15</div>
+          <div class="meter s1"><i style="width:17.64%"></i><span class="sr-only">ASPIRE </span>4.41</div>
+        </div></div>
+      </div>
+      <details><summary>View poke results, including rollouts and update times</summary>
+        <div class="scroll"><table aria-label="Tennis ball poke results">
+          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
+          <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
+          <th scope="col">Median update<br>(s)</th></tr></thead>
+          <tbody><tr><th scope="rowgroup" colspan="5">No pokes</th></tr>
+            <tr><th scope="row">WISP</th><td>32.0</td><td>67.50</td><td>9.71</td><td>9.65</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>29.1</td><td>38.75</td><td>5.87</td><td>10.70</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="5">Pokes in trials and evaluation</th></tr>
+            <tr><th scope="row">WISP</th><td>32.0</td><td>71.88</td><td>8.93</td><td>10.10</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>28.5</td><td>30.00</td><td>3.75</td><td>10.70</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="5">Pokes in evaluation only</th></tr>
+            <tr><th scope="row">WISP</th><td>31.5</td><td>41.25</td><td>7.15</td><td>12.80</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>30.3</td><td>28.75</td><td>4.41</td><td>9.70</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </figure>
+<p>For each method and condition, we ran 10 independent sessions and tested each final policy on the same 16 unseen starting positions. Each poke changed the ball’s sideways velocity by 1 m/s. In runs with pokes, the ball received two at random times between 4 and 16 seconds. Success required holding the ball for 20 seconds and rotating it at least 3.14 radians.</p>
+</div></section>
 <section id="paradigm" class="section"><div class="copy-col"><div class="heading"><h2>A New Paradigm for Agentic Robotics</h2></div><p>Turning a screwdriver with a four-fingered hand leaves little margin for delay: the fingers must keep the shaft aligned while alternating contact to twist and re-grasp the handle. If a finger releases a fraction of a second too early or pushes off-axis, the screwdriver tilts or slips. Frontier VLM agents can reason about these physical interactions and diagnose <em>why</em> a rollout failed, yet querying them takes seconds—far too slow for the 20 Hz (every 50 ms) closed-loop feedback our 16-DoF hand uses.</p>
 <blockquote>
 <p><strong>How can a slow reasoning agent produce fast, closed-loop dexterous control?</strong></p>
