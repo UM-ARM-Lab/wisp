@@ -37,7 +37,7 @@ button { background:none; border:0; padding:0 }
 .hero { position:relative; text-align:center; padding:clamp(32px,5vh,65px) 0 0 }
 .logos { position:absolute; inset:calc(clamp(32px,5vh,65px) + clamp(34px,5.25vh,51px)) 0 auto; transform:translateY(-50%); display:flex; justify-content:space-between; align-items:center; pointer-events:none }
 .logos a { pointer-events:auto }
-.logos img { float:none; width:auto; height:clamp(56px,6.4vw,84px) }
+.logos img { float:none; width:auto; height:clamp(62px,7vw,92px) }
 .project-name { display:block; font-size:clamp(68px,10.5vh,102px); line-height:1; letter-spacing:-.04em }
 .subtitle { display:block; font:600 clamp(26px,3.65vh,34px)/1.16 var(--display); margin:12px auto 0; letter-spacing:-.016em; text-wrap:balance }
 .authors { display:flex; gap:5px 22px; justify-content:center; margin:18px auto 0; font-size:18px; line-height:1.35; font-weight:500 }
@@ -241,7 +241,7 @@ tbody tr:last-child :is(td,th) { border:0 }
 .success { font-weight:600; color:var(--blue) }
 a[href^="#ref-"] { white-space:nowrap; font-weight:500; font-size:.85em; vertical-align:.12em }
 #references { border-top:1px solid var(--rule); padding:50px 0 35px; font-size:15px; line-height:1.55; overflow-wrap:anywhere }
-#references h2 { font-size:34px }
+#references h2,.citation h2 { font-size:34px }
 #references ol { padding-left:26px; margin:22px 0 0 }
 #references li { padding-left:5px }
 #references li:target { background:var(--light); box-shadow:0 0 0 5px var(--light); border-radius:4px }
@@ -253,9 +253,11 @@ a[href^="#ref-"] { white-space:nowrap; font-weight:500; font-size:.85em; vertica
   .hardware :is(th,td) { padding:10px 5px; font-size:12px }
   .hardware th:last-child { white-space:normal }
 }
-.citation { margin-bottom:24px; font-size:14px }
-.citation pre { margin-top:14px; border-radius:12px; background:var(--band) }
-.citation pre code { color:var(--ink); font-size:13px }
+.citation { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; row-gap:18px; padding:14px 0 50px }
+.copy-bibtex { padding:8px 0 8px 12px; font-size:14px; font-weight:500; color:var(--blue) }
+.copy-bibtex:hover { text-decoration:underline }
+.citation pre { grid-column:1/-1; padding:0; font:400 13px/1.7 var(--mono) }
+.citation pre code { color:var(--ink); font:inherit; user-select:all }
 footer { border-top:1px solid var(--rule); padding:28px 0 35px; font-size:13px; color:var(--muted) }
 footer a { flex:none; color:var(--blue) }
 @media (max-width:1089px) {
@@ -281,7 +283,7 @@ footer a { flex:none; color:var(--blue) }
  .hero { padding-top:26px }
  .project-name { font-size:clamp(48px,10vw,68px) }
  .logos { top:calc(26px + clamp(24px,5vw,34px)) }
- .logos img { height:clamp(36px,11.4vw,58px) }
+ .logos img { height:clamp(39px,12.5vw,64px) }
  .subtitle { font-size:clamp(22px,4vw,26px); line-height:1.16; margin-top:15px; max-width:32ch }
  .authors { display:grid; grid-template-columns:repeat(2,1fr); max-width:365px; gap:6px 10px; font-size:clamp(14px,4vw,17px); margin-top:15px }
  .roles { margin-top:7px; font-size:13px }
@@ -352,8 +354,8 @@ footer a { flex:none; color:var(--blue) }
 <a class="skip" href="#overview">Skip to article</a>
 <main>
 <header id="project" class="hero wide">
-  <div class="logos"><a href="https://arm.robotics.umich.edu/"><img src="media/arm-lab.png" width="168" alt="ARM Lab"></a>
-<a href="https://umich.edu/"><img src="media/michigan.png" width="78" align="right" alt="University of Michigan"></a></div>
+  <div class="logos"><a href="https://arm.robotics.umich.edu/"><img src="media/arm-lab.png" width="186" alt="ARM Lab"></a>
+<a href="https://umich.edu/"><img src="media/michigan.png" width="86" align="right" alt="University of Michigan"></a></div>
   <h1><span class="project-name">WISP</span> <span class="subtitle">Dexterous Manipulation Policies from Scratch <br>via Weight Space Programming</span></h1>
   <p class="authors" aria-label="Authors"><span>Ziqian Wang<sup>&#42;</sup></span><span>Haoyang Wu<sup>&#42;</sup></span><span>Fan Yang<sup>&#42;†</sup></span><span>Dmitry Berenson</span></p>
   <p class="roles"><sup>&#42;</sup> Equal contribution · <sup>†</sup> Project lead</p>
@@ -738,16 +740,18 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 </ol>
 </section>
 </article>
-</main>
-<details class="citation wide">
-  <summary>BibTeX for this project page</summary>
+<section class="citation copy-col" id="bibtex" aria-labelledby="bibtex-title">
+  <h2 id="bibtex-title">BibTeX</h2>
+  <button type="button" class="copy-bibtex" aria-live="polite" title="Copy BibTeX" hidden>Copy</button>
   <pre><code>@misc{wisp,
   title = {{WISP}: Dexterous Manipulation Policies from Scratch via Weight Space Programming},
   author = {Ziqian Wang and Haoyang Wu and Fan Yang and Dmitry Berenson},
+  year = {2026},
   howpublished = {ARM Lab, University of Michigan},
-  note = {Project page, working draft}
+  url = {https://um-arm-lab.github.io/wisp/}
 }</code></pre>
-</details>
+</section>
+</main>
 <footer class="wide"><span>WISP &nbsp;·&nbsp; ARM Lab, University of Michigan</span><a href="#top">Back to top ↑</a></footer>
 <script>
 (() => {
@@ -884,8 +888,8 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
     demos.forEach(d => { d.enabled = !motion.matches; });
     updateAll();
   });
-  const button = find('.copy');
-  if (button && navigator.clipboard?.writeText) {
+  for (const button of document.querySelectorAll('.copy, .copy-bibtex')) {
+    if (!navigator.clipboard?.writeText) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
       const code = button.nextElementSibling;
