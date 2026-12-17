@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WISP · Dexterous Manipulation Policies from Scratch via Weight Space Programming</title>
 <meta name="description" content="Dexterous Manipulation Policies from Scratch via Weight Space Programming. A vision-language agent writes and revises neural policies that control a four-fingered robot hand at 20 Hz.">
-<link rel="icon" href="media/arm-lab.png">
+<link rel="icon" type="image/svg+xml" href="media/arm-lab-icon.svg">
 <style>
 @font-face{font-family:Inter;src:url(site/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(site/fonts/intertight.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -260,7 +260,7 @@ a[href^="#ref-"] { white-space:nowrap; font-weight:500; font-size:.85em; vertica
 footer { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; border-top:1px solid var(--rule); padding:32px 0 38px; font-size:13px; color:var(--muted) }
 footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowrap }
 .logos { display:flex; align-items:center; justify-content:center; gap:clamp(24px,3.5vw,44px) }
-.logos img { float:none; width:auto; height:clamp(62px,7vw,92px) }
+.logos img { float:none; object-fit:contain; width:auto; height:clamp(62px,7vw,92px) }
 @media (max-width:1089px) {
   #demos,.hero,.highlights { max-width:880px }
   .highlights { border-radius:22px; padding:16px 20px }
@@ -447,13 +447,13 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
   <p class="scope"><span>No demonstrations,</span> <span>no simulation,</span> <span>no reward function,</span> <span>no architecture search,</span> <span>no gradients,</span> <span>no thinking/planning delays.</span></p>
 </div>
 <div class="highlights wide">
-  <dl><div><dt>Rollouts per task</dt><dd>2–13</dd></div><div><dt>Total wall-clock time</dt><dd>3.3–20 min</dd></div><div><dt>Control rate</dt><dd>20 Hz</dd></div></dl>
+  <dl><div><dt>Rollouts per task</dt><dd>2–13</dd></div><div><dt>Total wall-clock time for training</dt><dd>3.3–20 min</dd></div><div><dt>Control rate</dt><dd>20 Hz</dd></div></dl>
 </div>
 <nav class="jump" aria-label="On this page">
   <a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#paradigm">Approaches</a><a href="#limits">Limits</a><a href="#references">References</a>
 </nav>
 <article>
-<section id="overview" class="section" aria-labelledby="opening-line"><div class="copy-col"><p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p></div></section>
+<section id="overview" class="section" aria-labelledby="opening-line"><div class="copy-col"><p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF Allegro hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p></div></section>
 <section id="method" class="section"><div class="copy-col"><div class="heading"><h2>WISP: Weight-space Iterative Synthesis of Policies</h2></div><figure class="scheme inset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 376" role="img" aria-labelledby="loop-title loop-desc">
 <title id="loop-title">How WISP creates a closed-loop policy</title>
 <desc id="loop-desc">Between rollouts, the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each rollout.</desc>
