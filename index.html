@@ -345,6 +345,12 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
   .scheme .flow-small { display:block; max-width:400px; margin:auto }
 }
 
+.sim-replays { margin:22px 0 36px; display:grid; gap:28px }
+.sim-replays figure { margin:0; min-width:0 }
+.sim-replays video { width:100%; height:auto; border:0; border-radius:0; box-shadow:none; cursor:pointer }
+.sim-replays figcaption { margin:0 0 8px; font:600 18px/1.4 var(--display) }
+.sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
+@media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
 </style>
 </head>
 <body id="top">
@@ -415,7 +421,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
     </figure>
   </div>
   <p class="demo-notes">
-    <strong class="playback-note">All videos in this blog post are 1x</strong>
+    <strong class="playback-note">Hardware videos play at 1×</strong>
     <span class="note-separator" aria-hidden="true">|</span>
     <span class="force-note">Fingertip colors indicate contact force magnitude.</span>
   </p>
@@ -633,7 +639,25 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
   </div>
 </figure>
 <p>Watch the gap between the white nut and the black base. Over the same 9.8 seconds, the four-finger policy moves the nut farther down the bolt.</p>
-<h3>Simulation results</h3>
+<h3 id="simulation-results">Simulation results</h3>
+<div class="sim-replays" role="group" aria-label="Selected simulation rollouts">
+  <figure>
+    <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="1920" height="480" poster="media/simulation/tennis.jpg" src="media/simulation/tennis.mp4?v=44"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="1920" height="480" poster="media/simulation/nut.jpg" src="media/simulation/nut.mp4"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="1920" height="480" poster="media/simulation/screwdriver.jpg" src="media/simulation/screwdriver.mp4"></video>
+  </figure>
+  <figure>
+    <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each push</span></figcaption>
+    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg" src="media/simulation/perturbation.mp4"></video>
+  </figure>
+</div>
 <p>How many rollouts does it take to develop a policy? Across three simulated tasks, WISP used <strong>at most 32 rollouts</strong>. Proximal policy optimization (PPO) <a href="#ref-2">[2]</a> used <strong>20,480 to 275,594</strong>. Their success rates were within <strong>2.5 percentage points</strong> on all three tasks.</p>
 <p>We also tested <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, our code-as-policy baseline <a href="#ref-4">[4]</a>. Its coding agent revises a controller program after each rollout. WISP revises a neural network’s architecture and weights. Both methods used ChatGPT Astra 6.3 with the same observations and a budget of up to 32 rollouts. The agent could stop early.</p>
 <figure class="chart inset">
@@ -784,6 +808,23 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
   const find = selector => document.querySelector(selector);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = find('dialog');
+  const simObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) target.pause();
+      else if (!motion.matches) target.play().catch(() => {});
+    }
+  });
+  document.querySelectorAll('.sim-replays video').forEach(video => {
+    video.controls = false;
+    video.tabIndex = 0;
+    video.addEventListener('mouseenter', () => { video.controls = true; });
+    video.addEventListener('mouseleave', () => { if (!video.matches(':focus-visible')) video.controls = false; });
+    video.addEventListener('focus', () => { video.controls = true; });
+    video.addEventListener('blur', () => { video.controls = false; });
+    video.addEventListener('touchstart', () => { video.controls = true; }, {passive:true});
+    simObserver.observe(video);
+  });
+
   const demos = [...document.querySelectorAll('.demo, .nut-pair')].map(figure => ({
     figure, video: figure.querySelector('video'), label: figure.getAttribute('aria-label') || figure.querySelector('figcaption').textContent,
     toggle: figure.querySelector('.toggle'), expand: figure.querySelector('.expand'),
