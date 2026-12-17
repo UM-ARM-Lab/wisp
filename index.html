@@ -514,7 +514,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 <p><em>Between rollouts, the agent revises the network using frames, sensor traces and the outcome. During a rollout, the network controls the hand using live sensor feedback.</em></p>
 <p>WISP <em>deliberately</em> strips away task-specific scaffolding—there are no reward functions, demonstrations, or simulators.</p>
 <p>Inside an isolated <strong>Python sandbox</strong>, the agent only has access to basic numerical tools (for constructing network architectures and computing weight matrices) along with a concise specification of the task and hardware.</p>
-<details class="prompt"><summary>The tennis ball prompt</summary>
+<details class="prompt"><summary>A real-world prompt (excerpt)</summary>
       <div class="code-box"><button class="copy" type="button" hidden>Copy</button>
       <pre><code class="language-text"># Goal
 
@@ -531,8 +531,6 @@ Design one closed-loop policy from scratch for a real right Allegro V5 B hand, f
 # Interface
 
 In the hand frame +Y follows the extended fingers, +X points toward the index finger and +Z points up. See `/work/data/allegro_hand.urdf` for kinematics in metres. Gravity is compensated. Joint references are rate limited to 47.75°/s. Measured angles may lag their targets.
-
-At 20 Hz for 400 steps each observation has 44 values in finger order index, middle, ring, thumb. The first 16 are joint angles, the next 16 joint targets, both in radians. The last 12 are fingertip XYZ positions in units of 100 mm computed from the joint angles. The deployed network receives no images, ball state or force readings.
 
 ```text
 x = [s(t), ..., s(t-H+1), memory]
@@ -564,7 +562,7 @@ Call `run_trial()` to test the saved network. Inspect the overview, operator lab
 <p class="outcome-note" id="trial-outcome" role="note">† For the tennis ball task, the operator labels each rollout as a success or failure. The agent can then review the label.</p>
 <hr />
 <p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, exactly the same setup can be used for both.</p></div></section>
-<section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> with 16 degrees of freedom and pressure sensors at the fingertips. For the tennis ball task, the policy receives 44 values at each step, comprising 16 joint angles, 16 joint targets and 12 fingertip coordinates. It receives no images, ball state or force readings. A camera records the hand so the agent can review each rollout afterward.</p>
+<section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> hand with 16 degrees of freedom. Across all six real-world tasks, the policy combines joint measurements with tactile feedback from the fingertips at 20 Hz. A camera records each rollout for the agent to review afterward.</p>
 <h3>Real-world results</h3>
 <p>For each task, we report how many rollouts Astra used to develop the policy and how many of 30 separate evaluation rollouts the policy completed successfully. Select a task to watch the corresponding recording.</p>
 <div class="hardware"><table aria-label="Policy development and hardware evaluations">
