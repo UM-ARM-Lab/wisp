@@ -32,7 +32,7 @@
         const replay = new Image();
         // Keep the still on screen until the replay is ready.
         replay.onload = () => { if (animate && result.src === still) result.src = replay.src; };
-        replay.src = path + '.gif?v=3';
+        replay.src = path + '.gif?v=6';
       }, 120);
     }
   }
@@ -58,11 +58,12 @@
     const steps = Number(trials[n-1].run.match(/(\d+) steps?/)[1]);
     get('.trace-duration').textContent = 'Rollout ' + n + ' · ' + (steps / 20).toFixed(1) + ' s';
 
-    get('.trace-message').replaceChildren(
+    root.classList.toggle('trace-plain', !found);
+    get('.trace-message').replaceChildren(...!found ? [] : [
       el('span', range(start, end), 'trace-range'),
       el('h4', 'Found'), el('p', found),
       el('h4', updated ? 'Changed' : changed ? 'Then' : 'Final policy'),
-      el('p', changed || (task.group ? 'These weights became the final policy.' : 'Astra kept these weights.')));
+      el('p', changed || (task.group ? 'These weights became the final policy.' : 'Astra kept these weights.'))]);
     const following = stages[index + 1];
     jump.hidden = !following;
     if (following) {
@@ -74,7 +75,9 @@
     task = wispTraces[index];
     trials = task.trials;
     let start = 1;
-    stages = wispSummaries[task.key].map(([end, found, changed]) => {
+    // Without a summary, step through the recordings one by one.
+    const summary = wispSummaries[task.key] || trials.map((_, i) => [i + 1]);
+    stages = summary.map(([end, found, changed]) => {
       // A key change means the network differs in the rollout that follows.
       const updated = end < trials.length && trials[end].changes.length > 0;
       const stage = {start, end, found, changed, updated};

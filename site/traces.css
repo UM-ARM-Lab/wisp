@@ -30,6 +30,8 @@
 #trace-slider::-webkit-slider-thumb { appearance:none; width:calc(100% / var(--rollouts, 32)); height:100%; background:transparent }
 #trace-slider::-moz-range-thumb { width:calc(100% / var(--rollouts, 32)); border:none; background:transparent }
 .trace-media { display:grid; grid-template-columns:45% minmax(0,1fr); gap:26px; margin-bottom:16px }
+.trace-plain .trace-media { grid-template-columns:minmax(0,560px) }
+.trace-plain .trace-reply { display:none }
 .trace-result { width:100%; aspect-ratio:4/3; border-radius:9px; background:var(--band) }
 .trace-media figcaption,.trace-links,.trace-byline { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap }
 .trace-media figcaption { font-size:13px; color:var(--muted); margin-top:6px }
