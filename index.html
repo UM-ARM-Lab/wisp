@@ -373,7 +373,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
 @media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
 </style>
-<link rel="stylesheet" href="site/traces.css?v=8">
+<link rel="stylesheet" href="site/traces.css?v=9">
 <style>
 #simulation-table table { min-width:480px }
 #simulation-table th[scope="row"] { white-space:nowrap }
@@ -852,14 +852,14 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
   <section id="agent-traces" aria-labelledby="trace-heading">
   <h3 id="trace-heading">How Astra developed these policies</h3>
   <p>Move through the rollouts of one session per task to see how the hand moves, what Astra found and what it changed next. Rotation figures are Astra’s own estimates from the recordings.</p>
-  <div class="trace-tabs" role="group" aria-label="Simulation task"></div>
+  <div class="trace-groups"></div>
   <div class="trace-box">
     <div class="trace-bar">
       <strong>Rollout <output for="trace-slider"></output></strong>
       <button type="button" aria-label="Previous rollout">←</button>
       <button type="button" aria-label="Next rollout">→</button>
     </div>
-    <p class="trace-key">denotes a key change</p>
+    <p class="trace-key">denotes a key weight change of the network</p>
     <div class="trace-timeline">
       <div class="trace-ticks" aria-hidden="true"></div>
       <input type="range" id="trace-slider" min="1" max="32" value="1" aria-label="Rollout">
@@ -1137,6 +1137,7 @@ Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run
 </script>
 <script src="site/trace-data.js"></script>
 <script src="site/trace-summary.js"></script>
-<script src="site/traces.js?v=9"></script>
+<script src="site/trace-real.js"></script>
+<script src="site/traces.js?v=10"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   const slider = get('#trace-slider');
   const [prev, next] = root.querySelectorAll('.trace-bar button');
   const ticks = get('.trace-ticks');
-  const tabs = get('.trace-tabs');
+  const tabs = get('.trace-groups');
   const jump = get('.trace-jump');
   const el = (tag, text, className = '') => {
     const node = document.createElement(tag);
@@ -23,7 +23,7 @@
     const steps = task.frames[n - 1];
     const path = 'media/traces/' + task.key + '/' + n;
     play.textContent = animate ? 'Stop · 1×' : 'Play · 1×';
-    result.alt = task.title + ', rollout ' + n + (animate ? ' replay' : ' final frame');
+    result.alt = (task.group ? 'Real-world ' : 'Simulated ') + task.title.toLowerCase() + ', rollout ' + n + (animate ? ' replay' : ' final frame');
     result.src = path + '-' + steps[steps.length - 1] + '.jpg';
     if (animate) {
       // Avoid downloading intermediate GIFs while the slider moves.
@@ -62,7 +62,7 @@
       el('span', range(start, end), 'trace-range'),
       el('h4', 'Found'), el('p', found),
       el('h4', updated ? 'Changed' : changed ? 'Then' : 'Final policy'),
-      el('p', changed || 'Astra kept these weights.'));
+      el('p', changed || (task.group ? 'These weights became the final policy.' : 'Astra kept these weights.')));
     const following = stages[index + 1];
     jump.hidden = !following;
     if (following) {
@@ -85,17 +85,24 @@
     root.style.setProperty('--rollouts', trials.length);
     ticks.replaceChildren(...trials.map((_, i) =>
       el('i', '', stages.some(stage => stage.updated && stage.end === i + 1) ? 'key' : '')));
-    [...tabs.children].forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+    tabs.querySelectorAll('button').forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
     show(1);
   }
   prev.onclick = () => show(slider.valueAsNumber - 1);
   next.onclick = () => show(slider.valueAsNumber + 1);
   slider.oninput = () => show(slider.valueAsNumber);
-  wispTraces.forEach(({title}, i) => {
+  const groups = {};
+  wispTraces.forEach(({title, group = 'Simulation'}, i) => {
+    if (!groups[group]) {
+      groups[group] = el('div', '', 'trace-tabs');
+      groups[group].setAttribute('role', 'group');
+      groups[group].setAttribute('aria-label', group + ' tasks');
+      tabs.append(el('span', group, 'trace-group'), groups[group]);
+    }
     const tab = el('button', title);
     tab.type = 'button';
     tab.onclick = () => select(i);
-    tabs.append(tab);
+    groups[group].append(tab);
   });
   const params = new URLSearchParams(location.search);
   select(Math.max(0, wispTraces.findIndex(t => t.key === params.get('trace'))));
