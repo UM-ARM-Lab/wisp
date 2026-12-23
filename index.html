@@ -557,7 +557,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
 
-    <p class="review-edit">WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural policies directly through real-world interaction—with <em>no reward functions, demonstrations, simulators, or success labels</em>. Between rollouts, the agent reasons inside an isolated <strong>Python sandbox</strong> equipped only with basic math and plotting tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices, without gradient-based training or internet access (granting internet access degraded performance in early tests, as the agent attempted to code its own inaccurate task simulator).</p>
+    <p class="review-edit">WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural policies directly through real-world interaction—with <em>no reward functions, demonstrations, simulators, or success labels</em>. Between rollouts, the agent reasons inside an isolated <strong>Python sandbox</strong> equipped only with basic math and plotting tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices, without gradient-based training or internet access.</p>
 
     <p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
 
