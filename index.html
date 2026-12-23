@@ -557,7 +557,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
 
-    <p class="review-edit">Like reinforcement learning, WISP improves a policy through trial and error—but does so via what we call an <strong>agentic policy update</strong>: after each rollout, the agent inspects recorded video frames and sensor traces and directly revises the neural network’s weights (and architecture), without gradients, reward functions, demonstrations, simulators, or success labels.</p>
+    <p class="review-edit">Rather than starting from random or pretrained weights, WISP has the agent design the neural network and write its initial weights from scratch. Like reinforcement learning, it then improves the policy through trial and error—via what we call an <strong>agentic policy update</strong>: after each rollout, the agent inspects recorded video frames and sensor traces and directly revises the network’s weights (and architecture), without gradients, reward functions, demonstrations, simulators, or success labels.</p>
 
     <p class="review-edit">Between rollouts, the agent works in an isolated <strong>Python sandbox</strong> with basic numerical tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices directly, without training or fitting. Within a budget of up to <em>N</em> rollouts, WISP runs as follows:</p>
 
