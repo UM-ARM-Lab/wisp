@@ -92,6 +92,8 @@
   prev.onclick = () => show(slider.valueAsNumber - 1);
   next.onclick = () => show(slider.valueAsNumber + 1);
   slider.oninput = () => show(slider.valueAsNumber);
+  // Real-world sessions first; the sort keeps the order within each group.
+  wispTraces.sort((a, b) => Boolean(b.group) - Boolean(a.group));
   const groups = {};
   wispTraces.forEach(({title, group = 'Simulation'}, i) => {
     if (!groups[group]) {

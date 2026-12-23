@@ -557,18 +557,18 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
 
-    <p class="review-edit">WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural policies directly through real-world interaction—with <em>no reward functions, demonstrations, simulators, or success labels</em>. Between rollouts, the agent reasons inside an isolated <strong>Python sandbox</strong> equipped only with basic math and plotting tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices, without gradient-based training or internet access.</p>
+    <p class="review-edit">Like reinforcement learning, WISP improves a policy through trial and error—but does so via what we call an <strong>agentic policy update</strong>: after each rollout, the agent inspects recorded video frames and sensor traces and directly revises the neural network’s weights (and architecture), without gradients, reward functions, demonstrations, simulators, or success labels.</p>
 
-    <p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
+    <p class="review-edit">Between rollouts, the agent works in an isolated <strong>Python sandbox</strong> with basic numerical tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices directly, without training or fitting. Within a budget of up to <em>N</em> rollouts, WISP runs as follows:</p>
 
-    <h3 class="step"><span>1.</span> Synthesize weights in the sandbox</h3>
-    <p>Reasoning from physical priors (and any previous rollouts), the agent uses Python to define a compact neural network—selecting input sensor channels, history length <em>H</em>, memory size <em>M</em>, and layer widths—and explicitly write its weights via <code>save_network()</code>.</p>
+    <h3 class="step review-edit"><span>1.</span> Write an initial policy from scratch</h3>
+    <p class="review-edit">From the task goal and hand kinematics alone, the agent chooses a compact network architecture, selects which sensor inputs to use, and writes the initial weights via <code>save_network()</code>.</p>
 
-    <h3 class="step"><span>2.</span> Execute on real hardware</h3>
-    <p>Calling <code>run_trial()</code> requests a rollout on the Allegro V5 hand. Once the operator starts the rollout, the network maps live sensor readings to 16 joint commands locally at 20 Hz. The hand never queries the agent during execution.</p>
+    <h3 class="step review-edit"><span>2.</span> Execute in closed loop on hardware</h3>
+    <p class="review-edit">Calling <code>run_trial()</code> runs the network locally on the Allegro V5 hand at 20 Hz, mapping live sensor readings to 16 joint commands without querying the VLM during execution.</p>
 
-    <h3 class="step"><span>3.</span> Inspect the rollout and revise</h3>
-    <p>After each rollout, the harness returns the video and sensor recordings without telling the agent whether the rollout succeeded. Through <code>view_trial()</code>, the agent examines what happened physically, diagnoses the failure mode, and writes a new set of weights for the next rollout.</p>
+    <h3 class="step review-edit"><span>3.</span> Agentic policy update</h3>
+    <p class="review-edit">Through <code>view_trial()</code> and the logged sensor data, the agent diagnoses what happened physically, writes a revised set of weights in the sandbox, and repeats Steps 2 and 3 until it judges the policy reliable or reaches the rollout budget.</p>
 
     <details class="prompt-details">
       <summary class="review-edit">View full prompt template &amp; task specifications</summary>
@@ -1063,6 +1063,6 @@ save_network({
 <script src="site/trace-data.js?v=2"></script>
 <script src="site/trace-summary.js?v=3"></script>
 <script src="site/trace-real.js?v=11"></script>
-<script src="site/traces.js?v=17"></script>
+<script src="site/traces.js?v=18"></script>
 </body>
 </html>
