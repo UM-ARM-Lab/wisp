@@ -42,17 +42,5 @@ const wispSummaries = {
     [26, 'A 12 mm stroke lost the tool on a repeat. An 11 mm stroke reached about two turns twice.', 'Kept the 11 mm stroke and tested it again.'],
     [27, 'The tool slipped in the first second, before the stroke had grown.', 'Started with the smaller motion that had held before, then ramped up.'],
     [32, 'The same weights appeared to pass one turn in four of the last five rollouts. The other one dropped the screwdriver early.']
-  ],
-  pokes: [
-    [1, 'A still grip held the ball through both pushes, but the ring finger was not touching it.', 'Brought the ring finger in and alternated finger pairs, one turning while the other resets.'],
-    [5, 'The ball turned but fell after 2 to 8 seconds. The index finger moved down as it pushed, and the thumb kept losing contact.', 'Added an upward push and moved the thumb closer.'],
-    [8, 'The ball either sank between the fingers or rode so high that a push knocked it out.', 'Used the measured fingertip forces to adjust how much each stroke lifts the ball.'],
-    [10, 'With force feedback, the ball stayed up for all 20 seconds twice, turning about 4.5 and 7.3 radians.', 'Tried a faster stroke, then a wider one with the index finger farther back.'],
-    [13, 'All five rollouts with force feedback had now lasted 20 seconds. Rollout 13 was the strongest, at about 15 radians.', 'Repeated the same weights on new starts.'],
-    [15, 'The ball stayed up both times but turned less, about 10.3 and 7.7 radians. The thumb moved backward during part of its push.', 'Made the thumb push earlier.'],
-    [17, 'The ball stayed up, but in one rollout it lost much of its rotation after the pushes.', 'Loosened the grip so the returning fingers could release the ball.'],
-    [20, 'The looser grip and new timing turned the ball less, and one version dropped it.', 'Returned to the version from rollouts 13–15.'],
-    [22, 'A push knocked the ball out while the fingers were switching roles and the thumb had lost contact.', 'Used a smaller stroke that keeps the fingertips closer during the switch.'],
-    [32, 'The same weights held the ball in all 10 rollouts, through all 20 pushes, turning it about 9.2 radians on average.']
   ]
 };
