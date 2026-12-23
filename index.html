@@ -112,7 +112,7 @@ body:has(dialog[open]) { overflow:hidden }
 .jump a { color:var(--ink); font-weight:500; font-size:clamp(12px,3.7vw,16px); letter-spacing:-.01em }
 .jump a:hover { color:var(--blue) }
 /* A single recording keeps both rollouts frame-aligned when seeking. */
-#from-two-fingers-to-four { margin-top:56px; font-size:clamp(30px,4vw,42px) }
+#from-two-fingers-to-four { margin-top:56px }
 .nut-pair { margin:25px 0 14px }
 .pair-frame { position:relative; overflow:hidden; border-radius:18px; background:var(--band) }
 .pair-frame video { width:100%; height:auto; aspect-ratio:768/340; cursor:zoom-in }
@@ -145,7 +145,7 @@ body:has(dialog[open]) { overflow:hidden }
 .copy-col :is(p, li) { text-align:justify; hyphens:auto }
 .copy-col :is(code, .note-link, #acknowledgments span) { hyphens:none }
 .copy-col > p + p { margin-top:20px }
-.copy-col > p:first-of-type { font-size:21px; line-height:1.48; color:#3e4149; letter-spacing:-.018em }
+.copy-col > p.lead { font-size:21px; line-height:1.48; color:#3e4149; letter-spacing:-.018em }
 .copy-col > h3 { margin:42px 0 12px; font-size:29px }
 .copy-col > h3.step { display:flex; align-items:baseline; gap:12px; font-size:25px; line-height:1.2 }
 .step span { font:500 17px/1 var(--mono); color:var(--blue) }
@@ -301,7 +301,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
  .toggle svg,.expand svg { width:16px }
  .heading h2 { font-size:clamp(33px,7.4vw,44px) }
  .heading { margin-bottom:26px }
- .copy-col > p:first-of-type { font-size:19px }
+ .copy-col > p.lead { font-size:19px }
  .copy-col > h3 { font-size:24px }
  .copy-col > h3.step { font-size:22px }
  .jump { gap:0; justify-content:space-evenly; padding:13px 5px }
@@ -482,7 +482,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
   <div class="copy-col">
     <div class="heading"><h2>WISP: Weight-space Iterative Synthesis of Policies</h2></div>
 
-    <p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF Allegro hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p>
+    <p class="lead">We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF Allegro hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p>
 
 <figure class="scheme inset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 376" role="img" aria-labelledby="loop-title loop-desc">
 <title id="loop-title">How WISP creates a closed-loop policy</title>
@@ -763,7 +763,9 @@ save_network({
     </div>
     <p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets (excluding the 30 evaluation rollouts). <span class="review-edit">Network layers are listed from input to output; parameter counts include weights and biases.</span></p>
 
-    <p class="review-edit"><strong>Adaptive architectures and sensor selection.</strong> Rather than defaulting to a fixed template, Astra adapts network size and inputs to each task—from a single linear layer with 846 parameters for the tennis ball to three-layer networks with up to 24,819 parameters. Because the four fingertip pressure sensors exhibit filtering delay (~20 ms), occasional spurious spikes, and signal decay during sustained contact, Astra chose to exclude live pressure inputs in five of the six tasks—relying on 44 proprioceptive values (16 joint angles, 16 joint targets, and 12 fingertip coordinates) plus 1–2 internal memory variables—while incorporating online tactile feedback only in <em>Spin a PVC pipe</em> to regulate grasp strength. Across all six tasks, however, Astra inspected tactile traces offline after each rollout to diagnose contact timing.</p>
+    <p class="review-edit">Rather than defaulting to a fixed template, Astra adapts network size and inputs to each task—from a single linear layer with 846 parameters for rotating the tennis ball to three-layer networks with up to 24,819 parameters.</p>
+
+    <p class="review-edit">The four fingertip pressure sensors exhibit ~20 ms filtering delay, occasional spurious spikes, and signal decay during sustained contact. Across all six tasks, Astra inspected these tactile traces offline after each rollout to diagnose contact timing, yet chose to exclude live pressure inputs in five of the six policies—relying on 44 proprioceptive values plus 1–2 memory variables—and used online tactile feedback only in <em>Spin a PVC pipe</em> to regulate grasp strength.</p>
   </div>
 </section>
 
