@@ -225,7 +225,6 @@ tbody tr:last-child :is(td,th) { border:0 }
 .hardware .note-link { display:inline-block; font-weight:700; padding:0 2px; margin-right:-2px }
 .hardware th .note-link { vertical-align:super; font-size:.82em; line-height:1 }
 .copy-col > .table-note { margin:-11px 0 0; font-size:14px; line-height:1.52; color:var(--muted) }
-.copy-col > .table-note + .table-note { margin-top:6px }
 .table-note:target { background:var(--light); box-shadow:0 0 0 5px var(--light); border-radius:4px }
 .hardware td:not(:first-child) { white-space:nowrap }
 .success { font-weight:600; color:var(--blue) }
@@ -412,7 +411,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
         <button class="toggle" type="button" aria-label="Play Align and thread a nut" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Align and thread a nut</span><small>7 rollouts</small></figcaption>
+      <figcaption><span>Align and thread a nut</span><small>9 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-pvc" aria-label="Spin a PVC pipe">
       <div class="movie">
@@ -626,9 +625,9 @@ save_network({
 </tr>
 <tr>
 <td><a href="#demo-thread">Align and thread a nut</a></td>
-<td style="text-align: right;">7<a class="note-link" href="#nut-trials" aria-label="Note on nut rollouts">*</a></td>
+<td style="text-align: right;">9</td>
 <td style="text-align: right;"><span class="success">30/30</span></td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td><a href="#demo-pvc">Spin a PVC pipe</a></td>
@@ -650,7 +649,6 @@ save_network({
 </tr>
 </tbody>
 </table></div>
-<p id="nut-trials" class="table-note" role="note">* The hand first succeeded on rollout 5. On rollout 7, Astra found a faster <a href="#from-two-fingers-to-four">four-finger strategy</a>.</p>
 <p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets. We exclude the 30 evaluation rollouts from both the development time and the rollout count.</p>
 <h3 id="from-two-fingers-to-four">Astra found a faster way without being asked</h3>
 <p>We asked Astra to align and thread a nut onto a bolt. On <strong>rollout 5</strong>, the hand succeeded for the first time using two fingers. By <strong>rollout 7</strong>, Astra had revised the policy to use all four.</p>
@@ -827,7 +825,7 @@ save_network({
       <tr><th scope="row">Align and thread nut</th><td>Align the nut with the bolt, then thread it on</td><td>Two full net turns after engagement, with the nut visibly advancing down the bolt</td><td>Down</td><td>40</td></tr>
       <tr><th scope="row">Remove bottle cap</th><td>Remove the cap from a bottle</td><td>Cap completely clear of the bottle</td><td>Vertical</td><td>40</td></tr>
       <tr><th scope="row">Rotate tennis ball</th><td>Rotate the ball clockwise</td><td>Ball held for the full 20 s, at least one net turn</td><td>Up</td><td>20</td></tr>
-      <tr><th scope="row">Spin tube (PVC pipe)</th><td>Rotate the tube counterclockwise</td><td>Tube held for the full 20 s, at least one net turn</td><td>Up</td><td>20</td></tr>
+      <tr><th scope="row">Spin tube (PVC pipe)</th><td>Rotate the tube counterclockwise</td><td>Tube held for the full 40 s, at least one net turn</td><td>Up</td><td>40</td></tr>
     </tbody>
   </table></div>
   </section>
