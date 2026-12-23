@@ -210,7 +210,6 @@ pre code { color:#e3ecfd; font-size:14px; letter-spacing:0 }
 .chart .oracle th[scope="row"], .series.s2 { font-weight:400 }
 .chart tbody tr.oracle :is(th,td) { border-top:1px solid #a9afb8 }
 .chart tbody tr:has(+ .oracle) :is(th,td) { border-bottom:0 }
-.chart caption { text-align:left; font-size:14px; color:var(--muted); margin-bottom:12px }
 .scroll { overflow:auto; -webkit-overflow-scrolling:touch }
 table { width:100%; border-spacing:0; font-size:15px; line-height:1.4; letter-spacing:-.008em; text-align:left }
 th,td { text-align:left; vertical-align:top; border-bottom:1px solid #e6e7ec; padding:16px 14px }
@@ -373,7 +372,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 <style id="review-colors">
 /* Review markup for text added or revised since the published version. */
 .review-edit, .review-edit *, .chart .s3, .chart .s3 .sr-only,
-#simulation-table summary, #simulation-table caption,
+#simulation-table summary,
 a[href="#development"], #agent-traces, #agent-traces * { color:#bf1628 !important }
 #agent-traces { --trace-accent:#bf1628; --trace-tint:#fce1e5 }
 #agent-traces .trace-frames figcaption { background:#fffffff2 }
@@ -816,7 +815,6 @@ save_network({
       <div class="graph angles"><div class="measure"><b>Tennis ball</b><div><div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div><div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div><div class="meter s3"><i style="width:19.44%"></i><span class="sr-only">Direct Control </span>4.86</div><div class="meter s2"><i style="width:70.36%"></i><span class="sr-only">PPO (oracle) </span>17.59</div></div></div><div class="measure"><b>Nut</b><div><div class="meter s0"><i style="width:89.32%"></i><span class="sr-only">WISP </span>22.33</div><div class="meter s1"><i style="width:63.20%"></i><span class="sr-only">ASPIRE </span>15.80</div><div class="meter s3"><i style="width:56.28%"></i><span class="sr-only">Direct Control </span>14.07</div><div class="meter s2"><i style="width:86.36%"></i><span class="sr-only">PPO (oracle) </span>21.59</div></div></div><div class="measure"><b>Screwdriver</b><div><div class="meter s0"><i style="width:76.00%"></i><span class="sr-only">WISP </span>19.00</div><div class="meter s1"><i style="width:31.64%"></i><span class="sr-only">ASPIRE </span>7.91</div><div class="meter s3"><i style="width:61.16%"></i><span class="sr-only">Direct Control </span>15.29</div><div class="meter s2"><i style="width:62.56%"></i><span class="sr-only">PPO (oracle) </span>15.64</div></div></div></div>
       <details id="simulation-table"><summary>All results, including output tokens and median update time</summary>
         <div class="scroll"><table aria-label="Simulation results">
-          <caption>Bold marks the fewest practice rollouts, highest success rate and greatest mean rotation among WISP, ASPIRE and Direct Control. We evaluated each of these three methods on 16 unseen starts per session across 10 sessions. Output tokens are the mean per Astra session during practice, excluding evaluation. We use the final cumulative count for resumed sessions.</caption>
           <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
           <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
           <th scope="col">Median update<br>(s)</th><th class="review-edit" scope="col">Output<br>tokens</th></tr></thead>
@@ -837,7 +835,6 @@ save_network({
       <div class="graph angles"><div class="measure"><b>No perturbations</b><div><div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div><div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div></div></div><div class="measure"><b>Perturbations in trials and evaluation</b><div><div class="meter s0"><i style="width:35.72%"></i><span class="sr-only">WISP </span>8.93</div><div class="meter s1"><i style="width:15.00%"></i><span class="sr-only">ASPIRE </span>3.75</div></div></div></div>
       <details><summary>View robustness results, including rollouts and update times</summary>
         <div class="scroll"><table aria-label="Tennis ball robustness results">
-          <caption>For WISP and ASPIRE, bold marks the lower rollout count, higher success rate and greater mean rotation.</caption>
           <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
           <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
           <th scope="col">Median update<br>(s)</th></tr></thead>
@@ -845,8 +842,6 @@ save_network({
         </table></div>
       </details>
     </figure>
-
-    <p class="table-note review-edit">Evaluation protocol: 10 independent sessions per VLM method, evaluated on 16 unseen starts per session (160 evaluation rollouts per task, 20 s horizon at 20 Hz). PPO (oracle) counts cumulative training rollouts to the earliest saved checkpoint matching WISP's success rate within 2.5 percentage points. Full details in Section V-A of the paper.</p>
   </div>
 </section>
 
