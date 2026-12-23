@@ -373,7 +373,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
 @media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
 </style>
-<link rel="stylesheet" href="site/traces.css?v=5">
+<link rel="stylesheet" href="site/traces.css?v=8">
 <style>
 #simulation-table table { min-width:480px }
 #simulation-table th[scope="row"] { white-space:nowrap }
@@ -850,16 +850,16 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
 <section id="appendix" class="copy-col" aria-labelledby="appendix-title" hidden>
   <h2 id="appendix-title">Appendix</h2>
   <section id="agent-traces" aria-labelledby="trace-heading">
-  <h3 id="trace-heading">Agent traces</h3>
-  <p>Select a rollout to replay it. Dots mark Astra’s original messages.</p>
+  <h3 id="trace-heading">How Astra developed these policies</h3>
+  <p>Move through the rollouts of one session per task to see how the hand moves, what Astra found and what it changed next. Rotation figures are Astra’s own estimates from the recordings.</p>
   <div class="trace-tabs" role="group" aria-label="Simulation task"></div>
   <div class="trace-box">
     <div class="trace-bar">
       <strong>Rollout <output for="trace-slider"></output></strong>
-      <span class="trace-key">Astra message</span>
       <button type="button" aria-label="Previous rollout">←</button>
       <button type="button" aria-label="Next rollout">→</button>
     </div>
+    <p class="trace-key">denotes a key change</p>
     <div class="trace-timeline">
       <div class="trace-ticks" aria-hidden="true"></div>
       <input type="range" id="trace-slider" min="1" max="32" value="1" aria-label="Rollout">
@@ -871,21 +871,8 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
       </figure>
       <div class="trace-reply">
         <div class="trace-message" aria-live="polite"></div>
-        <button type="button" class="trace-code-link">View code &amp; tool calls ↓</button>
+        <button type="button" class="trace-jump"></button>
       </div>
-    </div>
-    <details class="trace-weights"><summary></summary><div></div></details>
-    <details class="trace-feedback"><summary>Simulator feedback</summary><div></div></details>
-    <details class="trace-activity"><summary></summary><div></div></details>
-    <div class="trace-links">
-      <button type="button" aria-expanded="false" aria-controls="trace-source">Original prompt &amp; input image</button>
-      <a class="trace-download">Download full trace ↓</a>
-    </div>
-    <div class="trace-source" id="trace-source" hidden>
-      <figure><img class="trace-input" loading="lazy" alt=""><figcaption>Input image at session start</figcaption></figure>
-      <strong>Exact system prompt</strong><button type="button">Copy prompt</button>
-      <pre tabindex="0" aria-label="Original system prompt"></pre>
-      <strong>Initial plan</strong><p class="trace-plan"></p>
     </div>
   </div>
   </section>
@@ -1149,6 +1136,7 @@ Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run
 
 </script>
 <script src="site/trace-data.js"></script>
-<script src="site/traces.js?v=5"></script>
+<script src="site/trace-summary.js"></script>
+<script src="site/traces.js?v=9"></script>
 </body>
 </html>
