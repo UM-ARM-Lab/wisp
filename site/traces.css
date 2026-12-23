@@ -1,0 +1,71 @@
+#appendix { margin:0 auto; padding:42px 0 54px; border-top:1px solid var(--rule); scroll-margin-top:10px }
+#appendix h2 { font-size:clamp(28px,4vw,34px); margin-bottom:12px }
+#agent-traces > p:first-of-type { font:inherit; color:inherit }
+#agent-traces p { text-align:left; hyphens:none }
+#agent-traces small { display:block; margin-top:12px; font-size:14px; line-height:1.5; color:var(--muted) }
+.trace-tabs { display:flex; gap:6px; margin:22px 0 12px; flex-wrap:wrap }
+.trace-tabs button { font-size:15px; font-weight:500; color:#494952; padding:6px 15px; border-radius:24px }
+.trace-tabs button:hover { background:var(--light) }
+.trace-tabs button[aria-pressed=true] { color:white; background:var(--blue) }
+.trace-box { background:white; border-radius:14px; padding:0 22px 5px; box-shadow:0 1px 4px #17274912 }
+.trace-bar { display:flex; align-items:center; gap:12px; padding:16px 0 }
+.trace-bar strong { font-size:15px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+.trace-bar button { font:20px/1 system-ui; width:33px; height:33px; border-radius:50%; background:var(--band); color:var(--blue); flex:none }
+.trace-bar button:hover:enabled { background:var(--light) }
+.trace-bar button:disabled { opacity:.4; cursor:default }
+#trace-slider { flex:1; min-width:0; margin:0 6px 0 10px; cursor:pointer; height:32px; accent-color:var(--blue); appearance:none; background:linear-gradient(to right,var(--blue) var(--progress),var(--rule) var(--progress)) center/100% 4px no-repeat }
+.trace-frames { display:flex; gap:3px; border-radius:8px; overflow:hidden; background:var(--band) }
+.trace-frames figure { position:relative; flex:1; margin:0; min-width:0 }
+.trace-frames img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover }
+.trace-frames figcaption { position:absolute; left:7px; bottom:7px; padding:3px 7px; color:white; background:#12161bbd; font:12px/1.4 var(--mono); border-radius:4px }
+.trace-reply { padding:20px 0 16px }
+.trace-byline { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:6px }
+.trace-byline strong { font-size:16px; color:var(--blue) }
+.trace-byline span { color:var(--muted); font-size:14px }
+.trace-message { white-space:pre-wrap; overflow-wrap:anywhere; font-size:16px; line-height:1.6 }
+.trace-jump { margin-top:10px; font-size:14px; font-weight:500; color:var(--blue) }
+.trace-jump:hover { text-decoration:underline }
+.trace-box details { border-top:1px solid #e8e9ee; font-size:15px }
+.trace-box summary { padding:11px 0; list-style:none; font-weight:500 }
+.trace-box summary::-webkit-details-marker { display:none }
+.trace-box summary::after { content:'+'; float:right; color:var(--blue); font-size:18px }
+.trace-box details[open] summary::after { content:'−' }
+.trace-box details div { padding-bottom:14px; white-space:pre-wrap; overflow-wrap:anywhere }
+.trace-box details p + p, .trace-box details p + b { display:block; margin-top:8px }
+.trace-feedback div { font:13px/1.55 var(--mono); color:#414857 }
+@media(max-width:620px) {
+  .trace-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px }
+  .trace-tabs button { font-size:14px; padding:6px }
+  .trace-box { padding:0 12px 3px }
+  .trace-bar { gap:6px }
+  .trace-bar strong { font-size:13px }
+  .trace-frames figcaption { font-size:10px; left:3px; bottom:3px; padding:1px 4px }
+  .trace-message { font-size:15px }
+}
+.trace-box .trace-prompt { border-top:0; border-bottom:1px solid #e8e9ee }
+.trace-source button { display:block; margin:0 0 8px auto; color:var(--blue); font-size:14px; font-weight:500 }
+.trace-source pre { margin:0; max-height:min(46vh,420px); overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--band); border-radius:8px; padding:16px; color:var(--ink); font:13px/1.65 var(--mono); letter-spacing:0 }
+.trace-box .trace-weights { border:0; border-bottom:1px solid var(--rule); color:var(--blue) }
+.trace-weights div { color:var(--ink); font-size:14px }
+#agent-traces .trace-weights small { font:12px/1.6 var(--mono); margin-top:2px }
+.trace-weights code { display:inline-block; min-width:42px; font-weight:600 }
+.trace-muted { font-size:14px; color:var(--muted) }
+.trace-message p + .trace-byline { margin-top:12px }
+.trace-activity div { max-height:65vh; overflow:auto; padding-right:6px }
+.trace-box .trace-activity div > b { display:block; color:var(--blue); margin:14px 0 8px }
+.trace-activity div > p { margin:12px 0; font-size:14px }
+.trace-activity article { margin-bottom:14px }
+.trace-activity article span { font:12px/2 var(--mono); color:var(--muted) }
+.trace-activity article details { font-size:13px; border:none; color:var(--blue) }
+.trace-activity article summary { padding:5px 0 }
+.trace-activity pre, .trace-feedback pre { background:var(--band); border-radius:6px; margin:0; padding:12px; font:13px/1.6 var(--mono); color:var(--ink); overflow:auto; max-height:44vh; white-space:pre-wrap; overflow-wrap:anywhere }
+.trace-activity div > code { display:block; margin:12px 0; color:var(--blue) }
+.trace-box .trace-analysis { border-top:0; border-bottom:1px solid #e8e9ee }
+.trace-analysis b { display:block; color:var(--blue); font-size:14px; margin-bottom:8px }
+html:has(#agent-traces:target, #appendix:target) { scroll-behavior:auto }
+
+#trace-heading { margin:26px 0 10px; font-size:clamp(22px,3vw,26px) }
+@media(max-width:760px) {
+  .jump { gap:0; justify-content:space-evenly; padding-inline:3px; flex-wrap:wrap }
+  .jump a { font-size:clamp(11px,3vw,15px) }
+}
