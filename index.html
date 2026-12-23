@@ -65,8 +65,6 @@ button { background:none; border:0; padding:0 }
 .highlights dd { margin:0; white-space:nowrap }
 .highlights dt { color:#505058; font-size:14px; line-height:1.25; font-weight:500 }
 .dialog-bar,.chart figcaption { justify-content:space-between; gap:14px }
-.copy { gap:6px; font-weight:500; font-size:14px; color:var(--blue); border-radius:100px; padding:7px 13px; background:var(--light) }
-.copy:hover { background:#ffffff45 }
 .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px }
 @media (min-width:1090px) {
   #demos { width:min(1280px,100vw - 2 * var(--edge)) }
@@ -170,10 +168,18 @@ code { font:400 .87em/1.6 var(--mono); color:#203f76 }
 @keyframes flow { to { stroke-dashoffset:-95 } }
 details { font-size:16px }
 summary { color:var(--blue); font-weight:500 }
-.prompt { background:white; border-radius:14px; margin:26px 0; overflow:hidden; border:1px solid var(--rule) }
-.prompt summary { padding:16px 22px }
-.code-box { position:relative; background:#162439; color:white }
-.copy { position:absolute; top:12px; right:14px; color:white; background:#ffffff24; padding:4px 13px; font-size:13px }
+.prompt-box { background:#f7f7f7; border:1px solid #4d4d4d; border-radius:10px; overflow:hidden }
+.prompt-title { background:#4d4d4d; color:white; font-weight:600; font-size:16px; padding:8px 24px }
+.prompt-body { columns:2; column-gap:36px; padding:20px 24px 22px; font-size:14px; line-height:1.5; letter-spacing:0 }
+.prompt-body h4 { margin:18px 0 6px; font:600 16px/1.3 var(--display); break-after:avoid }
+.prompt-body h4:first-child { margin-top:0 }
+.prompt-body p { margin:0 0 9px; text-align:left; hyphens:none; orphans:3; widows:3 }
+.prompt-body code { color:inherit; font-size:12.5px; overflow-wrap:anywhere }
+.prompt-body pre { white-space:pre; overflow-x:auto; margin:0 0 9px; padding:0 0 0 14px; font:400 12px/1.55 var(--mono); break-inside:avoid }
+.prompt-body dl { display:grid; grid-template-columns:auto 1fr; gap:1px 14px; margin:0 0 9px; padding-left:14px; break-inside:avoid }
+.prompt-body dd { margin:0 }
+.prompt-figure figcaption { padding-top:12px; text-align:center; font-size:14px; color:var(--muted) }
+@media (max-width:734px) { .prompt-body { columns:1; padding:16px 16px 18px } .prompt-title { padding:8px 16px } .prompt-body pre { padding-left:0; font-size:11.5px } }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:26px 22px }
 pre code { color:#e3ecfd; font-size:14px; letter-spacing:0 }
 .chart { background:var(--band); padding:clamp(20px,3.8vw,42px); border-radius:22px }
@@ -351,7 +357,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
 @media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
 </style>
-<link rel="stylesheet" href="site/traces.css?v=10">
+<link rel="stylesheet" href="site/traces.css?v=11">
 <style>
 #simulation-table table { min-width:480px }
 #simulation-table th[scope="row"] { white-space:nowrap }
@@ -415,7 +421,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
         <button class="toggle" type="button" aria-label="Play Spin a PVC pipe" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Spin a PVC pipe</span><small>9 rollouts</small></figcaption>
+      <figcaption><span>Spin a PVC pipe</span><small>12 rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-tennis" aria-label="Rotate a tennis ball">
       <div class="movie">
@@ -537,42 +543,50 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
 <p><em>Between rollouts, the agent revises the network using frames and sensor traces. During a rollout, the network controls the hand using live sensor feedback.</em></p>
 <p>WISP <em>deliberately</em> strips away task-specific scaffolding—there are no reward functions, demonstrations, or simulators.</p>
 <p>The agent only has access to a <strong>Python sandbox</strong> with basic math and image tools, such as NumPy, SciPy, and Matplotlib. The sandbox contains no simulation of the task, so a policy can only be tested by running it on the robot, which counts toward the budget. The sandbox gives the agent the flexibility to run basic computations and write python scripts. We found that giving the agent too much freedom can be harmful; when we also gave the agent internet access it tried to write its own simulator, which was not accurate enough, and performance degraded.</p>
-<details class="prompt"><summary>A real-world prompt (excerpt)</summary>
-      <div class="code-box"><button class="copy" type="button" hidden>Copy</button>
-      <pre><code class="language-text"># Goal
-
-Keep the tennis ball in the hand and rotate it clockwise as fast as possible for the full 20 seconds, viewed from above. Keep it turning throughout the run.
-
-A run succeeds if you hold the ball for the full 20 seconds and complete at least one full net clockwise turn (360°, 2π rad). Reverse motion subtracts from progress. Keep rotating after the first turn. Maximize the number of net clockwise turns you can reliably complete in 20 seconds without dropping the ball.
-
-Estimate net turns from the recordings and report uncertainty when the markings are hard to follow. Average rpm is three times the net turns in a full run. Use the trial budget to improve speed and retest your fastest promising policy unchanged across fresh placements. Report both its speed and how often it succeeds.
-
-# Experiment
-
-You give the weights of a neural network that controls a robot hand. The hand is a real right Allegro V5 B, fixed palm up. Write the weights yourself without training or fitting. You have 20 trials of one run each. The operator resets the hand, places the ball (about 67 mm across, 58 g), starts each run and stops it on a drop. Placement varies. Use live feedback to adapt to the hand and ball. The preview may show the empty hand before Reset.
-
-# Interface
-
-In the hand frame +Y follows the extended fingers, +X points toward the index finger and +Z points up. See `/work/data/allegro_hand.urdf` for kinematics in metres. Gravity is compensated. Joint references are rate limited to 47.75°/s. Measured angles may lag their targets.
-
-```text
-x = [s(t), ..., s(t-H+1), memory]
+<figure class="prompt-figure inset" id="prompt">
+<div class="prompt-box">
+<div class="prompt-title">Prompt template</div>
+<div class="prompt-body">
+<h4>Goal</h4>
+<p><i>⟨task and success condition⟩</i></p>
+<p>Prioritize reliability, then <i>⟨speed or number of turns⟩</i>.</p>
+<h4>Experiment</h4>
+<p>You give the weights of a neural network that controls a robot hand. The hand is a real right Allegro V5, wrist fixed and <i>⟨palm orientation⟩</i>. Write the weights yourself without training or fitting.</p>
+<p>You have up to 20 trials (one real run each) and may end the session early once you can reliably <i>⟨meet the goal⟩</i>. <i>⟨Operator setup.⟩</i> Placement can vary and runs can end early.</p>
+<p>After each trial, watch the rollout and inspect the sensor data to understand the task, what happened, and why. Use these observations to iteratively refine the network weights through your own reasoning, without training or fitting.</p>
+<h4>Interface</h4>
+<p>In the hand frame, +X points toward the index finger, +Y along the extended fingers, and +Z out of the palm. See <code>/work/data/allegro_hand.urdf</code> for kinematics in metres.</p>
+<p>At 20 Hz, each observation <code>s</code> contains 48 values in finger order index, middle, ring, thumb.</p>
+<dl>
+<dt><code>s[0:16]</code></dt><dd>measured joint angles in radians, four per finger</dd>
+<dt><code>s[16:32]</code></dt><dd>joint targets in radians</dd>
+<dt><code>s[32:44]</code></dt><dd>fingertip XYZ positions in units of 100 mm</dd>
+<dt><code>s[44:48]</code></dt><dd>signed fingertip pressures in Pa, one per finger</dd>
+</dl>
+<p>Pressure is relative to an empty-hand zero, with about 20 ms of filtering delay. It can decay during sustained contact or become negative after release.</p>
+<p>You decide which measurements to use, including whether to use pressure. Choose the history length <var>H</var> ≥ 1 and memory size <var>M</var> ≥ 0. <var>H</var> = 1 includes only the current observation. <var>M</var> = 0 disables memory.</p>
+<p>Missing history repeats the first observation. Memory starts at zero.</p>
+<pre>x = [s(t), ..., s(t-H+1), memory]
 a = clip(network(x), -1, 1)
-target = clip_to_joint_limits(target + a[:16] / 24)
-memory = clip(memory + a[16:] / 8, -1, 1)
-```
-
-Use H ≥ 1 and M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Choose affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).
-
-Use Python in `/work`.
-
-```python
-from handnet import save_network
-save_network({&quot;activation&quot;: &quot;elu&quot;, &quot;history&quot;: H, &quot;memory&quot;: M, &quot;layers&quot;: [(W1, b1), ..., (Wn, bn)]})
-```
-
-Call `run_trial()` to test the saved network. Inspect the overview and `/work/data/trial_&lt;k&gt;.npz`. Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.
-</code></pre></div></details>
+target = clip_to_joint_limits(
+    target + a[:16] / 24)
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+<p>Each joint target can change by at most 1/24 rad per step (about 47.75°/s).</p>
+<p>Use affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + <var>M</var>. Weight shapes are (outputs, inputs).</p>
+<h4>Tools</h4>
+<p>Use Python in <code>/work</code>. Save your network before testing it.</p>
+<pre>from handnet import save_network
+save_network({
+    "activation": "elu",
+    "history": H, "memory": M,
+    "layers": [(W1, b1), ..., (Wn, bn)]
+})</pre>
+<p>Call <code>run_trial()</code> to test the saved network. Judge each run yourself using the overview, recordings and sensor data. The observations are stored under <code>x1</code> in <code>/work/data/trial_&lt;k&gt;.npz</code>.</p>
+<p>Use <code>view_trial(trial=1, run=1, time=0)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for a frame sequence in the rollout video. Leave your best network saved and briefly describe it.</p>
+</div>
+</div>
+<figcaption class="review-edit">Prompt template for the real-world tasks. The parts in angle brackets depend on the task. The <a href="#real-prompts">appendix</a> lists the task goals.</figcaption>
+</figure>
 <p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
 <h3 class="step"><span>1.</span> Synthesize weights in the sandbox</h3>
 <p>Reasoning from physical priors (and any previous rollouts), the agent uses Python to define a compact neural network and explicitly write its weights via <code>save_network()</code>.</p>
@@ -618,9 +632,9 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
 </tr>
 <tr>
 <td><a href="#demo-pvc">Spin a PVC pipe</a></td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
 <td style="text-align: right;"><span class="success">17/30</span></td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">19</td>
 </tr>
 <tr>
 <td><a href="#demo-tennis">Rotate a tennis ball</a></td>
@@ -761,7 +775,7 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
   <h2 id="appendix-title">Appendix</h2>
   <section id="agent-traces" aria-labelledby="trace-heading">
   <h3 id="trace-heading">How Astra developed these policies</h3>
-  <p>Move through the rollouts of one session per task to see how the hand moves, what Astra found and what it changed next. Rotation figures are Astra’s own estimates from the recordings.</p>
+  <p>Move through the rollouts of one session per task to see how the hand moves and what Astra found. Rotation figures are Astra’s own estimates from the recordings.</p>
   <div class="trace-groups"></div>
   <div class="trace-box">
     <div class="trace-bar">
@@ -803,58 +817,8 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
   </table></div>
   </section>
   <section id="real-prompts" class="real-world" aria-labelledby="prompts-heading">
-  <h3 id="prompts-heading">Real-world prompts</h3>
-  <p>The prompts for the real-world tasks share one template. The parts in angle brackets depend on the task. The table summarizes the goal and the success condition of each task, with rotation directions as seen from above.</p>
-  <div class="trace-box"><details class="trace-prompt"><summary>Prompt template</summary><div class="trace-source"><pre tabindex="0" aria-label="Prompt template for the real-world tasks"># Goal
-
-<em>&lt;task and success condition&gt;</em>
-
-Prioritize reliability, then <em>&lt;speed or number of turns&gt;</em>.
-
-# Experiment
-
-You give the weights of a neural network that controls a robot hand. The hand is a real right Allegro V5, wrist fixed and <em>&lt;palm orientation&gt;</em>. Write the weights yourself without training or fitting.
-
-You have up to 20 trials (one real run each) and may end the session early once you can reliably <em>&lt;meet the goal&gt;</em>. <em>&lt;Operator setup.&gt;</em> Placement can vary and runs can end early.
-
-After each trial, watch the rollout and inspect the sensor data to understand the task, what happened, and why. Use these observations to iteratively refine the network weights through your own reasoning, without training or fitting.
-
-# Interface
-
-<em>&lt;Hand frame.&gt;</em> See `/work/data/allegro_hand.urdf` for kinematics in metres.
-
-At 20 Hz, each observation `s` contains 48 values in finger order index, middle, ring, thumb.
-
-- `s[0:16]`: measured joint angles in radians, four per finger
-- `s[16:32]`: joint targets in radians
-- `s[32:44]`: fingertip XYZ positions in units of 100 mm
-- `s[44:48]`: signed fingertip pressures in Pa, one per finger
-
-Pressure is relative to an empty-hand zero, with about 20 ms of filtering delay. It can decay during sustained contact or become negative after release.
-
-You decide which measurements to use, including whether to use pressure. Choose the history length H ≥ 1 and memory size M ≥ 0. H = 1 includes only the current observation. M = 0 disables memory.
-
-Missing history repeats the first observation. Memory starts at zero.
-
-x = [s(t), ..., s(t-H+1), memory]
-a = clip(network(x), -1, 1)
-target = clip_to_joint_limits(target + a[:16] / 24)
-memory = clip(memory + a[16:] / 8, -1, 1)
-
-Each joint target can change by at most 1/24 rad per step (about 47.75°/s).
-
-Use affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).
-
-# Tools
-
-Use Python in `/work`. Save your network before testing it.
-
-from handnet import save_network
-save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})
-
-Call `run_trial()` to test the saved network. Judge each run yourself using the overview, recordings and sensor data. The observations are stored under `x1` in `/work/data/trial_&lt;k&gt;.npz`.
-
-Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. <em>&lt;What to check.&gt;</em> Leave your best network saved and briefly describe it.</pre></div></details></div>
+  <h3 id="prompts-heading">Real-world task goals</h3>
+  <p>The real-world tasks share one <a href="#prompt">prompt template</a>. The table summarizes the goal and the success condition of each task, with rotation directions as seen from above.</p>
   <div class="scroll"><table class="real-tasks" aria-label="Goals and success conditions in the real-world prompts">
     <thead><tr><th scope="col">Task</th><th scope="col">Goal</th><th scope="col">Success condition</th><th scope="col">Palm</th><th scope="col">Time limit (s)</th></tr></thead>
     <tbody>
@@ -1027,7 +991,7 @@ Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run
     demos.forEach(d => { d.enabled = !motion.matches; });
     updateAll();
   });
-  for (const button of document.querySelectorAll('.copy, .copy-bibtex')) {
+  for (const button of document.querySelectorAll('.copy-bibtex')) {
     if (!navigator.clipboard?.writeText) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
@@ -1046,8 +1010,8 @@ Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run
 
 </script>
 <script src="site/trace-data.js?v=2"></script>
-<script src="site/trace-summary.js?v=2"></script>
-<script src="site/trace-real.js?v=8"></script>
-<script src="site/traces.js?v=14"></script>
+<script src="site/trace-summary.js?v=3"></script>
+<script src="site/trace-real.js?v=11"></script>
+<script src="site/traces.js?v=16"></script>
 </body>
 </html>
