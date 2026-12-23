@@ -109,9 +109,7 @@
   select(Math.max(0, wispTraces.findIndex(t => t.key === params.get('trace'))));
   const rollout = Number(params.get('rollout'));
   if (Number.isInteger(rollout) && rollout >= 1 && rollout <= trials.length) show(rollout);
-  const appendix = document.getElementById('appendix');
-  appendix.hidden = false;
-  const anchor = location.hash === '#appendix' ? appendix : location.hash === '#agent-traces' ? root : null;
+  const anchor = location.hash === '#agent-traces' ? root : location.hash === '#development' ? root.closest('section') : null;
   if (anchor) {
     const controller = new AbortController();
     const cancel = () => controller.abort();
