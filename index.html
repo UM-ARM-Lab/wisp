@@ -373,7 +373,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
 @media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
 </style>
-<link rel="stylesheet" href="site/traces.css">
+<link rel="stylesheet" href="site/traces.css?v=2">
 <style>
 #simulation-table table { min-width:580px }
 #simulation-table th[scope="row"] { white-space:nowrap }
@@ -602,7 +602,7 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
 <hr />
 <p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, exactly the same setup can be used for both.</p>
 </div></section>
-<section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> hand with 16 degrees of freedom. Across all six real-world tasks, the policy combines joint measurements with tactile feedback from the fingertips at 20 Hz. A camera records each rollout for the agent to review afterward.</p>
+<section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> hand with 16 degrees of freedom. <span class="review-edit">The hand provides joint measurements and tactile feedback from the fingertips at 20 Hz, and Astra decides which of them each policy uses (<a href="#real-networks">details in the appendix</a>).</span> A camera records each rollout for the agent to review afterward.</p>
 <h3>Real-world results</h3>
 <p>For each task, we report how many rollouts Astra used to develop the policy and how many of 30 separate evaluation rollouts the policy completed successfully. Select a task to watch the corresponding recording.</p>
 <div class="hardware"><table aria-label="Policy development and hardware evaluations">
@@ -874,6 +874,87 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
     <details class="trace-plan"><summary>Initial plan</summary><div></div></details>
   </div>
   <small>Each rollout uses a saved network. The agent can reuse it on a new start or change it between trials. Rotation estimates in messages are Astra’s own.</small>
+  </section>
+  <section id="real-networks" class="real-world" aria-labelledby="networks-heading">
+  <h3 id="networks-heading">Real-world policy networks</h3>
+  <p>The table lists the layer widths of the final policies, from input to output. Parameter counts include weights and biases.</p>
+  <p>The four fingertip tactile sensors measure pressure, subject to filtering delay, occasional spurious readings, and signal decay during sustained contact. In most tasks, proprioception was sufficient to infer the state, so the agent used only 44 proprioceptive and one or two memory values as inputs. For tube spinning, the policy also uses tactile feedback to regulate grasp strength. In all tasks, the agent used tactile data to analyze rollouts.</p>
+  <div class="scroll"><table aria-labelledby="networks-heading">
+    <thead><tr><th scope="col">Task</th><th scope="col">Network architecture</th><th scope="col">Parameters</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tennis ball</th><td>46 → 18</td><td>846</td></tr>
+      <tr><th scope="row">Tube (PVC pipe)</th><td>49 → 68 → 17</td><td>4,573</td></tr>
+      <tr><th scope="row">Screwdriver turning</th><td>45 → 215 → 64 → 17</td><td>24,819</td></tr>
+      <tr><th scope="row">Screwdriver aligning</th><td>45 → 50 → 64 → 17</td><td>6,669</td></tr>
+      <tr><th scope="row">Nut aligning and threading</th><td>45 → 190 → 64 → 17</td><td>22,069</td></tr>
+      <tr><th scope="row">Open bottle cap</th><td>45 → 78 → 17</td><td>4,931</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+  <section id="real-prompts" class="real-world" aria-labelledby="prompts-heading">
+  <h3 id="prompts-heading">Real-world prompts</h3>
+  <p>The prompts for the real-world tasks share one template. The parts in angle brackets depend on the task. The table summarizes the goal and the success condition of each task, with rotation directions as seen from above.</p>
+  <div class="trace-box"><details class="trace-prompt"><summary>Prompt template</summary><div class="trace-source"><pre tabindex="0" aria-label="Prompt template for the real-world tasks"># Goal
+
+<em>&lt;task and success condition&gt;</em>
+
+Prioritize reliability, then <em>&lt;speed or number of turns&gt;</em>.
+
+# Experiment
+
+Design a neural controller from scratch for a real right Allegro V5 hand, wrist fixed and <em>&lt;palm orientation&gt;</em>. Write the weights yourself without training or fitting.
+
+You have up to 20 trials (one real run each) and may end the session early once you can reliably <em>&lt;meet the goal&gt;</em>. <em>&lt;Operator setup.&gt;</em> Placement can vary and runs can end early.
+
+After each trial, watch the rollout and inspect the sensor data to understand the task, what happened, and why. Use these observations to iteratively refine the network weights through your own reasoning, without training or fitting.
+
+# Interface
+
+<em>&lt;Hand frame.&gt;</em> See `/work/data/allegro_hand.urdf` for kinematics in metres.
+
+At 20 Hz, each observation `s` contains 48 values in finger order index, middle, ring, thumb.
+
+- `s[0:16]`: measured joint angles in radians, four per finger
+- `s[16:32]`: joint targets in radians
+- `s[32:44]`: fingertip XYZ positions in units of 100 mm
+- `s[44:48]`: signed fingertip pressures in Pa, one per finger
+
+Pressure is relative to an empty-hand zero, with about 20 ms of filtering delay. It can decay during sustained contact or become negative after release.
+
+You decide which measurements to use, including whether to use pressure. Choose the history length H ≥ 1 and memory size M ≥ 0. H = 1 includes only the current observation. M = 0 disables memory.
+
+Missing history repeats the first observation. Memory starts at zero.
+
+x = [s(t), ..., s(t-H+1), memory]
+a = clip(network(x), -1, 1)
+target = clip_to_joint_limits(target + a[:16] / 24)
+memory = clip(memory + a[16:] / 8, -1, 1)
+
+Each joint target can change by at most 1/24 rad per step (about 47.75°/s).
+
+Use affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).
+
+# Tools
+
+Use Python in `/work`. Save your network before testing it.
+
+from handnet import save_network
+save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})
+
+Call `run_trial()` to test the saved network. Judge each run yourself using the overview, recordings and sensor data. The observations are stored under `x1` in `/work/data/trial_&lt;k&gt;.npz`.
+
+Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. <em>&lt;What to check.&gt;</em> Leave your best network saved and briefly describe it.</pre></div></details></div>
+  <div class="scroll"><table class="real-tasks" aria-label="Goals and success conditions in the real-world prompts">
+    <thead><tr><th scope="col">Task</th><th scope="col">Goal</th><th scope="col">Success condition</th><th scope="col">Palm</th><th scope="col">Time limit (s)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Align screwdriver</th><td>Align the Phillips screwdriver with the screw, then turn it</td><td>Tip seated in the screw recess, followed by two small turns</td><td>Vertical</td><td>20</td></tr>
+      <tr><th scope="row">Turn screwdriver</th><td>Turn the screwdriver</td><td>Two full turns</td><td>Vertical</td><td>20</td></tr>
+      <tr><th scope="row">Align and thread nut</th><td>Align the nut with the bolt, then thread it on</td><td>Two full net turns after engagement, with the nut visibly advancing down the bolt</td><td>Down</td><td>40</td></tr>
+      <tr><th scope="row">Remove bottle cap</th><td>Remove the cap from a bottle</td><td>Cap completely clear of the bottle</td><td>Vertical</td><td>40</td></tr>
+      <tr><th scope="row">Rotate tennis ball</th><td>Rotate the ball clockwise</td><td>Ball held for the full 20 s, at least one net turn</td><td>Up</td><td>20</td></tr>
+      <tr><th scope="row">Spin tube (PVC pipe)</th><td>Rotate the tube counterclockwise</td><td>Tube held for the full 20 s, at least one net turn</td><td>Up</td><td>20</td></tr>
+    </tbody>
+  </table></div>
   </section>
 </section>
 </main>

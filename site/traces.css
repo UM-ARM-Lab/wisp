@@ -69,3 +69,20 @@ html:has(#agent-traces:target, #appendix:target) { scroll-behavior:auto }
   .jump { gap:0; justify-content:space-evenly; padding-inline:3px; flex-wrap:wrap }
   .jump a { font-size:clamp(11px,3vw,15px) }
 }
+
+/* Real-world networks and prompts */
+.real-world h3 { margin:42px 0 10px; font-size:clamp(22px,3vw,26px) }
+.real-world p { text-align:left; hyphens:none }
+.real-world p + p { margin-top:14px }
+.real-world .scroll { margin-top:20px }
+.real-world :is(th,td) { padding:12px 10px }
+.real-world tbody th { font-weight:500 }
+.real-world td { font-variant-numeric:tabular-nums }
+#real-networks :is(th,td):last-child { text-align:right }
+#real-networks td { white-space:nowrap }
+.real-world .trace-box { margin-top:20px }
+.real-world .trace-prompt { border-bottom:0 }
+.real-tasks { min-width:640px }
+@media(max-width:620px) {
+  .real-world :is(th,td) { padding:10px 6px; font-size:14px }
+}
