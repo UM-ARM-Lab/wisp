@@ -3,7 +3,20 @@
   const get = selector => root.querySelector(selector);
   const slider = get('#trace-slider');
   const [prev, next] = root.querySelectorAll('.trace-bar button');
-  const jump = get('.trace-jump');
+  const ticks = get('.trace-ticks');
+  const toggle = get('.trace-links button');
+  const promptPanel = get('.trace-source');
+  toggle.onclick = () => {
+    promptPanel.hidden = !promptPanel.hidden;
+    toggle.setAttribute('aria-expanded', String(!promptPanel.hidden));
+    if (!promptPanel.hidden) promptPanel.scrollIntoView({block:'nearest'});
+  };
+  get('.trace-code-link').onclick = () => {
+    const panel = get('.trace-activity');
+    panel.open = true;
+    panel.querySelector('summary').focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+  };
   const tabs = get('.trace-tabs');
   const el = (tag, text) => {
     const node = document.createElement(tag);
@@ -60,16 +73,22 @@
   function show(n) {
     const last = trials.length;
     slider.value = n;
-    slider.style.setProperty('--progress', (n - 1) / (last - 1) * 100 + '%');
+    [...ticks.children].forEach((tick, i) => {
+      tick.classList.toggle('current', i === n - 1);
+      tick.classList.toggle('past', i < n - 1);
+    });
+    slider.setAttribute('aria-valuetext', n + ' of ' + last + (trials[n-1].messages.length ? ', Astra message' : ''));
     get('output').textContent = n + ' / ' + last;
     prev.disabled = n === 1;
     next.disabled = n === last;
     renderResult(n);
 
     const trial = trials[n-1];
+    const steps = Number(trial.run.match(/(\d+) steps?/)[1]);
+    get('.trace-duration').textContent = 'Rollout result · ' + (steps / 20).toFixed(2).replace(/0$/, '') + ' s';
     const diff = get('.trace-weights div');
     const status = n === 1 ? 'Initial network' : trial.changes.length ? 'Network updated' : 'Network reused';
-    get('.trace-weights summary').textContent = status + (n > 1 ? ' · vs. rollout ' + (n-1) : '');
+    get('.trace-weights summary').textContent = 'Network weights · ' + (n === 1 ? 'Initial values' : trial.changes.length ? 'Updated' : 'Unchanged');
     diff.replaceChildren();
     if (task.key === 'pokes') {
       get('.trace-weights summary').textContent = status + ' · ' + (n < 9 ? 'No force feedback' : n === 9 ? 'Force feedback added' : 'Force feedback active');
@@ -91,22 +110,27 @@
     }
 
     const reply = get('.trace-message');
+    reply.scrollTop = 0;
     reply.replaceChildren();
     for (const [phase, text] of trial.messages) {
       const byline = el('div', '');
       byline.className = 'trace-byline';
-      byline.append(el('strong', 'GPT-6.3 Astra'), el('span', phase + (n === last ? '' : ' ' + n)));
+      byline.append(el('strong', 'Astra'), el('span', phase + (n === last ? '' : ' ' + n)));
       const body = el('p', '');
       message(body, text);
       reply.append(byline, body);
     }
     if (!trial.messages.length) {
-      const quiet = el('p', 'No message from Astra for this rollout.');
-      quiet.className = 'trace-muted';
-      reply.append(quiet);
+      const upcoming = trials.findIndex((item,i) => i >= n && item.messages.length);
+      reply.append(el('strong', 'Rollout ' + n), el('p', 'Astra ran this rollout without a written message. ' +
+        (trial.changes.length ? 'The network changed since rollout ' : 'The network was unchanged from rollout ') + (n-1) + '.'));
+      if (upcoming >= 0) {
+        const go = el('button', 'Next Astra message · Rollout ' + (upcoming+1) + ' →');
+        go.type = 'button';
+        go.onclick = () => show(upcoming + 1);
+        reply.append(go);
+      }
     }
-    jump.hidden = n === last;
-    jump.onclick = () => show(n + 1);
     get('.trace-activity summary').textContent = 'Code & tool calls · ' + trial.commands + (trial.commands === 1 ? ' command' : ' commands');
     get('.trace-feedback summary').textContent = 'Simulator feedback · ' + trial.run.match(/\d+ steps?/)[0];
     for (const panel of panels) {
@@ -139,6 +163,7 @@
   async function fill(panel) {
     const key = task.key, n = slider.valueAsNumber;
     const body = panel.querySelector('div');
+    body.scrollTop = 0;
     body.textContent = 'Loading…';
     let logs;
     try {
@@ -170,7 +195,7 @@
     let heading = '';
     for (const event of log) {
       if (event.type === 'run_trial result') {
-        body.append(el('p', 'run_trial() returned · See simulator feedback below'));
+        body.append(el('p', 'run_trial() returned · See simulator feedback above'));
         phase = 'After rollout ' + n;
         continue;
       }
@@ -207,17 +232,25 @@
     const input = get('.trace-input');
     input.src = 'media/traces/' + task.key + '/input.jpg';
     input.alt = task.title + ' image supplied to Astra at the start of the session';
-    get('.trace-analysis small').textContent = 'The scripts generated weights between rollouts. Images were analyzed offline.' +
-      (task.key !== 'pokes' ? ' The final network did not use fingertip force inputs.' : '');
+    const names = {ball:'tennis', nut:'nut', driver:'screwdriver', pokes:'perturbation'};
+    const archive = names[task.key] + '.zip';
+    const link = get('.trace-download');
+    link.href = 'https://raw.githubusercontent.com/UM-ARM-Lab/wisp/sim-trace-assets/assets/traces/' + archive;
+    link.setAttribute('download', archive);
+    link.setAttribute('aria-label','Download full ' + task.title + ' trace (ZIP)');
+    ticks.replaceChildren(...trials.map(t => {
+      const tick = el('i','');
+      if (t.messages.length) tick.className = 'has-message';
+      return tick;
+    }));
     [...tabs.children].forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
-    const plan = el('p', '');
-    message(plan, task.initial);
-    message(get('.trace-analysis p'), task.analysis);
+    message(get('.trace-plan'), task.initial);
     source.textContent = task.prompt;
     source.scrollTop = 0;
     copy.textContent = 'Copy prompt';
-    get('.trace-plan div').replaceChildren(plan);
-    root.querySelectorAll('details:not(.trace-prompt):not(.trace-analysis)').forEach(d => d.open = false);
+    promptPanel.hidden = true;
+    toggle.setAttribute('aria-expanded','false');
+    root.querySelectorAll('details').forEach(d => d.open = false);
     show(1);
   }
   prev.onclick = () => show(slider.valueAsNumber - 1);
