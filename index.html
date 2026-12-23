@@ -863,7 +863,16 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
       <button type="button" aria-label="Next rollout">→</button>
       <input type="range" id="trace-slider" min="1" max="32" value="1" aria-label="Rollout">
     </div>
-    <div class="trace-frames"></div>
+    <div class="trace-media">
+      <figure>
+        <figcaption>Input image <span>Session start</span></figcaption>
+        <img class="trace-input" loading="lazy" alt="">
+      </figure>
+      <figure>
+        <figcaption>Rollout result <button type="button" class="trace-play"></button></figcaption>
+        <img class="trace-result" loading="lazy" alt="">
+      </figure>
+    </div>
     <details class="trace-weights"><summary></summary><div></div></details>
     <div class="trace-reply">
       <div class="trace-message" aria-live="polite"></div>
@@ -1135,6 +1144,6 @@ Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run
 
 </script>
 <script src="site/trace-data.js"></script>
-<script src="site/traces.js?v=2"></script>
+<script src="site/traces.js?v=4"></script>
 </body>
 </html>

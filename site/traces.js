@@ -36,6 +36,27 @@
   };
 
   let task, trials;
+  const play = get('.trace-play');
+  const result = get('.trace-result');
+  let animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let replayTimer;
+  function renderResult(n) {
+    clearTimeout(replayTimer);
+    const steps = task.frames[n - 1];
+    const path = 'media/traces/' + task.key + '/' + n;
+    const speed = steps[steps.length - 1] <= 36 ? 1 : 4;
+    play.textContent = animate ? 'Stop · ' + speed + '×' : 'Play · ' + speed + '×';
+    result.alt = task.title + ', rollout ' + n + (animate ? ' replay' : ' final frame');
+    result.src = path + '-' + steps[steps.length - 1] + '.jpg';
+    if (animate) {
+      // Avoid downloading intermediate GIFs while the slider moves.
+      replayTimer = setTimeout(() => { result.src = path + '.gif'; }, 120);
+    }
+  }
+  play.onclick = () => {
+    animate = !animate;
+    renderResult(slider.valueAsNumber);
+  };
   function show(n) {
     const last = trials.length;
     slider.value = n;
@@ -43,15 +64,7 @@
     get('output').textContent = n + ' / ' + last;
     prev.disabled = n === 1;
     next.disabled = n === last;
-    get('.trace-frames').replaceChildren(...task.frames[n-1].map(step => {
-      const fig = el('figure', '');
-      const img = new Image();
-      const time = (step / 20).toFixed(1) + ' s';
-      img.alt = task.title + ', rollout ' + n + ' at ' + time;
-      img.src = 'media/traces/' + task.key + '/' + n + '-' + step + '.jpg';
-      fig.append(img, el('figcaption', time));
-      return fig;
-    }));
+    renderResult(n);
 
     const trial = trials[n-1];
     const diff = get('.trace-weights div');
@@ -137,7 +150,19 @@
     if (task.key !== key || n !== slider.valueAsNumber) return;
     const log = logs[n - 1];
     if (panel === panels[1]) {
-      body.replaceChildren(raw(log.find(event => event.type === 'run_trial result').out));
+      const frames = el('div', '');
+      frames.className = 'trace-frames';
+      frames.replaceChildren(...task.frames[n-1].map(step => {
+        const fig = el('figure', '');
+        const img = new Image();
+        const time = (step / 20).toFixed(1) + ' s';
+        img.alt = task.title + ', rollout ' + n + ' at ' + time;
+        img.src = 'media/traces/' + task.key + '/' + n + '-' + step + '.jpg';
+        fig.append(img, el('figcaption', time));
+        return fig;
+      }));
+
+      body.replaceChildren(frames, raw(log.find(event => event.type === 'run_trial result').out));
       return;
     }
     body.replaceChildren();
@@ -179,6 +204,9 @@
   function select(index) {
     task = wispTraces[index];
     trials = task.trials;
+    const input = get('.trace-input');
+    input.src = 'media/traces/' + task.key + '/input.jpg';
+    input.alt = task.title + ' image supplied to Astra at the start of the session';
     get('.trace-analysis small').textContent = 'The scripts generated weights between rollouts. Images were analyzed offline.' +
       (task.key !== 'pokes' ? ' The final network did not use fingertip force inputs.' : '');
     [...tabs.children].forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));

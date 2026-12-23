@@ -14,6 +14,16 @@
 .trace-bar button:hover:enabled { background:var(--light) }
 .trace-bar button:disabled { opacity:.4; cursor:default }
 #trace-slider { flex:1; min-width:0; margin:0 6px 0 10px; cursor:pointer; height:32px; accent-color:var(--blue); appearance:none; background:linear-gradient(to right,var(--blue) var(--progress),var(--rule) var(--progress)) center/100% 4px no-repeat }
+.trace-media { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.trace-media figure { margin:0 }
+.trace-media figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:4px; font-size:15px; font-weight:600; margin-bottom:7px }
+.trace-media figcaption :is(span,button) { font-size:13px; font-weight:400 }
+.trace-play { text-decoration:underline; text-underline-offset:3px }
+.trace-media img { width:100%; aspect-ratio:4/3; object-fit:contain; display:block; border-radius:8px; background:var(--band) }
+@media(max-width:620px) {
+  .trace-media { grid-template-columns:1fr 1fr; gap:8px }
+  .trace-media figcaption { flex-direction:column; font-size:14px }
+}
 .trace-frames { display:flex; gap:3px; border-radius:8px; overflow:hidden; background:var(--band) }
 .trace-frames figure { position:relative; flex:1; margin:0; min-width:0 }
 .trace-frames img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover }
