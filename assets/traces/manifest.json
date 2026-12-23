@@ -1,0 +1,157 @@
+{
+  "method": "WISP",
+  "model": "ChatGPT Astra 6.3",
+  "scope": "One website session per task. 32 development rollouts per session. No held-out evaluation runs.",
+  "contents": {
+    "trace.jsonl": "Chronological recorded events including assistant messages, shell commands, tool calls, returned text and usage. Thread identifiers omitted.",
+    "feedback": "Exact text of each run_trial response, separated by content block. The automatic image overview failed with \"cannot open resource\". The numeric report followed in the next block.",
+    "data": "Per-step policy inputs as recorded in the sandbox. Original camera frames are separate downloads.",
+    "networks": "Saved policy for every rollout.",
+    "input.jpg": "Image supplied with the initial prompt.",
+    "frames": "Extract the camera archives alongside the trace archive. Each JPEG filename ends with the simulation step at 20 Hz. Frames were available in the sandbox. They do not establish which images the agent viewed."
+  },
+  "tasks": {
+    "tennis": {
+      "session": "tennis1/wsp_vec_r8",
+      "rollouts": 32,
+      "events": 180,
+      "items": {
+        "agent_message": 11,
+        "command_execution": 51,
+        "mcp_tool_call": 32
+      },
+      "trace": {
+        "file": "tennis.zip",
+        "bytes": 1041639,
+        "sha256": "c42b7ea197460748682307f4983462b9c78dabed8011165a3c092034c99c7d5e"
+      },
+      "frames": 2299,
+      "camera_archives": [
+        {
+          "file": "tennis-frames-01-32.zip",
+          "bytes": 42433286,
+          "sha256": "3307faea2f8d6fb9edc7c7b815ff87ee60a1dc12e254cae5eacfeaa68f7017b6"
+        }
+      ]
+    },
+    "nut": {
+      "session": "nut2/wsp_r8",
+      "rollouts": 32,
+      "events": 207,
+      "items": {
+        "agent_message": 16,
+        "command_execution": 62,
+        "mcp_tool_call": 32
+      },
+      "trace": {
+        "file": "nut.zip",
+        "bytes": 1230582,
+        "sha256": "b090b8ba5145492afd48ebc116adc3473459a01285953389d38ad94bf0cf8707"
+      },
+      "frames": 9696,
+      "camera_archives": [
+        {
+          "file": "nut-frames-01-05.zip",
+          "bytes": 42522211,
+          "sha256": "e699d361ad2d95ebe4b69a2b2621864472c52d14f0f2192137d892e70188f3f4"
+        },
+        {
+          "file": "nut-frames-06-10.zip",
+          "bytes": 42702966,
+          "sha256": "9a45728f2eefaf037c8472e4bd0875a1eaa81bc601eac7ce31305bfa23650b43"
+        },
+        {
+          "file": "nut-frames-11-15.zip",
+          "bytes": 43227266,
+          "sha256": "86af92c4c026b811665ace111d22fd4fd311d97e589608662a268e638ec1f7a1"
+        },
+        {
+          "file": "nut-frames-16-20.zip",
+          "bytes": 43399173,
+          "sha256": "9c330b34b66141468fc56e68f305b0b400d092930f0164a5427fc60555295a95"
+        },
+        {
+          "file": "nut-frames-21-25.zip",
+          "bytes": 43511667,
+          "sha256": "67f5c4cf3efbe8f35cf7e02fc7ac09d43382dda1a9edfbdca106dd609e179f2d"
+        },
+        {
+          "file": "nut-frames-26-30.zip",
+          "bytes": 43459146,
+          "sha256": "bf359e6accb05af2e07a928d938595e0135ca00466a29df59f77a4c6457807cc"
+        },
+        {
+          "file": "nut-frames-31-32.zip",
+          "bytes": 17677171,
+          "sha256": "5227d54fd2c9f1ce864c6975a615b5b7007673e0534b261bdd5ade50ea965d24"
+        }
+      ]
+    },
+    "screwdriver": {
+      "session": "phillips_v2/wsp_r7",
+      "rollouts": 32,
+      "events": 297,
+      "items": {
+        "agent_message": 18,
+        "command_execution": 106,
+        "mcp_tool_call": 32
+      },
+      "trace": {
+        "file": "screwdriver.zip",
+        "bytes": 1124385,
+        "sha256": "72aa41f9252c454d1eb062332e7a8b8e11bce6da8e7da7597df217aa654ed63f"
+      },
+      "frames": 9696,
+      "camera_archives": [
+        {
+          "file": "screwdriver-frames-01-09.zip",
+          "bytes": 43250157,
+          "sha256": "488dc05d41766fb068518d5ffe6b34af5d09536695ed1f50a090095c527146f0"
+        },
+        {
+          "file": "screwdriver-frames-10-18.zip",
+          "bytes": 44709058,
+          "sha256": "84c8bccfef6f140e7b6bad9e59e430f909b82f06083687b78e1c5bf489228c29"
+        },
+        {
+          "file": "screwdriver-frames-19-28.zip",
+          "bytes": 47446427,
+          "sha256": "250274ba32fbcd15960242f46a70d622171da44797abd49e086e59f4fd0c190e"
+        },
+        {
+          "file": "screwdriver-frames-29-32.zip",
+          "bytes": 18992230,
+          "sha256": "b9091c7ed91fe2fa340e9c261bd96eecd2f426a13b8df925f85dd3815709abfe"
+        }
+      ]
+    },
+    "perturbation": {
+      "session": "tennis1p/wsp_vec_r5",
+      "rollouts": 32,
+      "events": 319,
+      "items": {
+        "agent_message": 14,
+        "command_execution": 119,
+        "mcp_tool_call": 32
+      },
+      "trace": {
+        "file": "perturbation.zip",
+        "bytes": 1618316,
+        "sha256": "744e7665260cc83838dde4cd2be3517701e7e54f8e2f298614b57b7b74f56432"
+      },
+      "frames": 2641,
+      "camera_archives": [
+        {
+          "file": "perturbation-frames-01-31.zip",
+          "bytes": 47118565,
+          "sha256": "a23eb4bc658fb0568032cf55bb46b5af3300726b5ae3a00e604200f26099b83e"
+        },
+        {
+          "file": "perturbation-frames-32-32.zip",
+          "bytes": 1912398,
+          "sha256": "303cccddf8582c62924e8557d41f81f9ad68bc99c5b9f214c898a7c72abf0116"
+        }
+      ]
+    }
+  }
+}
