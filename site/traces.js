@@ -23,16 +23,15 @@
     const steps = task.frames[n - 1];
     const path = 'media/traces/' + task.key + '/' + n;
     play.textContent = animate ? 'Stop · 1×' : 'Play · 1×';
-    result.alt = (task.group ? 'Real-world ' : 'Simulated ') + task.title.toLowerCase() + ', rollout ' + n + (animate ? ' replay' : ' final frame');
-    result.src = path + '-' + steps[steps.length - 1] + '.jpg';
+    result.setAttribute('aria-label', (task.group ? 'Real-world ' : 'Simulated ') + task.title.toLowerCase() + ', rollout ' + n);
+    result.removeAttribute('src');
+    result.load();
+    result.poster = path + '-' + steps[steps.length - 1] + '.jpg?v=2';
     if (animate) {
-      // Avoid downloading intermediate GIFs while the slider moves.
-      const still = result.src;
+      // Avoid downloading intermediate recordings while the slider moves.
       replayTimer = setTimeout(() => {
-        const replay = new Image();
-        // Keep the still on screen until the replay is ready.
-        replay.onload = () => { if (animate && result.src === still) result.src = replay.src; };
-        replay.src = path + '.gif?v=7';
+        result.src = path + '.mp4';
+        result.play().catch(() => {});
       }, 120);
     }
   }
