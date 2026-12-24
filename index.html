@@ -375,10 +375,8 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .net-box { margin-top:18px; padding:16px 20px 12px; border:1px solid var(--rule); border-radius:14px; background:white }
 .net-box p { margin:0 0 10px; font-size:15px; text-align:left }
 .copy-col > .net-view + script + .table-note { margin-top:-14px }
-@media (max-width:700px) { .net-box { padding-inline:12px } .net-box svg { min-width:600px } }
-.net-box svg { min-width:600px }
-}
-.net-box svg { display:block; width:100%; max-width:800px; height:auto; margin:auto }
+@media (max-width:700px) { .net-box { padding-inline:12px } }
+.net-box svg { display:block; width:100%; min-width:600px; max-width:800px; height:auto; margin:auto }
 .net-box svg text { font:13.5px var(--display); fill:currentColor }
 .net-box svg .r { text-anchor:end }
 .net-box svg .n { font-weight:650 }
@@ -776,9 +774,9 @@ save_network({
     <p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets (excluding the 30 evaluation rollouts).</p>
 
     <h3 id="network-structure" class="review-edit">The network behind each policy</h3>
-    <p class="review-edit">Rather than defaulting to a fixed template, Astra adapts network size and inputs to each task—from a single linear layer with 846 parameters for rotating the tennis ball to three-layer networks with up to 24,819 parameters.</p>
+    <p class="review-edit">Each policy acts as a minimal recurrent neural network, built from plain fully connected layers rather than gated cells such as GRUs or LSTMs. Every 50 ms, it reads the hand’s current state alongside a small memory vector, and outputs incremental updates to both the 16 joint targets and the memory for the next step.</p>
 
-    <p class="review-edit">Every 50 ms, each final network reads the robot’s current state and its own memory. It outputs a change to each of the 16 joint targets and an update to the memory. Select a task to see its network.</p>
+    <p class="review-edit">Rather than using a fixed architecture, Astra chooses the layer widths, memory size, and sensor inputs for each task. On the real hand, the synthesized policies range from a single linear layer for the tennis ball (846 parameters, no hidden layers) to two-hidden-layer networks for the nut and screwdriver (up to 24,819 parameters). Select a task below to inspect its network.</p>
 
     <div class="net-view review-edit" id="real-networks" aria-label="Final network for each task">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="net-arrow-mem" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#bf602b"/></marker></defs></svg>
@@ -804,11 +802,9 @@ save_network({
       document.getElementById(b.getAttribute('aria-controls')).hidden = b !== button;
     })));
     </script>
-    <p class="table-note review-edit" role="note">Circles are a sample of each layer; the labels give the full sizes. Every unit connects to every unit in the next layer. Simulated networks are from the sessions shown above.</p>
+    <p class="table-note review-edit" role="note">Circles are a sample of each layer; the labels give the full sizes. Every unit connects to every unit in the next layer. Simulated networks are from the sessions in the rollout viewer above.</p>
 
-    <p class="review-edit"><strong>Are they RNNs?</strong> They are not GRUs or LSTMs. The layers are feedforward, and the only recurrent part is the memory: the network updates it at every step and reads it back at the next one.</p>
-
-    <p class="review-edit">The four fingertip pressure sensors exhibit ~20 ms filtering delay, occasional spurious spikes, and signal decay during sustained contact. Across all six tasks, Astra inspected these tactile traces offline after each rollout to diagnose contact timing, yet chose to exclude live pressure inputs in five of the six policies—relying on 44 proprioceptive values plus 1–2 memory variables—and used online tactile feedback only in <em>Spin a PVC pipe</em> to regulate grasp strength.</p>
+    <p class="review-edit">Among the real-world networks, only <em>PVC pipe</em> uses live fingertip pressure inputs (shown in green). The physical pressure sensors exhibit ~20 ms filtering delay, occasional spurious spikes, and signal decay during sustained contact. Astra excluded live pressure readings in the other five hardware policies—relying on 44 proprioceptive values plus 1–2 memory variables—while still inspecting the logged tactile traces offline after every rollout to diagnose contact timing.</p>
   </div>
 </section>
 
