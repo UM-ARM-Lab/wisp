@@ -65,8 +65,6 @@ button { background:none; border:0; padding:0 }
 .highlights dd { margin:0; white-space:nowrap }
 .highlights dt { color:#505058; font-size:14px; line-height:1.25; font-weight:500 }
 .dialog-bar,.chart figcaption { justify-content:space-between; gap:14px }
-.copy { gap:6px; font-weight:500; font-size:14px; color:var(--blue); border-radius:100px; padding:7px 13px; background:var(--light) }
-.copy:hover { background:#ffffff45 }
 .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 18px }
 @media (min-width:1090px) {
   #demos { width:min(1280px,100vw - 2 * var(--edge)) }
@@ -114,7 +112,7 @@ body:has(dialog[open]) { overflow:hidden }
 .jump a { color:var(--ink); font-weight:500; font-size:clamp(12px,3.7vw,16px); letter-spacing:-.01em }
 .jump a:hover { color:var(--blue) }
 /* A single recording keeps both rollouts frame-aligned when seeking. */
-#from-two-fingers-to-four { margin-top:56px; font-size:clamp(30px,4vw,42px) }
+#from-two-fingers-to-four { margin-top:56px }
 .nut-pair { margin:25px 0 14px }
 .pair-frame { position:relative; overflow:hidden; border-radius:18px; background:var(--band) }
 .pair-frame video { width:100%; height:auto; aspect-ratio:768/340; cursor:zoom-in }
@@ -142,14 +140,12 @@ body:has(dialog[open]) { overflow:hidden }
 .copy-col { max-width:min(760px,var(--wide)); margin:auto; font-size:18px; line-height:1.62 }
 .heading { margin:0 auto 42px; text-align:center }
 .heading h2 { font-size:clamp(42px,5vw,62px); line-height:1.055; letter-spacing:-.025em }
-#overview { padding-top:clamp(40px,5vw,72px) }
-#method hr { border:none; border-top:1px solid var(--rule); margin:34px 0 }
 .outcome-note { color:var(--muted); font-size:15px }
 .outcome-note:target { background:var(--light) }
 .copy-col :is(p, li) { text-align:justify; hyphens:auto }
 .copy-col :is(code, .note-link, #acknowledgments span) { hyphens:none }
 .copy-col > p + p { margin-top:20px }
-.copy-col > p:first-of-type { font-size:21px; line-height:1.48; color:#3e4149; letter-spacing:-.018em }
+.copy-col > p.lead { font-size:21px; line-height:1.48; color:#3e4149; letter-spacing:-.018em }
 .copy-col > h3 { margin:42px 0 12px; font-size:29px }
 .copy-col > h3.step { display:flex; align-items:baseline; gap:12px; font-size:25px; line-height:1.2 }
 .step span { font:500 17px/1 var(--mono); color:var(--blue) }
@@ -170,10 +166,20 @@ code { font:400 .87em/1.6 var(--mono); color:#203f76 }
 @keyframes flow { to { stroke-dashoffset:-95 } }
 details { font-size:16px }
 summary { color:var(--blue); font-weight:500 }
-.prompt { background:white; border-radius:14px; margin:26px 0; overflow:hidden; border:1px solid var(--rule) }
-.prompt summary { padding:16px 22px }
-.code-box { position:relative; background:#162439; color:white }
-.copy { position:absolute; top:12px; right:14px; color:white; background:#ffffff24; padding:4px 13px; font-size:13px }
+.prompt-box { background:#f7f7f7; border:1px solid #4d4d4d; border-radius:10px; overflow:hidden }
+.prompt-title { display:flex; align-items:center; gap:10px; background:#4d4d4d; color:white; font-weight:600; font-size:16px; padding:8px 24px }
+.prompt-title select { min-width:0; padding:5px 8px; font:500 14px Inter,sans-serif; color:var(--ink); background:white; border:0; border-radius:5px; cursor:pointer }
+.prompt-box .prompt-credit { scroll-margin-top:120px; padding:12px 24px; border-bottom:1px solid var(--rule); font-size:15px; line-height:1.45; text-align:left; hyphens:none }
+@media (max-width:800px) { .prompt-box .prompt-credit { padding-inline:16px } }
+.prompt-body { color:#000; columns:2; column-gap:36px; padding:20px 24px 22px; font-size:14px; line-height:1.5; letter-spacing:0 }
+.prompt-body h4 { margin:18px 0 6px; font:600 16px/1.3 var(--display); break-after:avoid }
+.prompt-body h4:first-child { margin-top:0 }
+.prompt-body p { margin:0 0 9px; text-align:left; hyphens:none; break-inside:avoid }
+.prompt-body code { color:inherit; font-size:12.5px; overflow-wrap:anywhere }
+.prompt-body pre { white-space:pre-wrap; margin:0 0 9px; padding:0 0 0 14px; font:400 12px/1.55 var(--mono); break-inside:avoid }
+.prompt-body dl { display:grid; grid-template-columns:auto 1fr; gap:1px 14px; margin:0 0 9px; padding-left:14px; break-inside:avoid }
+.prompt-body dd { margin:0 }
+@media (max-width:800px) { .prompt-body { columns:1; padding:16px 16px 18px } .prompt-title { padding:8px 16px } .prompt-body pre { padding-left:0; font-size:11.5px } }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:26px 22px }
 pre code { color:#e3ecfd; font-size:14px; letter-spacing:0 }
 .chart { background:var(--band); padding:clamp(20px,3.8vw,42px); border-radius:22px }
@@ -191,6 +197,7 @@ pre code { color:#e3ecfd; font-size:14px; letter-spacing:0 }
 .s0 { --series:var(--blue) }
 .s1 { --series:var(--warm) }
 .s2 { --series:#838d9a }
+.s3 { --series:#187969 }
 .meter.s2 { margin-top:5px; padding-top:5px; border-top:1px solid var(--rule) }
 .measure { display:grid; grid-template-columns:155px minmax(0,1fr); gap:16px; align-items:center; margin:16px 0; line-height:1.3; font-size:16px }
 .measure > div { border-left:1px solid #c7c7ce; padding-right:62px }
@@ -205,34 +212,11 @@ pre code { color:#e3ecfd; font-size:14px; letter-spacing:0 }
 .chart .oracle th[scope="row"], .series.s2 { font-weight:400 }
 .chart tbody tr.oracle :is(th,td) { border-top:1px solid #a9afb8 }
 .chart tbody tr:has(+ .oracle) :is(th,td) { border-bottom:0 }
-.chart caption { text-align:left; font-size:14px; color:var(--muted); margin-bottom:12px }
 .scroll { overflow:auto; -webkit-overflow-scrolling:touch }
 table { width:100%; border-spacing:0; font-size:15px; line-height:1.4; letter-spacing:-.008em; text-align:left }
 th,td { text-align:left; vertical-align:top; border-bottom:1px solid #e6e7ec; padding:16px 14px }
 th { font-weight:600 }
 tbody tr:last-child :is(td,th) { border:0 }
-/* Approaches to agentic robotics */
-#paradigm blockquote { margin:32px 0; padding:3px 0 3px 22px; border-left:3px solid var(--blue); color:var(--blue); font:600 clamp(23px,2.8vw,29px)/1.22 var(--display); letter-spacing:-.015em }
-#paradigm blockquote p { text-align:start; hyphens:none; text-wrap:balance }
-#paradigm ul { margin-top:18px }
-.comparison.inset { width:var(--wide); margin:28px 0 0; background:white; border:1px solid var(--rule); border-radius:16px; overflow:hidden }
-.comparison table { table-layout:fixed }
-.comparison :is(th,td) { text-wrap:pretty }
-.comparison thead th { background:#ececf0 }
-.comparison thead th:first-child { width:17% }
-.comparison thead th:last-child { background:var(--blue); color:white }
-.comparison td:last-child { background:var(--light); color:#173e7e }
-@media (max-width:860px) {
- .comparison.inset { max-width:760px; background:none; border:0; border-radius:0 }
- .comparison thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
- .comparison :is(table,tbody,tr,th) { display:block }
- .comparison tr { border:1px solid var(--rule); border-radius:14px; overflow:hidden; background:white }
- .comparison tr + tr { margin-top:16px }
- .comparison th { background:#ececf0; font-size:16px; padding:12px 14px }
- .comparison tbody tr td { display:grid; grid-template-columns:34% 1fr; gap:12px; padding:12px 14px; font-size:clamp(13px,3.6vw,15px); border:0 }
- .comparison td::before { content:attr(data-method); font-weight:600 }
- .comparison td + td { box-shadow:inset 0 1px #e6e7ec }
-}
 .hardware { margin:24px 0; border:1px solid var(--rule); border-radius:16px; overflow:hidden; font-variant-numeric:tabular-nums }
 .hardware th { background:var(--band); color:#424955; white-space:nowrap }
 .hardware :is(th,td) { padding:14px 16px; vertical-align:middle }
@@ -240,7 +224,6 @@ tbody tr:last-child :is(td,th) { border:0 }
 .hardware .note-link { display:inline-block; font-weight:700; padding:0 2px; margin-right:-2px }
 .hardware th .note-link { vertical-align:super; font-size:.82em; line-height:1 }
 .copy-col > .table-note { margin:-11px 0 0; font-size:14px; line-height:1.52; color:var(--muted) }
-.copy-col > .table-note + .table-note { margin-top:6px }
 .table-note:target { background:var(--light); box-shadow:0 0 0 5px var(--light); border-radius:4px }
 .hardware td:not(:first-child) { white-space:nowrap }
 .success { font-weight:600; color:var(--blue) }
@@ -320,7 +303,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
  .toggle svg,.expand svg { width:16px }
  .heading h2 { font-size:clamp(33px,7.4vw,44px) }
  .heading { margin-bottom:26px }
- .copy-col > p:first-of-type { font-size:19px }
+ .copy-col > p.lead { font-size:19px }
  .copy-col > h3 { font-size:24px }
  .copy-col > h3.step { font-size:22px }
  .jump { gap:0; justify-content:space-evenly; padding:13px 5px }
@@ -371,10 +354,77 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 .sim-replays figcaption { margin:0 0 8px; font:600 18px/1.4 var(--display) }
 .sim-replays figcaption span { margin-left:12px; font:400 14px/1.4 Inter,sans-serif; color:var(--muted) }
 @media(max-width:580px) { .sim-replays figcaption span { display:block; margin-left:0 } }
+/* Reorganized layout adjustments */
+#method { padding-top:clamp(48px,6vw,84px) }
+.section:nth-child(even) :is(.chart, .trace-box) { background:white; border:1px solid #e6e7ec }
+.section:nth-child(even) .pair-controls button { background:white }
+.hardware.inset { margin:28px 0 20px }
+.hardware code { font-size:13.5px; white-space:nowrap }
+.prompt-details { margin-top:16px }
+.prompt-details summary { width:fit-content; font-size:15px; font-weight:500 }
+.prompt-details[open] summary { margin-bottom:12px }
+.prompt-title { flex-wrap:wrap }
+.prompt-title select { max-width:100% }
+.prompt-body.simulation { columns:1 }
+.prompt-body.simulation ul { padding-left:20px; margin:0 0 9px }
+.prompt-body.simulation li { text-align:left; hyphens:none; overflow-wrap:anywhere }
+.prompt-body.simulation li + li { margin-top:4px }
+.prompt-body.simulation li::marker { color:inherit }
+.prompt-body.simulation pre { padding:0; font-size:11.5px; overflow-wrap:anywhere }
+@media (max-width:760px) { .prompt-body.simulation pre { white-space:pre-line } }
+.prompt-details .inset { width:100%; left:0; transform:none; margin:0 }
 </style>
+<link rel="stylesheet" href="site/traces.css?v=13">
+<style>
+.chart.inset { width:var(--wide) }
+.s4 { --series:#9653b7 }
+.chart .sim-results { min-width:795px; font-size:14px }
+.chart .sim-results :is(th,td) { padding:9px 7px }
+.sim-results thead th, .sim-results td { white-space:nowrap }
+.sim-results th[scope="row"] { min-width:130px; max-width:180px }
+.sim-notes { margin-top:16px; font-size:14px; line-height:1.5; color:var(--muted) }
+.sim-notes p { margin:6px 0 }
+@media(max-width:960px) {
+  .sim-results th:first-child { position:sticky; left:0; background:var(--band); z-index:1 }
+  .sim-results th[scope="row"] { width:130px }
+}
+</style>
+<style>
+/* Final networks: one tab per task */
+.net-view { --trace-accent:var(--blue); --trace-tint:var(--light); margin:22px 0 30px }
+.net-box { margin-top:18px; padding:16px 20px 12px; border:1px solid var(--rule); border-radius:14px; background:white }
+.net-box p { margin:0 0 10px; font-size:15px; text-align:left }
+@media (max-width:700px) { .net-box { padding-inline:12px } }
+.net-box svg { display:block; width:100%; min-width:600px; max-width:800px; height:auto; margin:auto }
+.net-box svg text { font:13.5px var(--display); fill:currentColor }
+.net-box svg .r { text-anchor:end }
+.net-box svg .n { font-weight:650 }
+.net-box svg .cap { font-weight:600; text-anchor:middle }
+.net-box svg .small { font-weight:400; font-size:12.5px }
+.net-box .e { fill:none; stroke:#5f7fb8; stroke-width:.6; opacity:.3 }
+.net-box .em { fill:none; stroke:#d07a45; stroke-width:.7; opacity:.45 }
+.net-box circle { stroke:white; stroke-width:1.2; fill:#6f93d6 }
+.net-box .h { fill:#274f9e }
+.net-box .o { fill:#6f93d6 }
+.net-box .t { fill:#3a9b72 }
+.net-box .m { fill:#d06a2c }
+.net-box .dot { fill:#8a93a5; stroke:none }
+.net-box .loop { fill:none; stroke:#bf602b; stroke-width:1.5; stroke-dasharray:5 4 }
+</style>
+<style id="review-colors">
+/* Review markup for text added or revised since the published version. */
+.review-edit, .review-edit *, .chart .s3, .chart .s3 .sr-only,
+a[href="#development"], #agent-traces, #agent-traces * { color:#0a4fd6 !important }
+#agent-traces { --trace-accent:#0a4fd6; --trace-tint:#e0eaff }
+#agent-traces .trace-frames figcaption { background:#fffffff2 }
+a.review-edit, .review-edit a, a[href="#development"] { text-decoration:underline }
+</style>
+<script>
+if (new URLSearchParams(location.search).get('view') === 'clean') document.getElementById('review-colors').remove();
+</script>
 </head>
 <body id="top">
-<a class="skip" href="#overview">Skip to article</a>
+<a class="skip" href="#method">Skip to article</a>
 <main>
 <header id="project" class="hero wide">
   <h1><span class="project-name">WISP</span> <span class="subtitle">Dexterous Manipulation Policies from Scratch <br>via Weight Space Programming</span></h1>
@@ -411,7 +461,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
         <button class="toggle" type="button" aria-label="Play Align and thread a nut" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Align and thread a nut</span><small>7 rollouts</small></figcaption>
+      <figcaption><span>Align and thread a nut</span><small><span class="review-edit">9</span> rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-pvc" aria-label="Spin a PVC pipe">
       <div class="movie">
@@ -420,7 +470,7 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
         <button class="toggle" type="button" aria-label="Play Spin a PVC pipe" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
         <div class="track" aria-hidden="true" hidden><i></i></div>
       </div>
-      <figcaption><span>Spin a PVC pipe</span><small>9 rollouts</small></figcaption>
+      <figcaption><span>Spin a PVC pipe</span><small><span class="review-edit">12</span> rollouts</small></figcaption>
     </figure>
     <figure class="demo" id="demo-tennis" aria-label="Rotate a tennis ball">
       <div class="movie">
@@ -462,11 +512,21 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
   <dl><div><dt>Rollouts per task</dt><dd>2–13</dd></div><div><dt>Total wall-clock time for training</dt><dd>3.3–20 min</dd></div><div><dt>Control rate</dt><dd>20 Hz</dd></div></dl>
 </div>
 <nav class="jump" aria-label="On this page">
-  <a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#paradigm">Approaches</a><a href="#limits">Limits</a><a href="#references">References</a>
+  <a href="#method">Method</a>
+  <a href="#development">How Policies Develop</a>
+  <a href="#real-world">Real-World</a>
+  <a href="#simulation">Simulation</a>
+  <a href="#limits">Limitations</a>
 </nav>
 <article>
-<section id="overview" class="section" aria-labelledby="opening-line"><div class="copy-col"><p>We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF Allegro hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p></div></section>
-<section id="method" class="section"><div class="copy-col"><div class="heading"><h2>WISP: Weight-space Iterative Synthesis of Policies</h2></div><figure class="scheme inset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 376" role="img" aria-labelledby="loop-title loop-desc">
+<!-- ==================== 1. METHOD ==================== -->
+<section id="method" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2>WISP: Weight-space Iterative Synthesis of Policies</h2></div>
+
+    <p class="lead">We present a new paradigm for the synthesis of robotic manipulation policies, based on <a href="https://rikiyat.github.io/blog/weight-space-programming/">Weight-Space Programming</a> <a href="#ref-1">[1]</a>: WISP (Weight-space Iterative Synthesis of Policies). Instead of using AI agents to write code or using them directly in a robot’s control loop, we use them to output a small neural-network policy that directly controls a robot hand. Surprisingly, despite the enormous effort devoted to agentic coding, we find that <em>ChatGPT Astra 6.3 is better at producing neural-network policies, starting from scratch, than it is at generating code to perform the same task</em>. Not only do these policies run at very high speed and require minimal compute, they are also easy for Astra to update based on observations of rollouts. For a real-world 16 DoF Allegro hand with fingertip pressure sensors, we can generate policies for extremely dexterous tasks using only 2–13 rollouts.</p>
+
+<figure class="scheme inset"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 376" role="img" aria-labelledby="loop-title loop-desc">
 <title id="loop-title">How WISP creates a closed-loop policy</title>
 <desc id="loop-desc">Between rollouts, the VLM agent outputs the architecture and weights of a neural policy. The policy runs at 20 Hz on the Allegro V5 hand, turning a screwdriver. Video and sensor traces return to the agent after each rollout.</desc>
 <style>
@@ -538,129 +598,439 @@ footer > a { justify-self:end; font-size:14px; font-weight:500; white-space:nowr
 <g stroke-linecap="round" stroke-width="4.1" stroke="#ee9140" fill="none" visibility="hidden"><path d="M113 70H206" pathLength="100" class="pulse"/><path d="M248 145V152Q248 163 237 163H88Q77 163 77 174V180" pathLength="100" class="pulse"/><path d="M118 256H192" pathLength="100" class="pulse fast"/><path d="M192 294H118" pathLength="100" class="pulse fast"/><path d="M248 374V382Q248 394 236 394H18Q6 394 6 382V82Q6 70 18 70H35" pathLength="100" class="pulse"/></g>
 </svg>
 <figcaption>The VLM agent writes the policy. The policy sends joint commands every 50 milliseconds.</figcaption></figure>
-<p>WISP is a minimal harness in which an agent synthesizes and refines closed-loop neural network policies directly through real-world interaction.</p>
-<p><em>Between rollouts, the agent revises the network using frames and sensor traces. During a rollout, the network controls the hand using live sensor feedback.</em></p>
-<p>WISP <em>deliberately</em> strips away task-specific scaffolding—there are no reward functions, demonstrations, or simulators.</p>
-<p>The agent only has access to a <strong>Python sandbox</strong> with basic math and image tools, such as NumPy, SciPy, and Matplotlib. The sandbox contains no simulation of the task, so a policy can only be tested by running it on the robot, which counts toward the budget. The sandbox gives the agent the flexibility to run basic computations and write python scripts. We found that giving the agent too much freedom can be harmful; when we also gave the agent internet access it tried to write its own simulator, which was not accurate enough, and performance degraded.</p>
-<details class="prompt"><summary>A real-world prompt (excerpt)</summary>
-      <div class="code-box"><button class="copy" type="button" hidden>Copy</button>
-      <pre><code class="language-text"># Goal
 
-Keep the tennis ball in the hand and rotate it clockwise as fast as possible for the full 20 seconds, viewed from above. Keep it turning throughout the run.
+    <p><span class="review-edit">Rather than starting from random or pretrained weights,</span> WISP has the agent design the neural network and write its initial weights from scratch. <span class="review-edit">Like reinforcement learning, it then improves the policy through trial and error—via what we call an <strong>agentic policy update</strong>:</span> after each rollout, the agent inspects recorded video frames and sensor traces and directly revises the network’s weights (and architecture), without gradients, reward functions, demonstrations, simulators, or success labels.</p>
 
-A run succeeds if you hold the ball for the full 20 seconds and complete at least one full net clockwise turn (360°, 2π rad). Reverse motion subtracts from progress. Keep rotating after the first turn. Maximize the number of net clockwise turns you can reliably complete in 20 seconds without dropping the ball.
+    <p>Between rollouts, the agent works in an isolated <strong>Python sandbox</strong> with basic numerical tools (NumPy, SciPy, and Matplotlib) to compute kinematics and construct weight matrices directly, without training or fitting. Within a budget of up to <em>N</em> rollouts, WISP runs as follows:</p>
 
-Estimate net turns from the recordings and report uncertainty when the markings are hard to follow. Average rpm is three times the net turns in a full run. Use the trial budget to improve speed and retest your fastest promising policy unchanged across fresh placements. Report both its speed and how often it succeeds.
+    <h3 class="step"><span>1.</span> Write an initial policy from scratch</h3>
+    <p>From the task goal and hand kinematics alone, the agent chooses a compact network architecture, <span class="review-edit">selects which sensor inputs to use,</span> and writes the initial weights via <code>save_network()</code>.</p>
 
-# Experiment
+    <h3 class="step"><span>2.</span> Execute in closed loop on hardware</h3>
+    <p>Calling <code>run_trial()</code> runs the network locally on the Allegro V5 hand at 20 Hz, mapping live sensor readings to 16 joint commands without querying the VLM during execution.</p>
 
-Design one closed-loop policy from scratch for a real right Allegro V5 B hand, fixed palm up. Write the weights yourself without training or fitting. You have 20 trials of one run each. The operator resets the hand, places the ball (about 67 mm across, 58 g), starts each run and stops it on a drop. Placement varies. Use live feedback to adapt to the hand and ball. The preview may show the empty hand before Reset.
+    <h3 class="step"><span>3.</span> Agentic policy update</h3>
+    <p>Through <code>view_trial()</code> and the logged sensor data, the agent diagnoses what happened physically, writes a revised set of weights in the sandbox, <span class="review-edit">and repeats Steps 2 and 3 until it judges the policy reliable or reaches the rollout budget</span>.</p>
 
-# Interface
+    <p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, the same setup applies to both.</p>
 
-In the hand frame +Y follows the extended fingers, +X points toward the index finger and +Z points up. See `/work/data/allegro_hand.urdf` for kinematics in metres. Gravity is compensated. Joint references are rate limited to 47.75°/s. Measured angles may lag their targets.
-
-```text
-x = [s(t), ..., s(t-H+1), memory]
+    <details class="prompt-details" id="task-prompts">
+      <summary class="review-edit">View task prompts</summary>
+      <figure class="prompt-figure inset" id="prompt">
+        <div class="prompt-box">
+          <div class="prompt-title">
+            <label for="prompt-task"><span id="prompt-setting">Real world</span><span class="sr-only"> task</span></label>
+            <select id="prompt-task" aria-controls="prompt-instructions" disabled>
+              <optgroup label="Simulation"></optgroup>
+              <optgroup label="Real world">
+                <option>Align screwdriver</option>
+              </optgroup>
+            </select>
+          </div>
+          <p class="prompt-credit review-edit" id="prompt-credit">We co-developed the task prompts with ChatGPT Astra.</p>
+          <div class="prompt-body" id="prompt-instructions">
+            <h4>Goal</h4>
+            <p data-field="goal">Align the Phillips screwdriver with the screw head and insert the tip into the cross recess.</p>
+            <p data-field="success">A run succeeds if you seat the tip in the recess and then make two small turns.</p>
+            <p>Prioritize reliability, then <span data-field="priority">speed. The hard limit is 20 seconds per run.</span></p>
+            <h4>Experiment</h4>
+            <p>Design a neural controller from scratch for a real right Allegro V5 hand, wrist fixed and palm <span data-field="palm">vertical, with the thumb side up</span>. Write the weights yourself without training or fitting.</p>
+            <p>You have up to 20 trials (one real run each) and may end the session early once you can reliably <span data-field="stop">complete the task within 20 seconds</span>. The operator <span data-field="setup">places the screwdriver in the hand and starts each run with the tip above the screw head. Placement can vary and runs can end early.</span></p>
+            <p>After each trial, watch the rollout and inspect the sensor data to understand the task, what happened, and why. Use these observations to iteratively refine the network weights through your own reasoning, without training or fitting.</p>
+            <h4>Interface</h4>
+            <p>In the hand frame, +X points toward the index finger, +Y along the extended fingers, and +Z out of the palm. See <code>/work/data/allegro_hand.urdf</code> for kinematics in metres.</p>
+            <p>At 20 Hz, each observation <code>s</code> contains 48 values in finger order index, middle, ring, thumb.</p>
+            <dl>
+              <dt><code>s[0:16]</code></dt><dd>measured joint angles in radians, four per finger</dd>
+              <dt><code>s[16:32]</code></dt><dd>joint targets in radians</dd>
+              <dt><code>s[32:44]</code></dt><dd>fingertip XYZ positions in units of 100 mm</dd>
+              <dt><code>s[44:48]</code></dt><dd>signed fingertip pressures in Pa, one per finger</dd>
+            </dl>
+            <p>Pressure is relative to an empty-hand zero, with about 20 ms of filtering delay. It can decay during sustained contact or become negative after release.</p>
+            <p>You decide which measurements to use, including whether to use pressure. Choose the history length <var>H</var> ≥ 1 and memory size <var>M</var> ≥ 0. <var>H</var> = 1 includes only the current observation. <var>M</var> = 0 disables memory.</p>
+            <p>Missing history repeats the first observation. Memory starts at zero.</p>
+            <pre>x = [s(t), ..., s(t-H+1), memory]
+a = clip(network(x), -1, 1)
+target = clip_to_joint_limits(
+    target + a[:16] / 24)
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+            <p>Each joint target can change by at most 1/24 rad per step (about 47.75°/s).</p>
+            <p>Use affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + <var>M</var>. Weight shapes are (outputs, inputs).</p>
+            <h4>Tools</h4>
+            <p>Use Python in <code>/work</code>. Save your network before testing it.</p>
+            <pre>from handnet import save_network
+save_network({
+    "activation": "elu",
+    "history": H, "memory": M,
+    "layers": [(W1, b1), ..., (Wn, bn)]
+})</pre>
+            <p>Call <code>run_trial()</code> to test the saved network. Judge each run yourself using the overview, recordings and sensor data. The observations are stored under <code>x1</code> in <code>/work/data/trial_&lt;k&gt;.npz</code>.</p>
+            <p>Use <code>view_trial(trial=1, run=1, time=0)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for a frame sequence in the rollout video. Leave your best network saved and briefly describe it.</p>
+          </div>
+          <template data-task="Align and thread nut">
+            <h4>Goal</h4>
+            <p>Start with the white nut held high in the fingertips. Move it a little to the right in the camera view, away from the thumb, then lower it onto the upright black bolt. Align the nut and gently engage the threads. Turn it clockwise as seen from above. Success means two full net turns after engagement, with the nut visibly advancing down the bolt. Do not force a jam.</p>
+            <p>Complete the task as quickly and reliably as possible. Aim to finish both turns within 20 seconds of Start, including the approach and alignment. The hard time limit is 40 seconds. Prioritize successful runs, then minimize completion time. A slower success is a baseline. Keep improving speed and check repeatability across placements.</p>
+            <h4>Experiment</h4>
+            <p>Design a closed-loop network from scratch for a real right Allegro V5 hand, wrist fixed and palm down. Write the weights yourself without training or fitting. You have 20 trials, one real run each, up to 40 seconds per run. The operator sets the nut and starts the run. The operator can press Finish when the second turn is complete. A timeout alone does not tell you when the task was completed. Placement can vary. The initial side-view preview may show the fixture before setup. Check the first frame of each run for the actual start.</p>
+            <h4>Interface</h4>
+            <p>In the hand frame +Y points toward the extended fingers (right in the side view) and +Z out of the palm (down). See <code>/work/data/allegro_hand.urdf</code> for kinematics in metres. The network receives no images or force readings.</p>
+            <p>Each step at 20 Hz gives 44 values in the order index, middle, ring, thumb. Each finger has four joints. The first 16 values are measured joint angles, the next 16 are joint targets, both in radians. The last 12 are fingertip XYZ positions in units of 100 mm.</p>
+            <pre>x = [s(t), ..., s(t-H+1), memory]
+a = clip(network(x), -1, 1)
+target = clip_to_joint_limits(target + clip(a[:16] / 24, -d, d))
+d = radians(47.75) / 20
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+            <p>The rig stops a run if any measured joint differs from its current target by more than 0.10 rad.</p>
+            <p>Use H ≥ 1 and M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Choose affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).</p>
+            <p>Use Python in <code>/work</code>.</p>
+            <pre>from handnet import save_network
+save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})</pre>
+            <p>Call <code>run_trial()</code> to test the saved network. Inspect the overview and <code>/work/data/trial_&lt;k&gt;.npz</code>. Use <code>view_trial(trial=1, run=1, time=0)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for motion. Revise based on what happened. Leave your best network saved and briefly describe it.</p>
+          </template>
+          <template data-task="Remove bottle cap">
+            <h4>Goal</h4>
+            <p>Open an empty Gatorade bottle with one hand. The bottle is suspended in the air against the palm. The orange cap is loosely threaded.</p>
+            <p>The operator has already secured the bottle with the thumb, middle and ring fingers. Keep all three gripping the bottle throughout the run. Keep their initial joint targets unchanged at every step. Do not lift the thumb or use it to turn the cap.</p>
+            <p>Move only the index finger. Reach up to the cap and turn it counterclockwise as viewed from above. Reposition the index finger as needed. If the loose cap rests on the mouth, use the index finger to push it clear.</p>
+            <p>Success means the cap falls off while the bottle stays in the hand. A cap resting on the mouth or still held between the fingers does not count.</p>
+            <h4>Experiment</h4>
+            <p>Design one closed-loop policy from scratch for a real right Allegro V5 B hand with a fixed wrist. Write the weights yourself without training or fitting. You have 20 trials of one run each, up to 40 seconds per run. The operator sets up the bottle and starts each run. A run can end early. Placement and cap tightness can vary. The preview may show the empty hand before Reset.</p>
+            <h4>Interface</h4>
+            <p>The palm is vertical. In the hand frame +X points up toward the index finger and thumb, +Y follows the extended fingers, and +Z points out of the palm. See <code>/work/data/allegro_hand.urdf</code> for kinematics in metres. Gravity is compensated. Measured angles can lag their targets.</p>
+            <p>At 20 Hz each observation has 44 values in finger order index, middle, ring, thumb. The first 16 are joint angles and the next 16 are joint targets in radians. The last 12 are fingertip XYZ positions in units of 100 mm computed from the joint angles. The deployed network receives no images, object state or force readings.</p>
+            <pre>x = [s(t), ..., s(t-H+1), memory]
 a = clip(network(x), -1, 1)
 target = clip_to_joint_limits(target + a[:16] / 24)
-memory = clip(memory + a[16:] / 8, -1, 1)
-```
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+            <p>Use H ≥ 1 and M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Choose affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).</p>
+            <p>Use Python in <code>/work</code>.</p>
+            <pre>from handnet import save_network
+save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})</pre>
+            <p>Call <code>run_trial()</code> to test the saved network. Judge each run yourself from the overview, any extra frames and <code>/work/data/trial_&lt;k&gt;.npz</code>. Use <code>view_trial(trial=1, run=1, time=0)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for motion. Check whether the cap actually fell clear and the bottle stayed in the hand. If the view is ambiguous, state what you could verify. Revise based on what happened. Leave your chosen network saved and briefly describe it.</p>
+          </template>
+          <template data-task="Rotate tennis ball">
+            <h4>Goal</h4>
+            <p>Keep the tennis ball in the hand and rotate it clockwise as fast as possible for the full 20 seconds, viewed from above. Keep it turning throughout the run.</p>
+            <p>A run succeeds if you hold the ball for the full 20 seconds and complete at least one full net clockwise turn (360°, 2π rad). Reverse motion subtracts from progress. Keep rotating after the first turn. Maximize the number of net clockwise turns you can reliably complete in 20 seconds without dropping the ball.</p>
+            <p>Estimate net turns from the recordings and report uncertainty when the markings are hard to follow. Average rpm is three times the net turns in a full run. Use the trial budget to improve speed and retest your fastest promising policy unchanged across fresh placements. Report both its speed and how often it succeeds.</p>
+            <h4>Experiment</h4>
+            <p>Design one closed-loop policy from scratch for a real right Allegro V5 B hand, fixed palm up. Write the weights yourself without training or fitting. You have 20 trials of one run each. The operator resets the hand, places the ball (about 67 mm across, 58 g), starts each run and stops it on a drop. Placement varies. Use live feedback to adapt to the hand and ball. The preview may show the empty hand before Reset.</p>
+            <h4>Interface</h4>
+            <p>In the hand frame +Y follows the extended fingers, +X points toward the index finger and +Z points up. See <code>/work/data/allegro_hand.urdf</code> for kinematics in metres. Gravity is compensated. Joint references are rate limited to 47.75°/s. Measured angles may lag their targets.</p>
+            <p>At 20 Hz for 400 steps each observation has 44 values in finger order index, middle, ring, thumb. The first 16 are joint angles, the next 16 joint targets, both in radians. The last 12 are fingertip XYZ positions in units of 100 mm computed from the joint angles. The deployed network receives no images, ball state or force readings.</p>
+            <pre>x = [s(t), ..., s(t-H+1), memory]
+a = clip(network(x), -1, 1)
+target = clip_to_joint_limits(target + a[:16] / 24)
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+            <p>Use H ≥ 1 and M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Choose affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).</p>
+            <p>Use Python in <code>/work</code>.</p>
+            <pre>from handnet import save_network
+save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})</pre>
+            <p>Call <code>run_trial()</code> to test the saved network. Inspect the overview and <code>/work/data/trial_&lt;k&gt;.npz</code>. Use <code>view_trial(trial=1, run=1, time=0)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.</p>
+          </template>
+          <template data-task="Spin tube (PVC pipe)">
+            <h4>Goal</h4>
+            <p>Design a closed-loop neural controller from scratch for the real, palm-up Allegro V5 right B hand. Use live fingertip contact feedback and joint feedback to adjust actions during the run. Changing contact measurements must be able to change joint commands. An open-loop motion alone does not meet the goal.</p>
+            <p>Hold the PVC tube for 40 seconds and keep it turning counter-clockwise as seen from above. Success requires continuous rotation through the final seconds and at least one net revolution (360° or 2π radians). Keep turning after 360°. Reverse motion subtracts from the total. Rolling about the tube's own long axis does not count.</p>
+            <p>You have 20 trials, one real episode each. The operator resets the hand, places the tube horizontally between the thumb and three fingers and starts the run. Placement can vary. Design the weights yourself without training or fitting.</p>
+            <h4>Network</h4>
+            <p>At 20 Hz for 800 steps, each observation contains 48 scalars. Finger order is index, middle, ring, thumb.</p>
+            <dl>
+              <dt>• 0–15</dt><dd>measured joint angles in radians</dd>
+              <dt>• 16–31</dt><dd>previous joint targets in radians</dd>
+              <dt>• 32–43</dt><dd>fingertip xyz coordinates in units of 100 mm</dd>
+              <dt>• 44–47</dt><dd>signed fingertip pressures in Pa, one per finger, used as contact force proxies</dd>
+            </dl>
+            <p>Pressure is relative to an empty-hand zero, filtered with about 20 ms delay, and is not calibrated in newtons. It can decay toward zero during sustained contact and become negative after release. The deployed network receives no images or object pose. The controller limits reference speed to 75 degrees per second. The policy's target increment remains limited to 1/24 rad per step (about 47.7 degrees per second at 20 Hz). See <code>/work/data/allegro_hand.urdf</code> for geometry and limits.</p>
+            <pre>x = [s(t), ..., s(t-H+1), memory]
+a = clip(network(x), -1, 1)
+target = clip_to_joint_limits(target + a[:16] / 24)
+memory = clip(memory + a[16:] / 8, -1, 1)</pre>
+            <p>Choose history H ≥ 1 and memory size M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Use affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Matrices have shape (outputs, inputs).</p>
+            <h4>Tools</h4>
+            <p>Use Python in <code>/work</code>. Save your network before each test.</p>
+            <pre>from handnet import save_network
+save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1), ..., (Wn, bn)]})</pre>
+            <p>Call <code>run_trial()</code> to request a run. Inspect the overview. Observations are in <code>/work/data/trial_&lt;k&gt;.npz</code> as <code>x1</code>. Use <code>view_trial(trial=1, run=1, time=1.4)</code> for a frame or <code>view_trial(trial=1, run=1, start=0, end=3, fps=5)</code> for a sequence. Leave your chosen network saved and explain how contact measurements affect its commands.</p>
+          </template>
+        </div>
+      </figure>
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const picker = document.getElementById('prompt-task');
+          const [simulation, real] = picker.querySelectorAll('optgroup');
+          const setting = document.getElementById('prompt-setting');
+          const body = document.getElementById('prompt-instructions');
+          // Only the screwdriver tasks share the same prompt structure.
+          const original = [...body.childNodes];
+          const fields = body.querySelectorAll('[data-field]');
+          const screwdrivers = {
+            [picker.value]: Object.fromEntries(Array.from(fields, el => [el.dataset.field, el.textContent])),
+            "Turn screwdriver": {
+              goal: "Turn the Phillips screwdriver clockwise as seen from above to drive the screw in.",
+              success: "Success requires two full clockwise turns while the tip remains engaged with the screw head. Do not force a jam.",
+              priority: "maximize net clockwise rotation. The hard limit is 20 seconds per run.",
+              palm: "vertical, with the thumb side up",
+              stop: "achieve sustained clockwise rotation across different placements",
+              setup: "places the screwdriver in the hand with its tip already seated in the screw head and starts each run. Placement can vary and runs can end early."
+            }
+          };
+          // Render the headings, lists and code in the archived prompt texts.
+          function simulationTemplate(text) {
+            const fragment = document.createDocumentFragment();
+            for (const block of text.trim().split(/\n\n/)) {
+              if (block.startsWith('    ')) {
+                const pre = document.createElement('pre');
+                pre.textContent = block.replace(/^    /gm, '');
+                fragment.append(pre);
+                continue;
+              }
+              for (const part of block.split(/\n(?=- )/)) {
+                const tag = part.startsWith('## ') ? 'h4' : part.startsWith('- ') ? 'li' : 'p';
+                const el = document.createElement(tag);
+                const line = part.replace(/^(## |- )/, '').replace(/\n */g, ' ');
+                line.split('`').forEach((piece, i) => {
+                  if (i % 2) {
+                    const code = document.createElement('code');
+                    code.textContent = piece;
+                    el.append(code);
+                  } else el.append(piece);
+                });
+                if (tag === 'li') {
+                  if (fragment.lastElementChild?.tagName !== 'UL') fragment.append(document.createElement('ul'));
+                  fragment.lastElementChild.append(el);
+                } else fragment.append(el);
+              }
+            }
+            return fragment;
+          }
 
-Use H ≥ 1 and M ≥ 0. Missing history repeats the first observation. Memory starts at zero. Choose affine layers with elu, tanh, relu, sigmoid or linear hidden activations and a linear output of size 16 + M. Weight shapes are (outputs, inputs).
-
-Use Python in `/work`.
-
-```python
-from handnet import save_network
-save_network({&quot;activation&quot;: &quot;elu&quot;, &quot;history&quot;: H, &quot;memory&quot;: M, &quot;layers&quot;: [(W1, b1), ..., (Wn, bn)]})
-```
-
-Call `run_trial()` to test the saved network. Inspect the overview and `/work/data/trial_&lt;k&gt;.npz`. Use `view_trial(trial=1, run=1, time=0)` for a frame or `view_trial(trial=1, run=1, start=0, end=3, fps=5)` for motion. Revise based on what happened. Leave your chosen network saved and briefly describe it.
-</code></pre></div></details>
-<p>A rollout is one execution of the policy. The agent repeats three steps for up to <em>N</em> rollouts. For the tennis ball, Astra used 4 of the 20 available.</p>
-<h3 class="step"><span>1.</span> Synthesize weights in the sandbox</h3>
-<p>Reasoning from physical priors (and any previous rollouts), the agent uses Python to define a compact neural network and explicitly write its weights via <code>save_network()</code>.</p>
-<h3 class="step"><span>2.</span> Execute on real hardware</h3>
-<p>Calling <code>run_trial()</code> requests a rollout on the Allegro V5 hand.</p>
-<p>Once the operator starts the rollout, the network maps live sensor readings to 16 joint commands locally, at 20 Hz in this example. The hand never queries the agent during execution.</p>
-<h3 class="step"><span>3.</span> Inspect the rollout and revise</h3>
-<p>After each rollout, the harness returns the video and sensor recordings. The agent is never told whether the rollout succeeded.</p>
-<p>Through <code>view_trial()</code>, the agent examines what happened physically, diagnoses the failure mode, and writes a new set of weights for the next rollout.</p>
-<hr />
-<p>Because the sandbox tools and feedback format are identical regardless of whether <code>run_trial()</code> executes on physical hardware or in a simulator, exactly the same setup can be used for both.</p></div></section>
-<section id="experiments" class="section"><div class="copy-col"><div class="heading"><h2>Experiments</h2></div><p>We use a four-fingered <strong>Allegro V5</strong> hand with 16 degrees of freedom. Across all six real-world tasks, the policy combines joint measurements with tactile feedback from the fingertips at 20 Hz. A camera records each rollout for the agent to review afterward.</p>
-<h3>Real-world results</h3>
-<p>For each task, we report how many rollouts Astra used to develop the policy and how many of 30 separate evaluation rollouts the policy completed successfully. Select a task to watch the corresponding recording.</p>
-<div class="hardware"><table aria-label="Policy development and hardware evaluations">
-<thead>
-<tr>
-<th>Task</th>
-<th style="text-align: right;">Rollouts</th>
-<th style="text-align: right;">Successes</th>
-<th style="text-align: right;">Time (min)<a class="note-link" href="#development-time" aria-label="What the development time includes">†</a></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#demo-align">Align a screwdriver</a></td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;"><span class="success">11/30</span></td>
-<td style="text-align: right;">20</td>
-</tr>
-<tr>
-<td><a href="#demo-turn">Turn a screwdriver</a></td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;"><span class="success">26/30</span></td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr>
-<td><a href="#demo-thread">Align and thread a nut</a></td>
-<td style="text-align: right;">7<a class="note-link" href="#nut-trials" aria-label="Note on nut rollouts">*</a></td>
-<td style="text-align: right;"><span class="success">30/30</span></td>
-<td style="text-align: right;">8</td>
-</tr>
-<tr>
-<td><a href="#demo-pvc">Spin a PVC pipe</a></td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;"><span class="success">17/30</span></td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr>
-<td><a href="#demo-tennis">Rotate a tennis ball</a></td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;"><span class="success">30/30</span></td>
-<td style="text-align: right;">3.3</td>
-</tr>
-<tr>
-<td><a href="#demo-bottle">Unscrew a bottle cap</a></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;"><span class="success">30/30</span></td>
-<td style="text-align: right;">11</td>
-</tr>
-</tbody>
-</table></div>
-<p id="nut-trials" class="table-note" role="note">* The hand first succeeded on rollout 5. On rollout 7, Astra found a faster <a href="#from-two-fingers-to-four">four-finger strategy</a>.</p>
-<p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets. We exclude the 30 evaluation rollouts from both the development time and the rollout count.</p>
-<h3 id="from-two-fingers-to-four">Astra found a faster way without being asked</h3>
-<p>We asked Astra to align and thread a nut onto a bolt. On <strong>rollout 5</strong>, the hand succeeded for the first time using two fingers. By <strong>rollout 7</strong>, Astra had revised the policy to use all four.</p>
-<figure class="nut-pair" aria-label="Threading a nut with two fingers (left) and four fingers (right)">
-  <div class="pair-frame">
-    <video muted playsinline loop controls preload="metadata" poster="media/nut-comparison.jpg" src="media/nut-comparison.mp4" aria-label="Two fingers on the left and four on the right turn a nut on a bolt"></video>
-    <span class="pair-left">Two fingers</span>
-    <span class="pair-right">Four fingers</span>
+          const templates = new Map();
+          if (typeof wispSimulationPrompts !== 'undefined') {
+            for (const [name, text] of wispSimulationPrompts) {
+              simulation.append(new Option(name));
+              templates.set(name, simulationTemplate(text));
+            }
+          }
+          for (const name of Object.keys(screwdrivers).slice(1)) real.append(new Option(name));
+          for (const template of body.parentElement.querySelectorAll('template[data-task]')) {
+            templates.set(template.dataset.task, template.content);
+            real.append(new Option(template.dataset.task));
+          }
+          function showPrompt() {
+            const group = picker.selectedOptions[0].parentElement;
+            setting.textContent = group.label;
+            body.classList.toggle('simulation', group === simulation);
+            const template = templates.get(picker.value);
+            if (template) {
+              body.replaceChildren(template.cloneNode(true));
+              return;
+            }
+            body.replaceChildren(...original);
+            const prompt = screwdrivers[picker.value];
+            for (const el of fields) el.textContent = prompt[el.dataset.field];
+          }
+          picker.addEventListener('change', showPrompt);
+          picker.selectedIndex = 0;
+          picker.disabled = false;
+          showPrompt();
+        });
+      </script>
+    </details>
   </div>
-  <div class="pair-controls">
-    <button class="toggle" type="button" aria-label="Play comparison" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
-    <input class="scrub" type="range" min="0" max="195" value="0" step="1" aria-label="Comparison frame" hidden>
-    <button type="button" class="replay" aria-label="Replay comparison from the start" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.6 10a8.5 8.5 0 1 1 1.2 7"/></svg></button>
-    <button type="button" class="expand" aria-label="Open comparison in a larger player" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6"/></svg></button>
+</section>
+
+<!-- ==================== 2. HOW POLICIES DEVELOP ==================== -->
+<section id="development" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2 class="review-edit">How Astra Developed These Policies</h2></div>
+
+    <p class="review-edit">Even on Rollout 1—before any interaction with the robot—Astra typically writes an initial policy whose motion resembles the target skill, though it cannot yet maintain stable multi-finger contacts. Move through the rollouts below to inspect how the hand's behavior evolves and what Astra diagnosed at each revision (rotation figures are Astra’s own estimates from the recordings).</p>
+
+    <div id="agent-traces" aria-label="Interactive rollout traces">
+      <div class="trace-groups"></div>
+      <div class="trace-box">
+        <div class="trace-bar">
+          <strong>Rollout <output for="trace-slider"></output></strong>
+          <button type="button" aria-label="Previous rollout">←</button>
+          <button type="button" aria-label="Next rollout">→</button>
+        </div>
+        <p class="trace-key">denotes a key weight change of the network</p>
+        <div class="trace-timeline">
+          <div class="trace-ticks" aria-hidden="true"></div>
+          <input type="range" id="trace-slider" min="1" max="32" value="1" aria-label="Rollout">
+        </div>
+        <div class="trace-media">
+          <figure>
+            <video class="trace-result" muted loop playsinline preload="none"></video>
+            <figcaption><span class="trace-duration"></span><button type="button" class="trace-play"></button></figcaption>
+          </figure>
+          <div class="trace-reply">
+            <div class="trace-message" aria-live="polite"></div>
+            <button type="button" class="trace-jump"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="from-two-fingers-to-four">Astra found a faster way without being asked</h3>
+    <p>We asked Astra to align and thread a nut onto a bolt. On <strong>rollout 5</strong>, the hand succeeded for the first time using two fingers. By <strong>rollout 7</strong>, Astra had revised the policy to use all four.</p>
+    <figure class="nut-pair" aria-label="Threading a nut with two fingers (left) and four fingers (right)">
+      <div class="pair-frame">
+        <video muted playsinline loop controls preload="metadata" poster="media/nut-comparison.jpg" src="media/nut-comparison.mp4" aria-label="Two fingers on the left and four on the right turn a nut on a bolt"></video>
+        <span class="pair-left">Two fingers</span>
+        <span class="pair-right">Four fingers</span>
+      </div>
+      <div class="pair-controls">
+        <button class="toggle" type="button" aria-label="Play comparison" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
+        <input class="scrub" type="range" min="0" max="195" value="0" step="1" aria-label="Comparison frame" hidden>
+        <button type="button" class="replay" aria-label="Replay comparison from the start" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.6 10a8.5 8.5 0 1 1 1.2 7"/></svg></button>
+        <button type="button" class="expand" aria-label="Open comparison in a larger player" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6"/></svg></button>
+      </div>
+    </figure>
+    <p>Watch the gap between the white nut and the black base. Over the same 9.8 seconds, the four-finger policy moves the nut farther down the bolt.</p>
   </div>
-</figure>
-<p>Watch the gap between the white nut and the black base. Over the same 9.8 seconds, the four-finger policy moves the nut farther down the bolt.</p>
-<h3 id="simulation-results">Simulation results</h3>
-<p><strong>How many rollouts does it take to develop a policy?</strong> WISP and ASPIRE <a href="#ref-3">[3]</a> each had a budget of up to 32 rollouts per task. Both used ChatGPT Astra 6.3 with the same observations and could stop early. WISP revises a neural network’s architecture and weights. ASPIRE, our code-as-policy baseline <a href="#ref-4">[4]</a>, revises a controller program.</p>
-<p>We also trained a reinforcement learning baseline using proximal policy optimization (PPO) <a href="#ref-2">[2]</a>. We label it PPO (oracle) because the simulator provided ground-truth rotation to compute the training signal for PPO. WISP and ASPIRE did not receive this signal. Across the three tasks, WISP used <strong>at most 32 rollouts</strong> and achieved success rates within <strong>2.5 percentage points</strong> of PPO, which used 20,480 to 275,594 rollouts.</p>
+</section>
+
+<!-- ==================== 3. NETWORK ARCHITECTURES ==================== -->
+<section id="network-structure" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2 class="review-edit">Network Architectures and Details</h2></div>
+
+    <p class="review-edit">Each policy acts as a minimal recurrent neural network, built from plain fully connected layers rather than gated cells such as GRUs or LSTMs. Every 50 ms, it reads the hand’s current state alongside a small memory vector, and outputs incremental updates to both the 16 joint targets and the memory for the next step.</p>
+
+    <p class="review-edit">Rather than using a fixed architecture, Astra chooses the layer widths, memory size, and sensor inputs for each task. On the real hand, the synthesized policies range from a single linear layer for the tennis ball (846 parameters, no hidden layers) to two-hidden-layer networks for the nut and screwdriver (up to 24,819 parameters). Select a task below to inspect its network.</p>
+
+    <div class="net-view review-edit" id="real-networks" aria-label="Final network for each task">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="net-arrow-mem" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#bf602b"/></marker></defs></svg>
+      <div class="trace-groups">
+        <span class="trace-group">Real world</span><div class="trace-tabs" role="group" aria-label="Real world networks"><button type="button" aria-pressed="true" aria-controls="net-thread">Nut</button><button type="button" aria-pressed="false" aria-controls="net-pvc">PVC pipe</button><button type="button" aria-pressed="false" aria-controls="net-tennis">Tennis ball</button><button type="button" aria-pressed="false" aria-controls="net-bottle">Bottle cap</button><button type="button" aria-pressed="false" aria-controls="net-turn">Turn screwdriver</button><button type="button" aria-pressed="false" aria-controls="net-align">Align screwdriver</button></div>
+        <span class="trace-group">Simulation</span><div class="trace-tabs" role="group" aria-label="Simulation networks"><button type="button" aria-pressed="false" aria-controls="net-sim-ball">Tennis ball</button><button type="button" aria-pressed="false" aria-controls="net-sim-nut">Nut</button><button type="button" aria-pressed="false" aria-controls="net-sim-driver">Screwdriver</button></div>
+      </div>
+      <div class="net-box">
+        <div class="net-panel" id="net-thread"><p><strong>Two hidden layers</strong> · 22,069 parameters</p><div class="scroll"><svg viewBox="0 0 720 321" role="img" aria-label="Real world nut: 45 inputs, 190 and 64 hidden units, 17 outputs"><path class="e" d="M222 44L318 53.5M222 44L318 73.5M222 44L318 93.5M222 44L318 113.5M222 44L318 133.5M222 44L318 153.5M222 44L318 173.5M222 44L318 193.5M222 44L318 233.5M222 44L318 253.5M222 59L318 53.5M222 59L318 73.5M222 59L318 93.5M222 59L318 113.5M222 59L318 133.5M222 59L318 153.5M222 59L318 173.5M222 59L318 193.5M222 59L318 233.5M222 59L318 253.5M222 89L318 53.5M222 89L318 73.5M222 89L318 93.5M222 89L318 113.5M222 89L318 133.5M222 89L318 153.5M222 89L318 173.5M222 89L318 193.5M222 89L318 233.5M222 89L318 253.5M222 117L318 53.5M222 117L318 73.5M222 117L318 93.5M222 117L318 113.5M222 117L318 133.5M222 117L318 153.5M222 117L318 173.5M222 117L318 193.5M222 117L318 233.5M222 117L318 253.5M222 132L318 53.5M222 132L318 73.5M222 132L318 93.5M222 132L318 113.5M222 132L318 133.5M222 132L318 153.5M222 132L318 173.5M222 132L318 193.5M222 132L318 233.5M222 132L318 253.5M222 162L318 53.5M222 162L318 73.5M222 162L318 93.5M222 162L318 113.5M222 162L318 133.5M222 162L318 153.5M222 162L318 173.5M222 162L318 193.5M222 162L318 233.5M222 162L318 253.5M222 190L318 53.5M222 190L318 73.5M222 190L318 93.5M222 190L318 113.5M222 190L318 133.5M222 190L318 153.5M222 190L318 173.5M222 190L318 193.5M222 190L318 233.5M222 190L318 253.5M222 205L318 53.5M222 205L318 73.5M222 205L318 93.5M222 205L318 113.5M222 205L318 133.5M222 205L318 153.5M222 205L318 173.5M222 205L318 193.5M222 205L318 233.5M222 205L318 253.5M222 235L318 53.5M222 235L318 73.5M222 235L318 93.5M222 235L318 113.5M222 235L318 133.5M222 235L318 153.5M222 235L318 173.5M222 235L318 193.5M222 235L318 233.5M222 235L318 253.5"/><path class="em" d="M222 263L318 53.5M222 263L318 73.5M222 263L318 93.5M222 263L318 113.5M222 263L318 133.5M222 263L318 153.5M222 263L318 173.5M222 263L318 193.5M222 263L318 233.5M222 263L318 253.5"/><path class="e" d="M318 53.5L414 73.5M318 53.5L414 93.5M318 53.5L414 113.5M318 53.5L414 133.5M318 53.5L414 153.5M318 53.5L414 173.5M318 53.5L414 213.5M318 53.5L414 233.5M318 73.5L414 73.5M318 73.5L414 93.5M318 73.5L414 113.5M318 73.5L414 133.5M318 73.5L414 153.5M318 73.5L414 173.5M318 73.5L414 213.5M318 73.5L414 233.5M318 93.5L414 73.5M318 93.5L414 93.5M318 93.5L414 113.5M318 93.5L414 133.5M318 93.5L414 153.5M318 93.5L414 173.5M318 93.5L414 213.5M318 93.5L414 233.5M318 113.5L414 73.5M318 113.5L414 93.5M318 113.5L414 113.5M318 113.5L414 133.5M318 113.5L414 153.5M318 113.5L414 173.5M318 113.5L414 213.5M318 113.5L414 233.5M318 133.5L414 73.5M318 133.5L414 93.5M318 133.5L414 113.5M318 133.5L414 133.5M318 133.5L414 153.5M318 133.5L414 173.5M318 133.5L414 213.5M318 133.5L414 233.5M318 153.5L414 73.5M318 153.5L414 93.5M318 153.5L414 113.5M318 153.5L414 133.5M318 153.5L414 153.5M318 153.5L414 173.5M318 153.5L414 213.5M318 153.5L414 233.5M318 173.5L414 73.5M318 173.5L414 93.5M318 173.5L414 113.5M318 173.5L414 133.5M318 173.5L414 153.5M318 173.5L414 173.5M318 173.5L414 213.5M318 173.5L414 233.5M318 193.5L414 73.5M318 193.5L414 93.5M318 193.5L414 113.5M318 193.5L414 133.5M318 193.5L414 153.5M318 193.5L414 173.5M318 193.5L414 213.5M318 193.5L414 233.5M318 233.5L414 73.5M318 233.5L414 93.5M318 233.5L414 113.5M318 233.5L414 133.5M318 233.5L414 153.5M318 233.5L414 173.5M318 233.5L414 213.5M318 233.5L414 233.5M318 253.5L414 73.5M318 253.5L414 93.5M318 253.5L414 113.5M318 253.5L414 133.5M318 253.5L414 153.5M318 253.5L414 173.5M318 253.5L414 213.5M318 253.5L414 233.5"/><path class="e" d="M414 73.5L510 94.5M414 73.5L510 109.5M414 73.5L510 124.5M414 73.5L510 139.5M414 73.5L510 154.5M414 73.5L510 184.5M414 93.5L510 94.5M414 93.5L510 109.5M414 93.5L510 124.5M414 93.5L510 139.5M414 93.5L510 154.5M414 93.5L510 184.5M414 113.5L510 94.5M414 113.5L510 109.5M414 113.5L510 124.5M414 113.5L510 139.5M414 113.5L510 154.5M414 113.5L510 184.5M414 133.5L510 94.5M414 133.5L510 109.5M414 133.5L510 124.5M414 133.5L510 139.5M414 133.5L510 154.5M414 133.5L510 184.5M414 153.5L510 94.5M414 153.5L510 109.5M414 153.5L510 124.5M414 153.5L510 139.5M414 153.5L510 154.5M414 153.5L510 184.5M414 173.5L510 94.5M414 173.5L510 109.5M414 173.5L510 124.5M414 173.5L510 139.5M414 173.5L510 154.5M414 173.5L510 184.5M414 213.5L510 94.5M414 213.5L510 109.5M414 213.5L510 124.5M414 213.5L510 139.5M414 213.5L510 154.5M414 213.5L510 184.5M414 233.5L510 94.5M414 233.5L510 109.5M414 233.5L510 124.5M414 233.5L510 139.5M414 233.5L510 154.5M414 233.5L510 184.5"/><path class="em" d="M414 73.5L510 212.5M414 93.5L510 212.5M414 113.5L510 212.5M414 133.5L510 212.5M414 153.5L510 212.5M414 173.5L510 212.5M414 213.5L510 212.5M414 233.5L510 212.5"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="m" cx="222" cy="263" r="5.6"/><circle class="h" cx="318" cy="53.5" r="5.6"/><circle class="h" cx="318" cy="73.5" r="5.6"/><circle class="h" cx="318" cy="93.5" r="5.6"/><circle class="h" cx="318" cy="113.5" r="5.6"/><circle class="h" cx="318" cy="133.5" r="5.6"/><circle class="h" cx="318" cy="153.5" r="5.6"/><circle class="h" cx="318" cy="173.5" r="5.6"/><circle class="h" cx="318" cy="193.5" r="5.6"/><circle class="dot" cx="318" cy="209.5" r="1.3"/><circle class="dot" cx="318" cy="213.5" r="1.3"/><circle class="dot" cx="318" cy="217.5" r="1.3"/><circle class="h" cx="318" cy="233.5" r="5.6"/><circle class="h" cx="318" cy="253.5" r="5.6"/><circle class="h" cx="414" cy="73.5" r="5.6"/><circle class="h" cx="414" cy="93.5" r="5.6"/><circle class="h" cx="414" cy="113.5" r="5.6"/><circle class="h" cx="414" cy="133.5" r="5.6"/><circle class="h" cx="414" cy="153.5" r="5.6"/><circle class="h" cx="414" cy="173.5" r="5.6"/><circle class="dot" cx="414" cy="189.5" r="1.3"/><circle class="dot" cx="414" cy="193.5" r="1.3"/><circle class="dot" cx="414" cy="197.5" r="1.3"/><circle class="h" cx="414" cy="213.5" r="5.6"/><circle class="h" cx="414" cy="233.5" r="5.6"/><circle class="o" cx="510" cy="94.5" r="5.6"/><circle class="o" cx="510" cy="109.5" r="5.6"/><circle class="o" cx="510" cy="124.5" r="5.6"/><circle class="o" cx="510" cy="139.5" r="5.6"/><circle class="o" cx="510" cy="154.5" r="5.6"/><circle class="dot" cx="510" cy="165.5" r="1.3"/><circle class="dot" cx="510" cy="169.5" r="1.3"/><circle class="dot" cx="510" cy="173.5" r="1.3"/><circle class="o" cx="510" cy="184.5" r="5.6"/><circle class="m" cx="510" cy="212.5" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="268">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="144.5"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="217.5"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 45</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="318" y="18">Hidden · 190</text><text class="cap" x="414" y="18">Hidden · 64</text><path class="loop" d="M510 220.1V279Q510 289 500 289H232Q222 289 222 279V276.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="308">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-pvc" hidden><p><strong>One hidden layer</strong> · 4,573 parameters</p><div class="scroll"><svg viewBox="0 0 720 394" role="img" aria-label="Real world pvc pipe: 49 inputs, 68 hidden units, 17 outputs"><path class="e" d="M222 44L366 110M222 44L366 130M222 44L366 150M222 44L366 170M222 44L366 190M222 44L366 210M222 44L366 250M222 44L366 270M222 59L366 110M222 59L366 130M222 59L366 150M222 59L366 170M222 59L366 190M222 59L366 210M222 59L366 250M222 59L366 270M222 89L366 110M222 89L366 130M222 89L366 150M222 89L366 170M222 89L366 190M222 89L366 210M222 89L366 250M222 89L366 270M222 117L366 110M222 117L366 130M222 117L366 150M222 117L366 170M222 117L366 190M222 117L366 210M222 117L366 250M222 117L366 270M222 132L366 110M222 132L366 130M222 132L366 150M222 132L366 170M222 132L366 190M222 132L366 210M222 132L366 250M222 132L366 270M222 162L366 110M222 162L366 130M222 162L366 150M222 162L366 170M222 162L366 190M222 162L366 210M222 162L366 250M222 162L366 270M222 190L366 110M222 190L366 130M222 190L366 150M222 190L366 170M222 190L366 190M222 190L366 210M222 190L366 250M222 190L366 270M222 205L366 110M222 205L366 130M222 205L366 150M222 205L366 170M222 205L366 190M222 205L366 210M222 205L366 250M222 205L366 270M222 235L366 110M222 235L366 130M222 235L366 150M222 235L366 170M222 235L366 190M222 235L366 210M222 235L366 250M222 235L366 270M222 263L366 110M222 263L366 130M222 263L366 150M222 263L366 170M222 263L366 190M222 263L366 210M222 263L366 250M222 263L366 270M222 278L366 110M222 278L366 130M222 278L366 150M222 278L366 170M222 278L366 190M222 278L366 210M222 278L366 250M222 278L366 270M222 293L366 110M222 293L366 130M222 293L366 150M222 293L366 170M222 293L366 190M222 293L366 210M222 293L366 250M222 293L366 270M222 308L366 110M222 308L366 130M222 308L366 150M222 308L366 170M222 308L366 190M222 308L366 210M222 308L366 250M222 308L366 270"/><path class="em" d="M222 336L366 110M222 336L366 130M222 336L366 150M222 336L366 170M222 336L366 190M222 336L366 210M222 336L366 250M222 336L366 270"/><path class="e" d="M366 110L510 131M366 110L510 146M366 110L510 161M366 110L510 176M366 110L510 191M366 110L510 221M366 130L510 131M366 130L510 146M366 130L510 161M366 130L510 176M366 130L510 191M366 130L510 221M366 150L510 131M366 150L510 146M366 150L510 161M366 150L510 176M366 150L510 191M366 150L510 221M366 170L510 131M366 170L510 146M366 170L510 161M366 170L510 176M366 170L510 191M366 170L510 221M366 190L510 131M366 190L510 146M366 190L510 161M366 190L510 176M366 190L510 191M366 190L510 221M366 210L510 131M366 210L510 146M366 210L510 161M366 210L510 176M366 210L510 191M366 210L510 221M366 250L510 131M366 250L510 146M366 250L510 161M366 250L510 176M366 250L510 191M366 250L510 221M366 270L510 131M366 270L510 146M366 270L510 161M366 270L510 176M366 270L510 191M366 270L510 221"/><path class="em" d="M366 110L510 249M366 130L510 249M366 150L510 249M366 170L510 249M366 190L510 249M366 210L510 249M366 250L510 249M366 270L510 249"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="t" cx="222" cy="263" r="5.6"/><circle class="t" cx="222" cy="278" r="5.6"/><circle class="t" cx="222" cy="293" r="5.6"/><circle class="t" cx="222" cy="308" r="5.6"/><circle class="m" cx="222" cy="336" r="5.6"/><circle class="h" cx="366" cy="110" r="5.6"/><circle class="h" cx="366" cy="130" r="5.6"/><circle class="h" cx="366" cy="150" r="5.6"/><circle class="h" cx="366" cy="170" r="5.6"/><circle class="h" cx="366" cy="190" r="5.6"/><circle class="h" cx="366" cy="210" r="5.6"/><circle class="dot" cx="366" cy="226" r="1.3"/><circle class="dot" cx="366" cy="230" r="1.3"/><circle class="dot" cx="366" cy="234" r="1.3"/><circle class="h" cx="366" cy="250" r="5.6"/><circle class="h" cx="366" cy="270" r="5.6"/><circle class="o" cx="510" cy="131" r="5.6"/><circle class="o" cx="510" cy="146" r="5.6"/><circle class="o" cx="510" cy="161" r="5.6"/><circle class="o" cx="510" cy="176" r="5.6"/><circle class="o" cx="510" cy="191" r="5.6"/><circle class="dot" cx="510" cy="202" r="1.3"/><circle class="dot" cx="510" cy="206" r="1.3"/><circle class="dot" cx="510" cy="210" r="1.3"/><circle class="o" cx="510" cy="221" r="5.6"/><circle class="m" cx="510" cy="249" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="290.5">Fingertip pressures<tspan class="n" dx="7">4</tspan></text><text class="r" x="202" y="341">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="181"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="254"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 49</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="366" y="18">Hidden · 68</text><path class="loop" d="M510 256.6V352Q510 362 500 362H232Q222 362 222 352V349.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="381">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-tennis" hidden><p><strong>One linear layer, no hidden layers</strong> · 846 parameters</p><div class="scroll"><svg viewBox="0 0 720 336" role="img" aria-label="Real world tennis ball: 46 inputs, no hidden layer, 18 outputs"><path class="e" d="M222 44L510 94.5M222 44L510 109.5M222 44L510 124.5M222 44L510 139.5M222 44L510 154.5M222 44L510 184.5M222 59L510 94.5M222 59L510 109.5M222 59L510 124.5M222 59L510 139.5M222 59L510 154.5M222 59L510 184.5M222 89L510 94.5M222 89L510 109.5M222 89L510 124.5M222 89L510 139.5M222 89L510 154.5M222 89L510 184.5M222 117L510 94.5M222 117L510 109.5M222 117L510 124.5M222 117L510 139.5M222 117L510 154.5M222 117L510 184.5M222 132L510 94.5M222 132L510 109.5M222 132L510 124.5M222 132L510 139.5M222 132L510 154.5M222 132L510 184.5M222 162L510 94.5M222 162L510 109.5M222 162L510 124.5M222 162L510 139.5M222 162L510 154.5M222 162L510 184.5M222 190L510 94.5M222 190L510 109.5M222 190L510 124.5M222 190L510 139.5M222 190L510 154.5M222 190L510 184.5M222 205L510 94.5M222 205L510 109.5M222 205L510 124.5M222 205L510 139.5M222 205L510 154.5M222 205L510 184.5M222 235L510 94.5M222 235L510 109.5M222 235L510 124.5M222 235L510 139.5M222 235L510 154.5M222 235L510 184.5"/><path class="em" d="M222 44L510 212.5M222 44L510 227.5M222 59L510 212.5M222 59L510 227.5M222 89L510 212.5M222 89L510 227.5M222 117L510 212.5M222 117L510 227.5M222 132L510 212.5M222 132L510 227.5M222 162L510 212.5M222 162L510 227.5M222 190L510 212.5M222 190L510 227.5M222 205L510 212.5M222 205L510 227.5M222 235L510 212.5M222 235L510 227.5M222 263L510 94.5M222 263L510 109.5M222 263L510 124.5M222 263L510 139.5M222 263L510 154.5M222 263L510 184.5M222 263L510 212.5M222 263L510 227.5M222 278L510 94.5M222 278L510 109.5M222 278L510 124.5M222 278L510 139.5M222 278L510 154.5M222 278L510 184.5M222 278L510 212.5M222 278L510 227.5"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="m" cx="222" cy="263" r="5.6"/><circle class="m" cx="222" cy="278" r="5.6"/><circle class="o" cx="510" cy="94.5" r="5.6"/><circle class="o" cx="510" cy="109.5" r="5.6"/><circle class="o" cx="510" cy="124.5" r="5.6"/><circle class="o" cx="510" cy="139.5" r="5.6"/><circle class="o" cx="510" cy="154.5" r="5.6"/><circle class="dot" cx="510" cy="165.5" r="1.3"/><circle class="dot" cx="510" cy="169.5" r="1.3"/><circle class="dot" cx="510" cy="173.5" r="1.3"/><circle class="o" cx="510" cy="184.5" r="5.6"/><circle class="m" cx="510" cy="212.5" r="5.6"/><circle class="m" cx="510" cy="227.5" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="275.5">Memory<tspan class="n" dx="7">2</tspan></text><text x="530" y="144.5"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="225"><tspan class="n">2</tspan><tspan dx="5">memory updates</tspan></text><text class="cap" x="222" y="18">Input · 46</text><text class="cap" x="510" y="18">Output · 18</text><path class="loop" d="M510 235.1V294Q510 304 500 304H232Q222 304 222 294V291.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="323">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-bottle" hidden><p><strong>One hidden layer</strong> · 4,931 parameters</p><div class="scroll"><svg viewBox="0 0 720 321" role="img" aria-label="Real world bottle cap: 45 inputs, 78 hidden units, 17 outputs"><path class="e" d="M222 44L366 73.5M222 44L366 93.5M222 44L366 113.5M222 44L366 133.5M222 44L366 153.5M222 44L366 173.5M222 44L366 213.5M222 44L366 233.5M222 59L366 73.5M222 59L366 93.5M222 59L366 113.5M222 59L366 133.5M222 59L366 153.5M222 59L366 173.5M222 59L366 213.5M222 59L366 233.5M222 89L366 73.5M222 89L366 93.5M222 89L366 113.5M222 89L366 133.5M222 89L366 153.5M222 89L366 173.5M222 89L366 213.5M222 89L366 233.5M222 117L366 73.5M222 117L366 93.5M222 117L366 113.5M222 117L366 133.5M222 117L366 153.5M222 117L366 173.5M222 117L366 213.5M222 117L366 233.5M222 132L366 73.5M222 132L366 93.5M222 132L366 113.5M222 132L366 133.5M222 132L366 153.5M222 132L366 173.5M222 132L366 213.5M222 132L366 233.5M222 162L366 73.5M222 162L366 93.5M222 162L366 113.5M222 162L366 133.5M222 162L366 153.5M222 162L366 173.5M222 162L366 213.5M222 162L366 233.5M222 190L366 73.5M222 190L366 93.5M222 190L366 113.5M222 190L366 133.5M222 190L366 153.5M222 190L366 173.5M222 190L366 213.5M222 190L366 233.5M222 205L366 73.5M222 205L366 93.5M222 205L366 113.5M222 205L366 133.5M222 205L366 153.5M222 205L366 173.5M222 205L366 213.5M222 205L366 233.5M222 235L366 73.5M222 235L366 93.5M222 235L366 113.5M222 235L366 133.5M222 235L366 153.5M222 235L366 173.5M222 235L366 213.5M222 235L366 233.5"/><path class="em" d="M222 263L366 73.5M222 263L366 93.5M222 263L366 113.5M222 263L366 133.5M222 263L366 153.5M222 263L366 173.5M222 263L366 213.5M222 263L366 233.5"/><path class="e" d="M366 73.5L510 94.5M366 73.5L510 109.5M366 73.5L510 124.5M366 73.5L510 139.5M366 73.5L510 154.5M366 73.5L510 184.5M366 93.5L510 94.5M366 93.5L510 109.5M366 93.5L510 124.5M366 93.5L510 139.5M366 93.5L510 154.5M366 93.5L510 184.5M366 113.5L510 94.5M366 113.5L510 109.5M366 113.5L510 124.5M366 113.5L510 139.5M366 113.5L510 154.5M366 113.5L510 184.5M366 133.5L510 94.5M366 133.5L510 109.5M366 133.5L510 124.5M366 133.5L510 139.5M366 133.5L510 154.5M366 133.5L510 184.5M366 153.5L510 94.5M366 153.5L510 109.5M366 153.5L510 124.5M366 153.5L510 139.5M366 153.5L510 154.5M366 153.5L510 184.5M366 173.5L510 94.5M366 173.5L510 109.5M366 173.5L510 124.5M366 173.5L510 139.5M366 173.5L510 154.5M366 173.5L510 184.5M366 213.5L510 94.5M366 213.5L510 109.5M366 213.5L510 124.5M366 213.5L510 139.5M366 213.5L510 154.5M366 213.5L510 184.5M366 233.5L510 94.5M366 233.5L510 109.5M366 233.5L510 124.5M366 233.5L510 139.5M366 233.5L510 154.5M366 233.5L510 184.5"/><path class="em" d="M366 73.5L510 212.5M366 93.5L510 212.5M366 113.5L510 212.5M366 133.5L510 212.5M366 153.5L510 212.5M366 173.5L510 212.5M366 213.5L510 212.5M366 233.5L510 212.5"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="m" cx="222" cy="263" r="5.6"/><circle class="h" cx="366" cy="73.5" r="5.6"/><circle class="h" cx="366" cy="93.5" r="5.6"/><circle class="h" cx="366" cy="113.5" r="5.6"/><circle class="h" cx="366" cy="133.5" r="5.6"/><circle class="h" cx="366" cy="153.5" r="5.6"/><circle class="h" cx="366" cy="173.5" r="5.6"/><circle class="dot" cx="366" cy="189.5" r="1.3"/><circle class="dot" cx="366" cy="193.5" r="1.3"/><circle class="dot" cx="366" cy="197.5" r="1.3"/><circle class="h" cx="366" cy="213.5" r="5.6"/><circle class="h" cx="366" cy="233.5" r="5.6"/><circle class="o" cx="510" cy="94.5" r="5.6"/><circle class="o" cx="510" cy="109.5" r="5.6"/><circle class="o" cx="510" cy="124.5" r="5.6"/><circle class="o" cx="510" cy="139.5" r="5.6"/><circle class="o" cx="510" cy="154.5" r="5.6"/><circle class="dot" cx="510" cy="165.5" r="1.3"/><circle class="dot" cx="510" cy="169.5" r="1.3"/><circle class="dot" cx="510" cy="173.5" r="1.3"/><circle class="o" cx="510" cy="184.5" r="5.6"/><circle class="m" cx="510" cy="212.5" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="268">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="144.5"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="217.5"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 45</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="366" y="18">Hidden · 78</text><path class="loop" d="M510 220.1V279Q510 289 500 289H232Q222 289 222 279V276.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="308">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-turn" hidden><p><strong>Two hidden layers</strong> · 24,819 parameters</p><div class="scroll"><svg viewBox="0 0 720 321" role="img" aria-label="Real world turn screwdriver: 45 inputs, 215 and 64 hidden units, 17 outputs"><path class="e" d="M222 44L318 53.5M222 44L318 73.5M222 44L318 93.5M222 44L318 113.5M222 44L318 133.5M222 44L318 153.5M222 44L318 173.5M222 44L318 193.5M222 44L318 233.5M222 44L318 253.5M222 59L318 53.5M222 59L318 73.5M222 59L318 93.5M222 59L318 113.5M222 59L318 133.5M222 59L318 153.5M222 59L318 173.5M222 59L318 193.5M222 59L318 233.5M222 59L318 253.5M222 89L318 53.5M222 89L318 73.5M222 89L318 93.5M222 89L318 113.5M222 89L318 133.5M222 89L318 153.5M222 89L318 173.5M222 89L318 193.5M222 89L318 233.5M222 89L318 253.5M222 117L318 53.5M222 117L318 73.5M222 117L318 93.5M222 117L318 113.5M222 117L318 133.5M222 117L318 153.5M222 117L318 173.5M222 117L318 193.5M222 117L318 233.5M222 117L318 253.5M222 132L318 53.5M222 132L318 73.5M222 132L318 93.5M222 132L318 113.5M222 132L318 133.5M222 132L318 153.5M222 132L318 173.5M222 132L318 193.5M222 132L318 233.5M222 132L318 253.5M222 162L318 53.5M222 162L318 73.5M222 162L318 93.5M222 162L318 113.5M222 162L318 133.5M222 162L318 153.5M222 162L318 173.5M222 162L318 193.5M222 162L318 233.5M222 162L318 253.5M222 190L318 53.5M222 190L318 73.5M222 190L318 93.5M222 190L318 113.5M222 190L318 133.5M222 190L318 153.5M222 190L318 173.5M222 190L318 193.5M222 190L318 233.5M222 190L318 253.5M222 205L318 53.5M222 205L318 73.5M222 205L318 93.5M222 205L318 113.5M222 205L318 133.5M222 205L318 153.5M222 205L318 173.5M222 205L318 193.5M222 205L318 233.5M222 205L318 253.5M222 235L318 53.5M222 235L318 73.5M222 235L318 93.5M222 235L318 113.5M222 235L318 133.5M222 235L318 153.5M222 235L318 173.5M222 235L318 193.5M222 235L318 233.5M222 235L318 253.5"/><path class="em" d="M222 263L318 53.5M222 263L318 73.5M222 263L318 93.5M222 263L318 113.5M222 263L318 133.5M222 263L318 153.5M222 263L318 173.5M222 263L318 193.5M222 263L318 233.5M222 263L318 253.5"/><path class="e" d="M318 53.5L414 73.5M318 53.5L414 93.5M318 53.5L414 113.5M318 53.5L414 133.5M318 53.5L414 153.5M318 53.5L414 173.5M318 53.5L414 213.5M318 53.5L414 233.5M318 73.5L414 73.5M318 73.5L414 93.5M318 73.5L414 113.5M318 73.5L414 133.5M318 73.5L414 153.5M318 73.5L414 173.5M318 73.5L414 213.5M318 73.5L414 233.5M318 93.5L414 73.5M318 93.5L414 93.5M318 93.5L414 113.5M318 93.5L414 133.5M318 93.5L414 153.5M318 93.5L414 173.5M318 93.5L414 213.5M318 93.5L414 233.5M318 113.5L414 73.5M318 113.5L414 93.5M318 113.5L414 113.5M318 113.5L414 133.5M318 113.5L414 153.5M318 113.5L414 173.5M318 113.5L414 213.5M318 113.5L414 233.5M318 133.5L414 73.5M318 133.5L414 93.5M318 133.5L414 113.5M318 133.5L414 133.5M318 133.5L414 153.5M318 133.5L414 173.5M318 133.5L414 213.5M318 133.5L414 233.5M318 153.5L414 73.5M318 153.5L414 93.5M318 153.5L414 113.5M318 153.5L414 133.5M318 153.5L414 153.5M318 153.5L414 173.5M318 153.5L414 213.5M318 153.5L414 233.5M318 173.5L414 73.5M318 173.5L414 93.5M318 173.5L414 113.5M318 173.5L414 133.5M318 173.5L414 153.5M318 173.5L414 173.5M318 173.5L414 213.5M318 173.5L414 233.5M318 193.5L414 73.5M318 193.5L414 93.5M318 193.5L414 113.5M318 193.5L414 133.5M318 193.5L414 153.5M318 193.5L414 173.5M318 193.5L414 213.5M318 193.5L414 233.5M318 233.5L414 73.5M318 233.5L414 93.5M318 233.5L414 113.5M318 233.5L414 133.5M318 233.5L414 153.5M318 233.5L414 173.5M318 233.5L414 213.5M318 233.5L414 233.5M318 253.5L414 73.5M318 253.5L414 93.5M318 253.5L414 113.5M318 253.5L414 133.5M318 253.5L414 153.5M318 253.5L414 173.5M318 253.5L414 213.5M318 253.5L414 233.5"/><path class="e" d="M414 73.5L510 94.5M414 73.5L510 109.5M414 73.5L510 124.5M414 73.5L510 139.5M414 73.5L510 154.5M414 73.5L510 184.5M414 93.5L510 94.5M414 93.5L510 109.5M414 93.5L510 124.5M414 93.5L510 139.5M414 93.5L510 154.5M414 93.5L510 184.5M414 113.5L510 94.5M414 113.5L510 109.5M414 113.5L510 124.5M414 113.5L510 139.5M414 113.5L510 154.5M414 113.5L510 184.5M414 133.5L510 94.5M414 133.5L510 109.5M414 133.5L510 124.5M414 133.5L510 139.5M414 133.5L510 154.5M414 133.5L510 184.5M414 153.5L510 94.5M414 153.5L510 109.5M414 153.5L510 124.5M414 153.5L510 139.5M414 153.5L510 154.5M414 153.5L510 184.5M414 173.5L510 94.5M414 173.5L510 109.5M414 173.5L510 124.5M414 173.5L510 139.5M414 173.5L510 154.5M414 173.5L510 184.5M414 213.5L510 94.5M414 213.5L510 109.5M414 213.5L510 124.5M414 213.5L510 139.5M414 213.5L510 154.5M414 213.5L510 184.5M414 233.5L510 94.5M414 233.5L510 109.5M414 233.5L510 124.5M414 233.5L510 139.5M414 233.5L510 154.5M414 233.5L510 184.5"/><path class="em" d="M414 73.5L510 212.5M414 93.5L510 212.5M414 113.5L510 212.5M414 133.5L510 212.5M414 153.5L510 212.5M414 173.5L510 212.5M414 213.5L510 212.5M414 233.5L510 212.5"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="m" cx="222" cy="263" r="5.6"/><circle class="h" cx="318" cy="53.5" r="5.6"/><circle class="h" cx="318" cy="73.5" r="5.6"/><circle class="h" cx="318" cy="93.5" r="5.6"/><circle class="h" cx="318" cy="113.5" r="5.6"/><circle class="h" cx="318" cy="133.5" r="5.6"/><circle class="h" cx="318" cy="153.5" r="5.6"/><circle class="h" cx="318" cy="173.5" r="5.6"/><circle class="h" cx="318" cy="193.5" r="5.6"/><circle class="dot" cx="318" cy="209.5" r="1.3"/><circle class="dot" cx="318" cy="213.5" r="1.3"/><circle class="dot" cx="318" cy="217.5" r="1.3"/><circle class="h" cx="318" cy="233.5" r="5.6"/><circle class="h" cx="318" cy="253.5" r="5.6"/><circle class="h" cx="414" cy="73.5" r="5.6"/><circle class="h" cx="414" cy="93.5" r="5.6"/><circle class="h" cx="414" cy="113.5" r="5.6"/><circle class="h" cx="414" cy="133.5" r="5.6"/><circle class="h" cx="414" cy="153.5" r="5.6"/><circle class="h" cx="414" cy="173.5" r="5.6"/><circle class="dot" cx="414" cy="189.5" r="1.3"/><circle class="dot" cx="414" cy="193.5" r="1.3"/><circle class="dot" cx="414" cy="197.5" r="1.3"/><circle class="h" cx="414" cy="213.5" r="5.6"/><circle class="h" cx="414" cy="233.5" r="5.6"/><circle class="o" cx="510" cy="94.5" r="5.6"/><circle class="o" cx="510" cy="109.5" r="5.6"/><circle class="o" cx="510" cy="124.5" r="5.6"/><circle class="o" cx="510" cy="139.5" r="5.6"/><circle class="o" cx="510" cy="154.5" r="5.6"/><circle class="dot" cx="510" cy="165.5" r="1.3"/><circle class="dot" cx="510" cy="169.5" r="1.3"/><circle class="dot" cx="510" cy="173.5" r="1.3"/><circle class="o" cx="510" cy="184.5" r="5.6"/><circle class="m" cx="510" cy="212.5" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="268">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="144.5"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="217.5"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 45</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="318" y="18">Hidden · 215</text><text class="cap" x="414" y="18">Hidden · 64</text><path class="loop" d="M510 220.1V279Q510 289 500 289H232Q222 289 222 279V276.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="308">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-align" hidden><p><strong>Two hidden layers</strong> · 6,669 parameters</p><div class="scroll"><svg viewBox="0 0 720 321" role="img" aria-label="Real world align screwdriver: 45 inputs, 50 and 64 hidden units, 17 outputs"><path class="e" d="M222 44L318 73.5M222 44L318 93.5M222 44L318 113.5M222 44L318 133.5M222 44L318 153.5M222 44L318 173.5M222 44L318 213.5M222 44L318 233.5M222 59L318 73.5M222 59L318 93.5M222 59L318 113.5M222 59L318 133.5M222 59L318 153.5M222 59L318 173.5M222 59L318 213.5M222 59L318 233.5M222 89L318 73.5M222 89L318 93.5M222 89L318 113.5M222 89L318 133.5M222 89L318 153.5M222 89L318 173.5M222 89L318 213.5M222 89L318 233.5M222 117L318 73.5M222 117L318 93.5M222 117L318 113.5M222 117L318 133.5M222 117L318 153.5M222 117L318 173.5M222 117L318 213.5M222 117L318 233.5M222 132L318 73.5M222 132L318 93.5M222 132L318 113.5M222 132L318 133.5M222 132L318 153.5M222 132L318 173.5M222 132L318 213.5M222 132L318 233.5M222 162L318 73.5M222 162L318 93.5M222 162L318 113.5M222 162L318 133.5M222 162L318 153.5M222 162L318 173.5M222 162L318 213.5M222 162L318 233.5M222 190L318 73.5M222 190L318 93.5M222 190L318 113.5M222 190L318 133.5M222 190L318 153.5M222 190L318 173.5M222 190L318 213.5M222 190L318 233.5M222 205L318 73.5M222 205L318 93.5M222 205L318 113.5M222 205L318 133.5M222 205L318 153.5M222 205L318 173.5M222 205L318 213.5M222 205L318 233.5M222 235L318 73.5M222 235L318 93.5M222 235L318 113.5M222 235L318 133.5M222 235L318 153.5M222 235L318 173.5M222 235L318 213.5M222 235L318 233.5"/><path class="em" d="M222 263L318 73.5M222 263L318 93.5M222 263L318 113.5M222 263L318 133.5M222 263L318 153.5M222 263L318 173.5M222 263L318 213.5M222 263L318 233.5"/><path class="e" d="M318 73.5L414 73.5M318 73.5L414 93.5M318 73.5L414 113.5M318 73.5L414 133.5M318 73.5L414 153.5M318 73.5L414 173.5M318 73.5L414 213.5M318 73.5L414 233.5M318 93.5L414 73.5M318 93.5L414 93.5M318 93.5L414 113.5M318 93.5L414 133.5M318 93.5L414 153.5M318 93.5L414 173.5M318 93.5L414 213.5M318 93.5L414 233.5M318 113.5L414 73.5M318 113.5L414 93.5M318 113.5L414 113.5M318 113.5L414 133.5M318 113.5L414 153.5M318 113.5L414 173.5M318 113.5L414 213.5M318 113.5L414 233.5M318 133.5L414 73.5M318 133.5L414 93.5M318 133.5L414 113.5M318 133.5L414 133.5M318 133.5L414 153.5M318 133.5L414 173.5M318 133.5L414 213.5M318 133.5L414 233.5M318 153.5L414 73.5M318 153.5L414 93.5M318 153.5L414 113.5M318 153.5L414 133.5M318 153.5L414 153.5M318 153.5L414 173.5M318 153.5L414 213.5M318 153.5L414 233.5M318 173.5L414 73.5M318 173.5L414 93.5M318 173.5L414 113.5M318 173.5L414 133.5M318 173.5L414 153.5M318 173.5L414 173.5M318 173.5L414 213.5M318 173.5L414 233.5M318 213.5L414 73.5M318 213.5L414 93.5M318 213.5L414 113.5M318 213.5L414 133.5M318 213.5L414 153.5M318 213.5L414 173.5M318 213.5L414 213.5M318 213.5L414 233.5M318 233.5L414 73.5M318 233.5L414 93.5M318 233.5L414 113.5M318 233.5L414 133.5M318 233.5L414 153.5M318 233.5L414 173.5M318 233.5L414 213.5M318 233.5L414 233.5"/><path class="e" d="M414 73.5L510 94.5M414 73.5L510 109.5M414 73.5L510 124.5M414 73.5L510 139.5M414 73.5L510 154.5M414 73.5L510 184.5M414 93.5L510 94.5M414 93.5L510 109.5M414 93.5L510 124.5M414 93.5L510 139.5M414 93.5L510 154.5M414 93.5L510 184.5M414 113.5L510 94.5M414 113.5L510 109.5M414 113.5L510 124.5M414 113.5L510 139.5M414 113.5L510 154.5M414 113.5L510 184.5M414 133.5L510 94.5M414 133.5L510 109.5M414 133.5L510 124.5M414 133.5L510 139.5M414 133.5L510 154.5M414 133.5L510 184.5M414 153.5L510 94.5M414 153.5L510 109.5M414 153.5L510 124.5M414 153.5L510 139.5M414 153.5L510 154.5M414 153.5L510 184.5M414 173.5L510 94.5M414 173.5L510 109.5M414 173.5L510 124.5M414 173.5L510 139.5M414 173.5L510 154.5M414 173.5L510 184.5M414 213.5L510 94.5M414 213.5L510 109.5M414 213.5L510 124.5M414 213.5L510 139.5M414 213.5L510 154.5M414 213.5L510 184.5M414 233.5L510 94.5M414 233.5L510 109.5M414 233.5L510 124.5M414 233.5L510 139.5M414 233.5L510 154.5M414 233.5L510 184.5"/><path class="em" d="M414 73.5L510 212.5M414 93.5L510 212.5M414 113.5L510 212.5M414 133.5L510 212.5M414 153.5L510 212.5M414 173.5L510 212.5M414 213.5L510 212.5M414 233.5L510 212.5"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="s" cx="222" cy="190" r="5.6"/><circle class="s" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="s" cx="222" cy="235" r="5.6"/><circle class="m" cx="222" cy="263" r="5.6"/><circle class="h" cx="318" cy="73.5" r="5.6"/><circle class="h" cx="318" cy="93.5" r="5.6"/><circle class="h" cx="318" cy="113.5" r="5.6"/><circle class="h" cx="318" cy="133.5" r="5.6"/><circle class="h" cx="318" cy="153.5" r="5.6"/><circle class="h" cx="318" cy="173.5" r="5.6"/><circle class="dot" cx="318" cy="189.5" r="1.3"/><circle class="dot" cx="318" cy="193.5" r="1.3"/><circle class="dot" cx="318" cy="197.5" r="1.3"/><circle class="h" cx="318" cy="213.5" r="5.6"/><circle class="h" cx="318" cy="233.5" r="5.6"/><circle class="h" cx="414" cy="73.5" r="5.6"/><circle class="h" cx="414" cy="93.5" r="5.6"/><circle class="h" cx="414" cy="113.5" r="5.6"/><circle class="h" cx="414" cy="133.5" r="5.6"/><circle class="h" cx="414" cy="153.5" r="5.6"/><circle class="h" cx="414" cy="173.5" r="5.6"/><circle class="dot" cx="414" cy="189.5" r="1.3"/><circle class="dot" cx="414" cy="193.5" r="1.3"/><circle class="dot" cx="414" cy="197.5" r="1.3"/><circle class="h" cx="414" cy="213.5" r="5.6"/><circle class="h" cx="414" cy="233.5" r="5.6"/><circle class="o" cx="510" cy="94.5" r="5.6"/><circle class="o" cx="510" cy="109.5" r="5.6"/><circle class="o" cx="510" cy="124.5" r="5.6"/><circle class="o" cx="510" cy="139.5" r="5.6"/><circle class="o" cx="510" cy="154.5" r="5.6"/><circle class="dot" cx="510" cy="165.5" r="1.3"/><circle class="dot" cx="510" cy="169.5" r="1.3"/><circle class="dot" cx="510" cy="173.5" r="1.3"/><circle class="o" cx="510" cy="184.5" r="5.6"/><circle class="m" cx="510" cy="212.5" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="268">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="144.5"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="217.5"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 45</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="318" y="18">Hidden · 50</text><text class="cap" x="414" y="18">Hidden · 64</text><path class="loop" d="M510 220.1V279Q510 289 500 289H232Q222 289 222 279V276.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="308">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-sim-ball" hidden><p><strong>One hidden layer</strong> · 4,996 parameters</p><div class="scroll"><svg viewBox="0 0 720 424" role="img" aria-label="Simulation tennis ball: 59 inputs, 63 hidden units, 19 outputs"><path class="e" d="M222 44L366 125M222 44L366 145M222 44L366 165M222 44L366 185M222 44L366 205M222 44L366 225M222 44L366 265M222 44L366 285M222 59L366 125M222 59L366 145M222 59L366 165M222 59L366 185M222 59L366 205M222 59L366 225M222 59L366 265M222 59L366 285M222 89L366 125M222 89L366 145M222 89L366 165M222 89L366 185M222 89L366 205M222 89L366 225M222 89L366 265M222 89L366 285M222 117L366 125M222 117L366 145M222 117L366 165M222 117L366 185M222 117L366 205M222 117L366 225M222 117L366 265M222 117L366 285M222 132L366 125M222 132L366 145M222 132L366 165M222 132L366 185M222 132L366 205M222 132L366 225M222 132L366 265M222 132L366 285M222 162L366 125M222 162L366 145M222 162L366 165M222 162L366 185M222 162L366 205M222 162L366 225M222 162L366 265M222 162L366 285M222 190L366 125M222 190L366 145M222 190L366 165M222 190L366 185M222 190L366 205M222 190L366 225M222 190L366 265M222 190L366 285M222 205L366 125M222 205L366 145M222 205L366 165M222 205L366 185M222 205L366 205M222 205L366 225M222 205L366 265M222 205L366 285M222 235L366 125M222 235L366 145M222 235L366 165M222 235L366 185M222 235L366 205M222 235L366 225M222 235L366 265M222 235L366 285M222 263L366 125M222 263L366 145M222 263L366 165M222 263L366 185M222 263L366 205M222 263L366 225M222 263L366 265M222 263L366 285M222 278L366 125M222 278L366 145M222 278L366 165M222 278L366 185M222 278L366 205M222 278L366 225M222 278L366 265M222 278L366 285M222 308L366 125M222 308L366 145M222 308L366 165M222 308L366 185M222 308L366 205M222 308L366 225M222 308L366 265M222 308L366 285"/><path class="em" d="M222 336L366 125M222 336L366 145M222 336L366 165M222 336L366 185M222 336L366 205M222 336L366 225M222 336L366 265M222 336L366 285M222 351L366 125M222 351L366 145M222 351L366 165M222 351L366 185M222 351L366 205M222 351L366 225M222 351L366 265M222 351L366 285M222 366L366 125M222 366L366 145M222 366L366 165M222 366L366 185M222 366L366 205M222 366L366 225M222 366L366 265M222 366L366 285"/><path class="e" d="M366 125L510 131M366 125L510 146M366 125L510 161M366 125L510 176M366 125L510 191M366 125L510 221M366 145L510 131M366 145L510 146M366 145L510 161M366 145L510 176M366 145L510 191M366 145L510 221M366 165L510 131M366 165L510 146M366 165L510 161M366 165L510 176M366 165L510 191M366 165L510 221M366 185L510 131M366 185L510 146M366 185L510 161M366 185L510 176M366 185L510 191M366 185L510 221M366 205L510 131M366 205L510 146M366 205L510 161M366 205L510 176M366 205L510 191M366 205L510 221M366 225L510 131M366 225L510 146M366 225L510 161M366 225L510 176M366 225L510 191M366 225L510 221M366 265L510 131M366 265L510 146M366 265L510 161M366 265L510 176M366 265L510 191M366 265L510 221M366 285L510 131M366 285L510 146M366 285L510 161M366 285L510 176M366 285L510 191M366 285L510 221"/><path class="em" d="M366 125L510 249M366 125L510 264M366 125L510 279M366 145L510 249M366 145L510 264M366 145L510 279M366 165L510 249M366 165L510 264M366 165L510 279M366 185L510 249M366 185L510 264M366 185L510 279M366 205L510 249M366 205L510 264M366 205L510 279M366 225L510 249M366 225L510 264M366 225L510 279M366 265L510 249M366 265L510 264M366 265L510 279M366 285L510 249M366 285L510 264M366 285L510 279"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="t" cx="222" cy="190" r="5.6"/><circle class="t" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="t" cx="222" cy="235" r="5.6"/><circle class="s" cx="222" cy="263" r="5.6"/><circle class="s" cx="222" cy="278" r="5.6"/><circle class="dot" cx="222" cy="289" r="1.3"/><circle class="dot" cx="222" cy="293" r="1.3"/><circle class="dot" cx="222" cy="297" r="1.3"/><circle class="s" cx="222" cy="308" r="5.6"/><circle class="m" cx="222" cy="336" r="5.6"/><circle class="m" cx="222" cy="351" r="5.6"/><circle class="m" cx="222" cy="366" r="5.6"/><circle class="h" cx="366" cy="125" r="5.6"/><circle class="h" cx="366" cy="145" r="5.6"/><circle class="h" cx="366" cy="165" r="5.6"/><circle class="h" cx="366" cy="185" r="5.6"/><circle class="h" cx="366" cy="205" r="5.6"/><circle class="h" cx="366" cy="225" r="5.6"/><circle class="dot" cx="366" cy="241" r="1.3"/><circle class="dot" cx="366" cy="245" r="1.3"/><circle class="dot" cx="366" cy="249" r="1.3"/><circle class="h" cx="366" cy="265" r="5.6"/><circle class="h" cx="366" cy="285" r="5.6"/><circle class="o" cx="510" cy="131" r="5.6"/><circle class="o" cx="510" cy="146" r="5.6"/><circle class="o" cx="510" cy="161" r="5.6"/><circle class="o" cx="510" cy="176" r="5.6"/><circle class="o" cx="510" cy="191" r="5.6"/><circle class="dot" cx="510" cy="202" r="1.3"/><circle class="dot" cx="510" cy="206" r="1.3"/><circle class="dot" cx="510" cy="210" r="1.3"/><circle class="o" cx="510" cy="221" r="5.6"/><circle class="m" cx="510" cy="249" r="5.6"/><circle class="m" cx="510" cy="264" r="5.6"/><circle class="m" cx="510" cy="279" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip forces<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="290.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="356">Memory<tspan class="n" dx="7">3</tspan></text><text x="530" y="181"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="269"><tspan class="n">3</tspan><tspan dx="5">memory updates</tspan></text><text class="cap" x="222" y="18">Input · 59</text><text class="cap" x="510" y="18">Output · 19</text><text class="cap" x="366" y="18">Hidden · 63</text><path class="loop" d="M510 286.6V382Q510 392 500 392H232Q222 392 222 382V379.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="411">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-sim-nut" hidden><p><strong>One hidden layer</strong> · 13,748 parameters</p><div class="scroll"><svg viewBox="0 0 720 439" role="img" aria-label="Simulation nut: 88 inputs, 100 hidden units, 48 outputs"><path class="e" d="M222 44L366 112.5M222 44L366 132.5M222 44L366 152.5M222 44L366 172.5M222 44L366 192.5M222 44L366 212.5M222 44L366 232.5M222 44L366 252.5M222 44L366 292.5M222 44L366 312.5M222 59L366 112.5M222 59L366 132.5M222 59L366 152.5M222 59L366 172.5M222 59L366 192.5M222 59L366 212.5M222 59L366 232.5M222 59L366 252.5M222 59L366 292.5M222 59L366 312.5M222 89L366 112.5M222 89L366 132.5M222 89L366 152.5M222 89L366 172.5M222 89L366 192.5M222 89L366 212.5M222 89L366 232.5M222 89L366 252.5M222 89L366 292.5M222 89L366 312.5M222 117L366 112.5M222 117L366 132.5M222 117L366 152.5M222 117L366 172.5M222 117L366 192.5M222 117L366 212.5M222 117L366 232.5M222 117L366 252.5M222 117L366 292.5M222 117L366 312.5M222 132L366 112.5M222 132L366 132.5M222 132L366 152.5M222 132L366 172.5M222 132L366 192.5M222 132L366 212.5M222 132L366 232.5M222 132L366 252.5M222 132L366 292.5M222 132L366 312.5M222 162L366 112.5M222 162L366 132.5M222 162L366 152.5M222 162L366 172.5M222 162L366 192.5M222 162L366 212.5M222 162L366 232.5M222 162L366 252.5M222 162L366 292.5M222 162L366 312.5M222 190L366 112.5M222 190L366 132.5M222 190L366 152.5M222 190L366 172.5M222 190L366 192.5M222 190L366 212.5M222 190L366 232.5M222 190L366 252.5M222 190L366 292.5M222 190L366 312.5M222 205L366 112.5M222 205L366 132.5M222 205L366 152.5M222 205L366 172.5M222 205L366 192.5M222 205L366 212.5M222 205L366 232.5M222 205L366 252.5M222 205L366 292.5M222 205L366 312.5M222 235L366 112.5M222 235L366 132.5M222 235L366 152.5M222 235L366 172.5M222 235L366 192.5M222 235L366 212.5M222 235L366 232.5M222 235L366 252.5M222 235L366 292.5M222 235L366 312.5M222 263L366 112.5M222 263L366 132.5M222 263L366 152.5M222 263L366 172.5M222 263L366 192.5M222 263L366 212.5M222 263L366 232.5M222 263L366 252.5M222 263L366 292.5M222 263L366 312.5M222 278L366 112.5M222 278L366 132.5M222 278L366 152.5M222 278L366 172.5M222 278L366 192.5M222 278L366 212.5M222 278L366 232.5M222 278L366 252.5M222 278L366 292.5M222 278L366 312.5M222 308L366 112.5M222 308L366 132.5M222 308L366 152.5M222 308L366 172.5M222 308L366 192.5M222 308L366 212.5M222 308L366 232.5M222 308L366 252.5M222 308L366 292.5M222 308L366 312.5"/><path class="em" d="M222 336L366 112.5M222 336L366 132.5M222 336L366 152.5M222 336L366 172.5M222 336L366 192.5M222 336L366 212.5M222 336L366 232.5M222 336L366 252.5M222 336L366 292.5M222 336L366 312.5M222 351L366 112.5M222 351L366 132.5M222 351L366 152.5M222 351L366 172.5M222 351L366 192.5M222 351L366 212.5M222 351L366 232.5M222 351L366 252.5M222 351L366 292.5M222 351L366 312.5M222 381L366 112.5M222 381L366 132.5M222 381L366 152.5M222 381L366 172.5M222 381L366 192.5M222 381L366 212.5M222 381L366 232.5M222 381L366 252.5M222 381L366 292.5M222 381L366 312.5"/><path class="e" d="M366 112.5L510 131M366 112.5L510 146M366 112.5L510 161M366 112.5L510 176M366 112.5L510 191M366 112.5L510 221M366 132.5L510 131M366 132.5L510 146M366 132.5L510 161M366 132.5L510 176M366 132.5L510 191M366 132.5L510 221M366 152.5L510 131M366 152.5L510 146M366 152.5L510 161M366 152.5L510 176M366 152.5L510 191M366 152.5L510 221M366 172.5L510 131M366 172.5L510 146M366 172.5L510 161M366 172.5L510 176M366 172.5L510 191M366 172.5L510 221M366 192.5L510 131M366 192.5L510 146M366 192.5L510 161M366 192.5L510 176M366 192.5L510 191M366 192.5L510 221M366 212.5L510 131M366 212.5L510 146M366 212.5L510 161M366 212.5L510 176M366 212.5L510 191M366 212.5L510 221M366 232.5L510 131M366 232.5L510 146M366 232.5L510 161M366 232.5L510 176M366 232.5L510 191M366 232.5L510 221M366 252.5L510 131M366 252.5L510 146M366 252.5L510 161M366 252.5L510 176M366 252.5L510 191M366 252.5L510 221M366 292.5L510 131M366 292.5L510 146M366 292.5L510 161M366 292.5L510 176M366 292.5L510 191M366 292.5L510 221M366 312.5L510 131M366 312.5L510 146M366 312.5L510 161M366 312.5L510 176M366 312.5L510 191M366 312.5L510 221"/><path class="em" d="M366 112.5L510 249M366 112.5L510 264M366 112.5L510 294M366 132.5L510 249M366 132.5L510 264M366 132.5L510 294M366 152.5L510 249M366 152.5L510 264M366 152.5L510 294M366 172.5L510 249M366 172.5L510 264M366 172.5L510 294M366 192.5L510 249M366 192.5L510 264M366 192.5L510 294M366 212.5L510 249M366 212.5L510 264M366 212.5L510 294M366 232.5L510 249M366 232.5L510 264M366 232.5L510 294M366 252.5L510 249M366 252.5L510 264M366 252.5L510 294M366 292.5L510 249M366 292.5L510 264M366 292.5L510 294M366 312.5L510 249M366 312.5L510 264M366 312.5L510 294"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="t" cx="222" cy="190" r="5.6"/><circle class="t" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="t" cx="222" cy="235" r="5.6"/><circle class="s" cx="222" cy="263" r="5.6"/><circle class="s" cx="222" cy="278" r="5.6"/><circle class="dot" cx="222" cy="289" r="1.3"/><circle class="dot" cx="222" cy="293" r="1.3"/><circle class="dot" cx="222" cy="297" r="1.3"/><circle class="s" cx="222" cy="308" r="5.6"/><circle class="m" cx="222" cy="336" r="5.6"/><circle class="m" cx="222" cy="351" r="5.6"/><circle class="dot" cx="222" cy="362" r="1.3"/><circle class="dot" cx="222" cy="366" r="1.3"/><circle class="dot" cx="222" cy="370" r="1.3"/><circle class="m" cx="222" cy="381" r="5.6"/><circle class="h" cx="366" cy="112.5" r="5.6"/><circle class="h" cx="366" cy="132.5" r="5.6"/><circle class="h" cx="366" cy="152.5" r="5.6"/><circle class="h" cx="366" cy="172.5" r="5.6"/><circle class="h" cx="366" cy="192.5" r="5.6"/><circle class="h" cx="366" cy="212.5" r="5.6"/><circle class="h" cx="366" cy="232.5" r="5.6"/><circle class="h" cx="366" cy="252.5" r="5.6"/><circle class="dot" cx="366" cy="268.5" r="1.3"/><circle class="dot" cx="366" cy="272.5" r="1.3"/><circle class="dot" cx="366" cy="276.5" r="1.3"/><circle class="h" cx="366" cy="292.5" r="5.6"/><circle class="h" cx="366" cy="312.5" r="5.6"/><circle class="o" cx="510" cy="131" r="5.6"/><circle class="o" cx="510" cy="146" r="5.6"/><circle class="o" cx="510" cy="161" r="5.6"/><circle class="o" cx="510" cy="176" r="5.6"/><circle class="o" cx="510" cy="191" r="5.6"/><circle class="dot" cx="510" cy="202" r="1.3"/><circle class="dot" cx="510" cy="206" r="1.3"/><circle class="dot" cx="510" cy="210" r="1.3"/><circle class="o" cx="510" cy="221" r="5.6"/><circle class="m" cx="510" cy="249" r="5.6"/><circle class="m" cx="510" cy="264" r="5.6"/><circle class="dot" cx="510" cy="275" r="1.3"/><circle class="dot" cx="510" cy="279" r="1.3"/><circle class="dot" cx="510" cy="283" r="1.3"/><circle class="m" cx="510" cy="294" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip forces<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="290.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="363.5">Memory<tspan class="n" dx="7">32</tspan></text><text x="530" y="181"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="276.5"><tspan class="n">32</tspan><tspan dx="5">memory updates</tspan></text><text class="cap" x="222" y="18">Input · 88</text><text class="cap" x="510" y="18">Output · 48</text><text class="cap" x="366" y="18">Hidden · 100</text><path class="loop" d="M510 301.6V397Q510 407 500 407H232Q222 407 222 397V394.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="426">Memory returns as input at the next step</text></svg></div></div>
+        <div class="net-panel" id="net-sim-driver" hidden><p><strong>One hidden layer</strong> · 31,217 parameters</p><div class="scroll"><svg viewBox="0 0 720 394" role="img" aria-label="Simulation screwdriver: 57 inputs, 416 hidden units, 17 outputs"><path class="e" d="M222 44L366 90M222 44L366 110M222 44L366 130M222 44L366 150M222 44L366 170M222 44L366 190M222 44L366 210M222 44L366 230M222 44L366 270M222 44L366 290M222 59L366 90M222 59L366 110M222 59L366 130M222 59L366 150M222 59L366 170M222 59L366 190M222 59L366 210M222 59L366 230M222 59L366 270M222 59L366 290M222 89L366 90M222 89L366 110M222 89L366 130M222 89L366 150M222 89L366 170M222 89L366 190M222 89L366 210M222 89L366 230M222 89L366 270M222 89L366 290M222 117L366 90M222 117L366 110M222 117L366 130M222 117L366 150M222 117L366 170M222 117L366 190M222 117L366 210M222 117L366 230M222 117L366 270M222 117L366 290M222 132L366 90M222 132L366 110M222 132L366 130M222 132L366 150M222 132L366 170M222 132L366 190M222 132L366 210M222 132L366 230M222 132L366 270M222 132L366 290M222 162L366 90M222 162L366 110M222 162L366 130M222 162L366 150M222 162L366 170M222 162L366 190M222 162L366 210M222 162L366 230M222 162L366 270M222 162L366 290M222 190L366 90M222 190L366 110M222 190L366 130M222 190L366 150M222 190L366 170M222 190L366 190M222 190L366 210M222 190L366 230M222 190L366 270M222 190L366 290M222 205L366 90M222 205L366 110M222 205L366 130M222 205L366 150M222 205L366 170M222 205L366 190M222 205L366 210M222 205L366 230M222 205L366 270M222 205L366 290M222 235L366 90M222 235L366 110M222 235L366 130M222 235L366 150M222 235L366 170M222 235L366 190M222 235L366 210M222 235L366 230M222 235L366 270M222 235L366 290M222 263L366 90M222 263L366 110M222 263L366 130M222 263L366 150M222 263L366 170M222 263L366 190M222 263L366 210M222 263L366 230M222 263L366 270M222 263L366 290M222 278L366 90M222 278L366 110M222 278L366 130M222 278L366 150M222 278L366 170M222 278L366 190M222 278L366 210M222 278L366 230M222 278L366 270M222 278L366 290M222 308L366 90M222 308L366 110M222 308L366 130M222 308L366 150M222 308L366 170M222 308L366 190M222 308L366 210M222 308L366 230M222 308L366 270M222 308L366 290"/><path class="em" d="M222 336L366 90M222 336L366 110M222 336L366 130M222 336L366 150M222 336L366 170M222 336L366 190M222 336L366 210M222 336L366 230M222 336L366 270M222 336L366 290"/><path class="e" d="M366 90L510 131M366 90L510 146M366 90L510 161M366 90L510 176M366 90L510 191M366 90L510 221M366 110L510 131M366 110L510 146M366 110L510 161M366 110L510 176M366 110L510 191M366 110L510 221M366 130L510 131M366 130L510 146M366 130L510 161M366 130L510 176M366 130L510 191M366 130L510 221M366 150L510 131M366 150L510 146M366 150L510 161M366 150L510 176M366 150L510 191M366 150L510 221M366 170L510 131M366 170L510 146M366 170L510 161M366 170L510 176M366 170L510 191M366 170L510 221M366 190L510 131M366 190L510 146M366 190L510 161M366 190L510 176M366 190L510 191M366 190L510 221M366 210L510 131M366 210L510 146M366 210L510 161M366 210L510 176M366 210L510 191M366 210L510 221M366 230L510 131M366 230L510 146M366 230L510 161M366 230L510 176M366 230L510 191M366 230L510 221M366 270L510 131M366 270L510 146M366 270L510 161M366 270L510 176M366 270L510 191M366 270L510 221M366 290L510 131M366 290L510 146M366 290L510 161M366 290L510 176M366 290L510 191M366 290L510 221"/><path class="em" d="M366 90L510 249M366 110L510 249M366 130L510 249M366 150L510 249M366 170L510 249M366 190L510 249M366 210L510 249M366 230L510 249M366 270L510 249M366 290L510 249"/><circle class="s" cx="222" cy="44" r="5.6"/><circle class="s" cx="222" cy="59" r="5.6"/><circle class="dot" cx="222" cy="70" r="1.3"/><circle class="dot" cx="222" cy="74" r="1.3"/><circle class="dot" cx="222" cy="78" r="1.3"/><circle class="s" cx="222" cy="89" r="5.6"/><circle class="s" cx="222" cy="117" r="5.6"/><circle class="s" cx="222" cy="132" r="5.6"/><circle class="dot" cx="222" cy="143" r="1.3"/><circle class="dot" cx="222" cy="147" r="1.3"/><circle class="dot" cx="222" cy="151" r="1.3"/><circle class="s" cx="222" cy="162" r="5.6"/><circle class="t" cx="222" cy="190" r="5.6"/><circle class="t" cx="222" cy="205" r="5.6"/><circle class="dot" cx="222" cy="216" r="1.3"/><circle class="dot" cx="222" cy="220" r="1.3"/><circle class="dot" cx="222" cy="224" r="1.3"/><circle class="t" cx="222" cy="235" r="5.6"/><circle class="s" cx="222" cy="263" r="5.6"/><circle class="s" cx="222" cy="278" r="5.6"/><circle class="dot" cx="222" cy="289" r="1.3"/><circle class="dot" cx="222" cy="293" r="1.3"/><circle class="dot" cx="222" cy="297" r="1.3"/><circle class="s" cx="222" cy="308" r="5.6"/><circle class="m" cx="222" cy="336" r="5.6"/><circle class="h" cx="366" cy="90" r="5.6"/><circle class="h" cx="366" cy="110" r="5.6"/><circle class="h" cx="366" cy="130" r="5.6"/><circle class="h" cx="366" cy="150" r="5.6"/><circle class="h" cx="366" cy="170" r="5.6"/><circle class="h" cx="366" cy="190" r="5.6"/><circle class="h" cx="366" cy="210" r="5.6"/><circle class="h" cx="366" cy="230" r="5.6"/><circle class="dot" cx="366" cy="246" r="1.3"/><circle class="dot" cx="366" cy="250" r="1.3"/><circle class="dot" cx="366" cy="254" r="1.3"/><circle class="h" cx="366" cy="270" r="5.6"/><circle class="h" cx="366" cy="290" r="5.6"/><circle class="o" cx="510" cy="131" r="5.6"/><circle class="o" cx="510" cy="146" r="5.6"/><circle class="o" cx="510" cy="161" r="5.6"/><circle class="o" cx="510" cy="176" r="5.6"/><circle class="o" cx="510" cy="191" r="5.6"/><circle class="dot" cx="510" cy="202" r="1.3"/><circle class="dot" cx="510" cy="206" r="1.3"/><circle class="dot" cx="510" cy="210" r="1.3"/><circle class="o" cx="510" cy="221" r="5.6"/><circle class="m" cx="510" cy="249" r="5.6"/><text class="r" x="202" y="71.5">Joint angles<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="144.5">Joint targets<tspan class="n" dx="7">16</tspan></text><text class="r" x="202" y="217.5">Fingertip forces<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="290.5">Fingertip positions<tspan class="n" dx="7">12</tspan></text><text class="r" x="202" y="341">Memory<tspan class="n" dx="7">1</tspan></text><text x="530" y="181"><tspan class="n">16</tspan><tspan dx="5">joint target changes</tspan></text><text x="530" y="254"><tspan class="n">1</tspan><tspan dx="5">memory update</tspan></text><text class="cap" x="222" y="18">Input · 57</text><text class="cap" x="510" y="18">Output · 17</text><text class="cap" x="366" y="18">Hidden · 416</text><path class="loop" d="M510 256.6V352Q510 362 500 362H232Q222 362 222 352V349.6" marker-end="url(#net-arrow-mem)"/><text class="cap small" x="366" y="381">Memory returns as input at the next step</text></svg></div></div>
+      </div>
+    </div>
+    <script>
+    document.querySelectorAll('.net-view button').forEach((button, _, all) => button.addEventListener('click', () => all.forEach(b => {
+      b.setAttribute('aria-pressed', b === button);
+      document.getElementById(b.getAttribute('aria-controls')).hidden = b !== button;
+    })));
+    </script>
+    <p class="review-edit">Among the real-world networks, only <em>PVC pipe</em> uses live fingertip pressure inputs (shown in green). The physical pressure sensors exhibit ~20 ms filtering delay, occasional spurious spikes, and signal decay during sustained contact. Astra excluded live pressure readings in the other five hardware policies—relying on 44 proprioceptive values plus 1–2 memory variables—while still inspecting the logged tactile traces offline after every rollout to diagnose contact timing.</p>
+  </div>
+</section>
+
+<!-- ==================== 4. REAL-WORLD RESULTS ==================== -->
+<section id="real-world" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2>Real-World Results</h2></div>
+
+    <p>On a four-fingered <strong>Allegro V5</strong> hand (16 DoF) with no prior simulation, we report how many rollouts Astra used to develop each 20 Hz policy, and how many of 30 separate evaluation runs succeeded. Select any task to watch its hardware recording.</p>
+
+    <div class="hardware inset">
+      <div class="scroll">
+        <table aria-label="Real-world policy development and hardware evaluations">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th style="text-align: right;">Rollouts</th>
+              <th style="text-align: right;">Time (min)<a class="note-link" href="#development-time" aria-label="What the development time includes">†</a></th>
+              <th style="text-align: right;">Successes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#demo-align">Align a screwdriver</a></td>
+              <td style="text-align: right;">13</td>
+              <td style="text-align: right;">20</td>
+              <td style="text-align: right;"><span class="success">11/30</span></td>
+            </tr>
+            <tr>
+              <td><a href="#demo-turn">Turn a screwdriver</a></td>
+              <td style="text-align: right;">11</td>
+              <td style="text-align: right;">15</td>
+              <td style="text-align: right;"><span class="success">26/30</span></td>
+            </tr>
+            <tr>
+              <td><a href="#demo-thread">Align and thread a nut</a></td>
+              <td class="review-edit" style="text-align: right;">9</td>
+              <td class="review-edit" style="text-align: right;">10</td>
+              <td style="text-align: right;"><span class="success">30/30</span></td>
+            </tr>
+            <tr>
+              <td><a href="#demo-pvc">Spin a PVC pipe</a></td>
+              <td class="review-edit" style="text-align: right;">12</td>
+              <td class="review-edit" style="text-align: right;">19</td>
+              <td style="text-align: right;"><span class="success">17/30</span></td>
+            </tr>
+            <tr>
+              <td><a href="#demo-tennis">Rotate a tennis ball</a></td>
+              <td style="text-align: right;">4</td>
+              <td style="text-align: right;">3.3</td>
+              <td style="text-align: right;"><span class="success">30/30</span></td>
+            </tr>
+            <tr>
+              <td><a href="#demo-bottle">Unscrew a bottle cap</a></td>
+              <td style="text-align: right;">2</td>
+              <td style="text-align: right;">11</td>
+              <td style="text-align: right;"><span class="success">30/30</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p id="development-time" class="table-note" role="note">† We timed the entire process from initial design to final policy selection, including model reasoning, robot execution and resets (excluding the 30 evaluation rollouts).</p>
+  </div>
+</section>
+
+<!-- ==================== 5. SIMULATION ==================== -->
+<section id="simulation" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2>Simulation</h2></div>
+
+    <p>We compare WISP against three baselines across three simulated tasks (budget of up to 32 rollouts per session for VLM methods): <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, which uses ChatGPT Astra 6.3 with the same observations to revise explicit Python controller code <a href="#ref-4">[4]</a>; <span class="review-edit"><strong>Direct Control</strong>, where Astra commands fingertip motions in the loop (with simulation paused during VLM decision time);</span> and <strong>PPO (oracle)</strong> <a href="#ref-2">[2]</a>, trained with ground-truth rotation rewards.</p>
+
+    <p class="review-edit">In Direct Control (with practice), Astra controls the hand for up to 32 rollouts in one conversation. After each rollout, it receives the success indicator and net rotation. For tennis, it also learns whether the ball fell and how long it held the ball. Astra decides when to begin evaluation, with no preset readiness threshold. After 32 rollouts, evaluation starts automatically. Each of the 16 held-out runs starts from an independent copy of the practice conversation and receives no score feedback.</p>
+    <p class="review-edit">In each of the first three videos, all four methods start from the same configuration. Direct Control runs without practice. We replayed its recorded commands, so the rotation shown can differ from the original evaluation.</p>
+    <div class="sim-replays inset" role="group" aria-label="Selected simulation rollouts">
+      <figure>
+        <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
+        <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="2560" height="480" poster="media/simulation/tennis-four-way.jpg" src="media/simulation/tennis-four-way.mp4"></video>
+        <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 22 rollouts <span>(ASPIRE chose to stop early)</span></small><small class="review-edit"><b>Direct Control</b> without practice</small><small><span class="oracle">PPO (oracle)</span> after 154,941 rollouts</small></div>
+      </figure>
+      <figure>
+        <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
+        <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="2560" height="480" poster="media/simulation/nut-four-way.jpg" src="media/simulation/nut-four-way.mp4"></video>
+        <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 32 rollouts</small><small class="review-edit"><b>Direct Control</b> without practice</small><small><span class="oracle">PPO (oracle)</span> after 20,480 rollouts</small></div>
+      </figure>
+      <figure>
+        <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
+        <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="2560" height="480" poster="media/simulation/screwdriver-four-way.jpg" src="media/simulation/screwdriver-four-way.mp4"></video>
+        <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 10 rollouts <span>(ASPIRE chose to stop early)</span></small><small class="review-edit"><b>Direct Control</b> without practice</small><small><span class="oracle">PPO (oracle)</span> after 275,594 rollouts</small></div>
+      </figure>
+      <figure>
+        <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each perturbation</span></figcaption>
+        <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg?v=2" src="media/simulation/perturbation.mp4?v=2"></video>
+        <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 24 rollouts <span>(ASPIRE chose to stop early)</span></small></div>
+      </figure>
+    </div>
+
+    <ul>
+      <li><strong>Sample efficiency vs. RL:</strong> Using at most 32 rollouts per session, WISP reaches 67.50%–97.50% success—within <strong>2.5 percentage points</strong> of matched PPO (oracle) checkpoints trained for <strong>20,480 to 275,594 rollouts</strong> (though PPO achieves a higher mean tennis ball rotation, <span class="review-edit">24.13 vs. 14.16 rad</span>).</li>
+      <li><strong>Weights vs. code <span class="review-edit">and direct VLM control</span>:</strong> WISP outperforms both ASPIRE <span class="review-edit">and Direct Control</span> in success rate and mean rotation on every task, beating ASPIRE by ~28 percentage points on the tennis ball and screwdriver with slightly faster median revision times (6.15–9.65 s).</li>
+      <li><strong>Robustness to perturbations:</strong> With two lateral impulses per rollout <span class="review-edit">(0.058 N·s each)</span>, WISP achieves <strong>71.88% success</strong> and <span class="review-edit">12.02 rad</span> mean rotation. ASPIRE achieves 30.00% and <span class="review-edit">7.22 rad</span>.</li>
+    </ul>
+
 <figure class="chart inset">
       <figcaption>Simulation
         <span class="metrics" role="group" aria-label="Chart metric">
@@ -668,23 +1038,91 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
           <label><input type="radio" name="metric" value="rotation">Mean rotation (rad)</label>
         </span>
       </figcaption>
-      <div class="legend"><span class="series s0">WISP</span><span class="series s1">ASPIRE</span><span class="series s2">PPO (oracle)</span></div>
-      <div class="graph rates"><div class="measure"><b>Tennis ball</b><div><div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div><div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div><div class="meter s2"><i style="width:68.75%"></i><span class="sr-only">PPO (oracle) </span>68.75%</div></div></div><div class="measure"><b>Nut</b><div><div class="meter s0"><i style="width:97.50%"></i><span class="sr-only">WISP </span>97.50%</div><div class="meter s1"><i style="width:88.13%"></i><span class="sr-only">ASPIRE </span>88.13%</div><div class="meter s2"><i style="width:100.00%"></i><span class="sr-only">PPO (oracle) </span>100.00%</div></div></div><div class="measure"><b>Screwdriver</b><div><div class="meter s0"><i style="width:88.13%"></i><span class="sr-only">WISP </span>88.13%</div><div class="meter s1"><i style="width:60.00%"></i><span class="sr-only">ASPIRE </span>60.00%</div><div class="meter s2"><i style="width:87.50%"></i><span class="sr-only">PPO (oracle) </span>87.50%</div></div></div></div>
-      <div class="graph angles"><div class="measure"><b>Tennis ball</b><div><div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div><div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div><div class="meter s2"><i style="width:70.36%"></i><span class="sr-only">PPO (oracle) </span>17.59</div></div></div><div class="measure"><b>Nut</b><div><div class="meter s0"><i style="width:89.32%"></i><span class="sr-only">WISP </span>22.33</div><div class="meter s1"><i style="width:63.20%"></i><span class="sr-only">ASPIRE </span>15.80</div><div class="meter s2"><i style="width:86.36%"></i><span class="sr-only">PPO (oracle) </span>21.59</div></div></div><div class="measure"><b>Screwdriver</b><div><div class="meter s0"><i style="width:76.00%"></i><span class="sr-only">WISP </span>19.00</div><div class="meter s1"><i style="width:31.64%"></i><span class="sr-only">ASPIRE </span>7.91</div><div class="meter s2"><i style="width:62.56%"></i><span class="sr-only">PPO (oracle) </span>15.64</div></div></div></div>
-      <details><summary>View all results, including rollouts and update times</summary>
-        <div class="scroll"><table aria-label="Simulation results">
-          <caption>For WISP and ASPIRE, bold marks the lower rollout count, higher success rate and greater mean rotation.</caption>
-          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
-          <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
-          <th scope="col">Median update<br>(s)</th></tr></thead>
-          <tbody><tr><th scope="rowgroup" colspan="5">Tennis ball</th></tr><tr><th scope="row">WISP</th><td>32.0</td><td><strong>67.50</strong></td><td><strong>9.71</strong></td><td>9.65</td></tr><tr><th scope="row">ASPIRE</th><td><strong>29.1</strong></td><td>38.75</td><td>5.87</td><td>10.70</td></tr><tr class="oracle"><th scope="row">PPO (oracle)</th><td>154,941</td><td>68.75</td><td>17.59</td><td>—</td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="5">Nut</th></tr><tr><th scope="row">WISP</th><td>27.8</td><td><strong>97.50</strong></td><td><strong>22.33</strong></td><td>8.10</td></tr><tr><th scope="row">ASPIRE</th><td><strong>23.2</strong></td><td>88.13</td><td>15.80</td><td>9.05</td></tr><tr class="oracle"><th scope="row">PPO (oracle)</th><td>20,480</td><td>100.00</td><td>21.59</td><td>—</td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="5">Screwdriver</th></tr><tr><th scope="row">WISP</th><td>30.8</td><td><strong>88.13</strong></td><td><strong>19.00</strong></td><td>6.15</td></tr><tr><th scope="row">ASPIRE</th><td><strong>18.6</strong></td><td>60.00</td><td>7.91</td><td>8.05</td></tr><tr class="oracle"><th scope="row">PPO (oracle)</th><td>275,594</td><td>87.50</td><td>15.64</td><td>—</td></tr></tbody>
+      <div class="legend"><span class="series s0">WISP</span><span class="series s1">ASPIRE</span><span class="series s3 review-edit">Direct Control</span><span class="series s4 review-edit">Direct Control (with practice)</span><span class="series s2">PPO (oracle)</span></div>
+      <div class="graph rates">
+        <div class="measure"><b>Tennis ball</b><div>
+          <div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div>
+          <div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div>
+          <div class="meter s3 review-edit"><i style="width:0.00%"></i><span class="sr-only">Direct Control </span>0.00%</div>
+          <div class="meter s4 review-edit"><i style="width:56.25%"></i><span class="sr-only">Direct Control (with practice) </span>56.25%</div>
+          <div class="meter s2"><i style="width:68.75%"></i><span class="sr-only">PPO (oracle) </span>68.75%</div>
+        </div></div>
+        <div class="measure"><b>Nut</b><div>
+          <div class="meter s0"><i style="width:97.50%"></i><span class="sr-only">WISP </span>97.50%</div>
+          <div class="meter s1"><i style="width:88.13%"></i><span class="sr-only">ASPIRE </span>88.13%</div>
+          <div class="meter s3 review-edit"><i style="width:10.00%"></i><span class="sr-only">Direct Control </span>10.00%</div>
+          <div class="meter s4 review-edit"><i style="width:70.63%"></i><span class="sr-only">Direct Control (with practice) </span>70.63%</div>
+          <div class="meter s2"><i style="width:100.00%"></i><span class="sr-only">PPO (oracle) </span>100.00%</div>
+        </div></div>
+        <div class="measure"><b>Screwdriver</b><div>
+          <div class="meter s0"><i style="width:88.13%"></i><span class="sr-only">WISP </span>88.13%</div>
+          <div class="meter s1"><i style="width:60.00%"></i><span class="sr-only">ASPIRE </span>60.00%</div>
+          <div class="meter s3 review-edit"><i style="width:6.25%"></i><span class="sr-only">Direct Control </span>6.25%</div>
+          <div class="meter s4 review-edit"><i style="width:87.50%"></i><span class="sr-only">Direct Control (with practice) </span>87.50%</div>
+          <div class="meter s2"><i style="width:87.50%"></i><span class="sr-only">PPO (oracle) </span>87.50%</div>
+        </div></div>
+      </div>
+      <div class="graph angles">
+        <div class="measure"><b>Tennis ball</b><div>
+          <div class="meter s0 review-edit"><i style="width:56.64%"></i><span class="sr-only">WISP </span>14.16</div>
+          <div class="meter s1 review-edit"><i style="width:35.72%"></i><span class="sr-only">ASPIRE </span>8.93</div>
+          <div class="meter s3 review-edit"><i style="width:0.00%"></i><span class="sr-only">Direct Control </span>–</div>
+          <div class="meter s4 review-edit"><i style="width:30.80%"></i><span class="sr-only">Direct Control (with practice) </span>7.70</div>
+          <div class="meter s2 review-edit"><i style="width:96.52%"></i><span class="sr-only">PPO (oracle) </span>24.13</div>
+        </div></div>
+        <div class="measure"><b>Nut</b><div>
+          <div class="meter s0"><i style="width:89.32%"></i><span class="sr-only">WISP </span>22.33</div>
+          <div class="meter s1"><i style="width:63.20%"></i><span class="sr-only">ASPIRE </span>15.80</div>
+          <div class="meter s3 review-edit"><i style="width:25.76%"></i><span class="sr-only">Direct Control </span>6.44</div>
+          <div class="meter s4 review-edit"><i style="width:56.28%"></i><span class="sr-only">Direct Control (with practice) </span>14.07</div>
+          <div class="meter s2"><i style="width:86.36%"></i><span class="sr-only">PPO (oracle) </span>21.59</div>
+        </div></div>
+        <div class="measure"><b>Screwdriver</b><div>
+          <div class="meter s0 review-edit"><i style="width:79.36%"></i><span class="sr-only">WISP </span>19.84</div>
+          <div class="meter s1 review-edit"><i style="width:36.52%"></i><span class="sr-only">ASPIRE </span>9.13</div>
+          <div class="meter s3 review-edit"><i style="width:13.60%"></i><span class="sr-only">Direct Control </span>3.40</div>
+          <div class="meter s4 review-edit"><i style="width:62.80%"></i><span class="sr-only">Direct Control (with practice) </span>15.70</div>
+          <div class="meter s2 review-edit"><i style="width:66.96%"></i><span class="sr-only">PPO (oracle) </span>16.74</div>
+        </div></div>
+      </div>
+      <details id="simulation-table" open><summary>All simulation results</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="All simulation results"><table aria-label="All simulation results" class="sim-results">
+          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th><th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th><th class="review-edit" scope="col">Inference<br>(ms/action)</th><th scope="col">Median update<br>(s)</th><th class="review-edit" scope="col">Total input<br>tokens (M)</th><th class="review-edit" scope="col">Total output<br>tokens (k)</th></tr></thead>
+          <tbody><tr><th scope="rowgroup" colspan="8">Tennis ball</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>32.0</td><td><strong>67.50</strong></td><td class="review-edit"><strong>14.16</strong></td><td class="review-edit">0.164</td><td>9.65</td><td class="review-edit">3.487</td><td class="review-edit">9.31</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>29.1</td><td>38.75</td><td class="review-edit">8.93</td><td class="review-edit">0.545</td><td>10.70</td><td class="review-edit">2.509</td><td class="review-edit">11.17</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control</th><td>–</td><td>0.00</td><td>–</td><td>6744.6</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>20.3</td><td>56.25</td><td>7.70</td><td>548.7</td><td>–</td><td>13.475</td><td>15.47</td></tr>
+            <tr class="oracle"><th scope="row">PPO (oracle)</th><td>154,941</td><td>68.75</td><td class="review-edit">24.13</td><td class="review-edit">0.338</td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="8">Nut</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>27.8</td><td><strong>97.50</strong></td><td><strong>22.33</strong></td><td class="review-edit">0.171</td><td>8.10</td><td class="review-edit">3.438</td><td class="review-edit">10.64</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>23.2</td><td>88.13</td><td>15.80</td><td class="review-edit">0.182</td><td>9.05</td><td class="review-edit">3.473</td><td class="review-edit">10.45</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control</th><td>–</td><td>10.00</td><td>6.44</td><td>1459.3</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>18.1</td><td>70.63</td><td>14.07</td><td>265.0</td><td>–</td><td>9.426</td><td>17.11</td></tr>
+            <tr class="oracle"><th scope="row">PPO (oracle)</th><td>20,480</td><td>100.00</td><td>21.59</td><td class="review-edit">0.337<sup>†</sup></td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="8">Screwdriver</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>30.8</td><td><strong>88.13</strong></td><td class="review-edit"><strong>19.84</strong></td><td class="review-edit">0.172</td><td>6.15</td><td class="review-edit">3.892</td><td class="review-edit">10.43</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>18.6</td><td>60.00</td><td class="review-edit">9.13</td><td class="review-edit">0.117</td><td>8.05</td><td class="review-edit">2.510</td><td class="review-edit">8.62</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control</th><td>–</td><td>6.25</td><td>3.40</td><td>3104.7</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>15.2</td><td>87.50</td><td>15.70</td><td>171.7</td><td>–</td><td>4.628</td><td>9.13</td></tr>
+            <tr class="oracle"><th scope="row">PPO (oracle)</th><td>275,594</td><td>87.50</td><td class="review-edit">16.74</td><td class="review-edit">0.335</td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="8">Tennis ball + perturbations</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>32.0</td><td><strong>71.88</strong></td><td class="review-edit"><strong>12.02</strong></td><td class="review-edit">0.167</td><td>10.10</td><td class="review-edit">3.524</td><td class="review-edit">9.62</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>28.5</td><td>30.00</td><td class="review-edit">7.22</td><td class="review-edit">3.815</td><td>10.70</td><td class="review-edit">2.491</td><td class="review-edit">10.59</td></tr>
+          </tbody>
         </table></div>
+        <div class="sim-notes">
+          <p><strong>Bold</strong> marks the best success rate and mean rotation among VLM methods. <span class="review-edit">Mean rotation includes partial turns and excludes dropped balls and screwdrivers. A dash indicates no remaining trials or a metric that does not apply.</span></p>
+          <p>Rollouts count policy synthesis or practice attempts (up to 32 per session), or cumulative training rollouts through the matched PPO checkpoint. <span class="review-edit">Direct Control without practice starts evaluation immediately.</span></p>
+          <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we estimate mean wall time from a logged observation to the next move or hold request during evaluation. This includes network and tool delays and scripted actions that need no new model call. Commands vary in duration.</span> Median update time measures policy revision between rollouts. <span class="review-edit">† For nut inference only, we retrained PPO with the same architecture and training budget.</span></p>
+          <p class="review-edit">Token totals are per-session averages over 10 sessions per task, excluding evaluation. Input includes cached and uncached tokens. M denotes millions and k denotes thousands.</p>
+        </div>
       </details>
     </figure>
-<p>For each unperturbed task, we select the earliest saved PPO checkpoint with a success rate comparable to WISP on the same 16 evaluation starts. The PPO rollout count is the cumulative number of training rollouts through that checkpoint. For WISP and ASPIRE, we report the average development rollout count and the median time spent revising the policy between rollouts.</p>
-<p><strong>How did WISP compare with ASPIRE?</strong> ASPIRE stopped earlier on average. WISP achieved higher success rates and greater mean rotation on all three tasks. Its median update time was also slightly shorter on each task. The largest success rate gaps were on the tennis ball and screwdriver, about 28 percentage points each.</p>
-<p><strong>How far did the ball turn?</strong> WISP and PPO succeeded almost equally often on the tennis ball (67.50% and 68.75%). Yet PPO rotated it nearly twice as far on average (17.59 vs. 9.71 radians). WISP and PPO turned the nut about equally far. On the screwdriver, WISP averaged 19.00 radians and PPO averaged 15.64.</p>
-<p><strong>How robust were the policies to perturbations?</strong> We applied two lateral perturbations per tennis ball rollout during both development and evaluation. Compared with the baseline without perturbations, WISP’s success rate rose from 67.50% to 71.88%, while ASPIRE’s fell from 38.75% to 30.00%. These results suggest that WISP developed more robust policies than ASPIRE when both methods could experience the perturbations during development.</p>
+
 <figure class="chart inset" id="tennis-pokes">
       <figcaption>Robustness to perturbations
         <span class="metrics" role="group" aria-label="Robustness metric">
@@ -693,111 +1131,53 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
         </span>
       </figcaption>
       <div class="legend"><span class="series s0">WISP</span><span class="series s1">ASPIRE</span></div>
-      <div class="graph rates"><div class="measure"><b>No perturbations</b><div><div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div><div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div></div></div><div class="measure"><b>Perturbations in trials and evaluation</b><div><div class="meter s0"><i style="width:71.88%"></i><span class="sr-only">WISP </span>71.88%</div><div class="meter s1"><i style="width:30.00%"></i><span class="sr-only">ASPIRE </span>30.00%</div></div></div></div>
-      <div class="graph angles"><div class="measure"><b>No perturbations</b><div><div class="meter s0"><i style="width:38.84%"></i><span class="sr-only">WISP </span>9.71</div><div class="meter s1"><i style="width:23.48%"></i><span class="sr-only">ASPIRE </span>5.87</div></div></div><div class="measure"><b>Perturbations in trials and evaluation</b><div><div class="meter s0"><i style="width:35.72%"></i><span class="sr-only">WISP </span>8.93</div><div class="meter s1"><i style="width:15.00%"></i><span class="sr-only">ASPIRE </span>3.75</div></div></div></div>
-      <details><summary>View robustness results, including rollouts and update times</summary>
-        <div class="scroll"><table aria-label="Tennis ball robustness results">
-          <caption>For WISP and ASPIRE, bold marks the lower rollout count, higher success rate and greater mean rotation.</caption>
-          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th>
-          <th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th>
-          <th scope="col">Median update<br>(s)</th></tr></thead>
-          <tbody><tr><th scope="rowgroup" colspan="5">No perturbations</th></tr><tr><th scope="row">WISP</th><td>32.0</td><td><strong>67.50</strong></td><td><strong>9.71</strong></td><td>9.65</td></tr><tr><th scope="row">ASPIRE</th><td><strong>29.1</strong></td><td>38.75</td><td>5.87</td><td>10.70</td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="5">Perturbations in trials and evaluation</th></tr><tr><th scope="row">WISP</th><td>32.0</td><td><strong>71.88</strong></td><td><strong>8.93</strong></td><td>10.10</td></tr><tr><th scope="row">ASPIRE</th><td><strong>28.5</strong></td><td>30.00</td><td>3.75</td><td>10.70</td></tr></tbody>
+      <div class="graph rates">
+        <div class="measure"><b>No perturbations</b><div>
+          <div class="meter s0"><i style="width:67.50%"></i><span class="sr-only">WISP </span>67.50%</div>
+          <div class="meter s1"><i style="width:38.75%"></i><span class="sr-only">ASPIRE </span>38.75%</div>
+        </div></div>
+        <div class="measure"><b>Perturbations in trials and evaluation</b><div>
+          <div class="meter s0"><i style="width:71.88%"></i><span class="sr-only">WISP </span>71.88%</div>
+          <div class="meter s1"><i style="width:30.00%"></i><span class="sr-only">ASPIRE </span>30.00%</div>
+        </div></div>
+      </div>
+      <div class="graph angles">
+        <div class="measure"><b>No perturbations</b><div>
+          <div class="meter s0 review-edit"><i style="width:56.64%"></i><span class="sr-only">WISP </span>14.16</div>
+          <div class="meter s1 review-edit"><i style="width:35.72%"></i><span class="sr-only">ASPIRE </span>8.93</div>
+        </div></div>
+        <div class="measure"><b>Perturbations in trials and evaluation</b><div>
+          <div class="meter s0 review-edit"><i style="width:48.08%"></i><span class="sr-only">WISP </span>12.02</div>
+          <div class="meter s1 review-edit"><i style="width:28.88%"></i><span class="sr-only">ASPIRE </span>7.22</div>
+        </div></div>
+      </div>
+      <details><summary>Robustness results</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Robustness results"><table aria-label="Robustness results" class="sim-results">
+          <thead><tr><th scope="col">Method</th><th scope="col">Rollouts</th><th scope="col">Success<br>(%)</th><th scope="col">Mean rotation<br>(rad)</th><th class="review-edit" scope="col">Inference<br>(ms/action)</th><th scope="col">Median update<br>(s)</th><th class="review-edit" scope="col">Total input<br>tokens (M)</th><th class="review-edit" scope="col">Total output<br>tokens (k)</th></tr></thead>
+          <tbody><tr><th scope="rowgroup" colspan="8">No perturbations</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>32.0</td><td><strong>67.50</strong></td><td class="review-edit"><strong>14.16</strong></td><td class="review-edit">0.164</td><td>9.65</td><td class="review-edit">3.487</td><td class="review-edit">9.31</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>29.1</td><td>38.75</td><td class="review-edit">8.93</td><td class="review-edit">0.545</td><td>10.70</td><td class="review-edit">2.509</td><td class="review-edit">11.17</td></tr>
+          </tbody>
+          <tbody><tr><th scope="rowgroup" colspan="8">Perturbations in trials and evaluation</th></tr>
+            <tr><th scope="row">WISP (ours)</th><td>32.0</td><td><strong>71.88</strong></td><td class="review-edit"><strong>12.02</strong></td><td class="review-edit">0.167</td><td>10.10</td><td class="review-edit">3.524</td><td class="review-edit">9.62</td></tr>
+            <tr><th scope="row">ASPIRE</th><td>28.5</td><td>30.00</td><td class="review-edit">7.22</td><td class="review-edit">3.815</td><td>10.70</td><td class="review-edit">2.491</td><td class="review-edit">10.59</td></tr>
+          </tbody>
         </table></div>
       </details>
     </figure>
-<p>For each method and condition, we ran 10 independent sessions and tested each final policy on the same 16 unseen starting positions. Each perturbation changed the ball’s lateral velocity by 1 m/s. Both occurred at random times between 4 and 16 s. Success required holding the ball for 20 s and turning it at least 3.14 rad.</p>
-<p>In the sessions shown below, WISP and ASPIRE each had a budget of 32 rollouts.</p>
-<div class="sim-replays" role="group" aria-label="Selected simulation rollouts">
-  <figure>
-    <figcaption id="sim-tennis">Tennis ball<span>Half a turn and a 20-second hold</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-tennis" width="1920" height="480" poster="media/simulation/tennis.jpg?v=228" src="media/simulation/tennis.mp4?v=228"></video>
-    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 22 rollouts <span>(ASPIRE chose to stop early)</span></small><small><span class="oracle">PPO (oracle)</span> after 154,941 rollouts</small></div>
-  </figure>
-  <figure>
-    <figcaption id="sim-nut">Nut<span>Two clockwise turns</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-nut" width="1920" height="480" poster="media/simulation/nut.jpg" src="media/simulation/nut.mp4"></video>
-    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 32 rollouts</small><small><span class="oracle">PPO (oracle)</span> after 20,480 rollouts</small></div>
-  </figure>
-  <figure>
-    <figcaption id="sim-screwdriver">Phillips screwdriver<span>One clockwise turn</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-screwdriver" width="1920" height="480" poster="media/simulation/screwdriver.jpg" src="media/simulation/screwdriver.mp4"></video>
-    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 10 rollouts <span>(ASPIRE chose to stop early)</span></small><small><span class="oracle">PPO (oracle)</span> after 275,594 rollouts</small></div>
-  </figure>
-  <figure>
-    <figcaption id="sim-perturbation">Tennis ball with perturbations<span>¼× speed during each perturbation</span></figcaption>
-    <video controls muted playsinline loop preload="metadata" aria-labelledby="sim-perturbation" width="1280" height="480" poster="media/simulation/perturbation.jpg?v=2" src="media/simulation/perturbation.mp4?v=2"></video>
-    <div class="sim-counts"><small><b>WISP</b> after 32 rollouts</small><small><b>ASPIRE</b> after 24 rollouts <span>(ASPIRE chose to stop early)</span></small></div>
-  </figure>
-</div>
-</div></section>
-<section id="paradigm" class="section"><div class="copy-col"><div class="heading"><h2>A New Paradigm for Agentic Robotics</h2></div><p>Turning a screwdriver with a four-fingered hand leaves little margin for delay: the fingers must keep the shaft aligned while alternating contact to twist and re-grasp the handle. If a finger releases a fraction of a second too early or pushes off-axis, the screwdriver tilts or slips. Frontier VLM agents can reason about these physical interactions and diagnose <em>why</em> a rollout failed, yet querying them takes seconds—far too slow for the 20 Hz (every 50 ms) closed-loop feedback our 16-DoF hand uses.</p>
-<blockquote>
-<p><strong>How can a slow reasoning agent produce fast, closed-loop dexterous control?</strong></p>
-</blockquote>
-<p>Existing approaches typically connect agents to hardware in three ways:</p>
-<ul>
-<li><strong>Direct Control:</strong> Putting the agent directly in the control loop <a href="#ref-5">[5]</a> brings its full reasoning to every step, but multi-second latency and token costs make high-frequency feedback impractical.</li>
-<li><strong>Agent + Pretrained VLA / WAM:</strong> Pairing an agent with a pretrained vision-language-action or world-action model (such as Gemini Robotics 1.5 <a href="#ref-6">[6]</a> or NVIDIA GR00T 2 <a href="#ref-7">[7]</a>) offloads fast execution, but restricts the interface to high-level prompts. Even when the agent diagnoses the physics of a failure, prompts often struggle to elicit precise multi-finger coordination outside a frozen backbone's training distribution—and running a large model incurs heavy GPU compute.</li>
-<li><strong>Agentic Coding:</strong> Having the agent write controller code (e.g., Code as Policies <a href="#ref-4">[4]</a>, ASPIRE <a href="#ref-3">[3]</a>) produces fast, lightweight loops. However, continuous multi-finger contact is difficult to express as procedural <code>if/else</code> rules, phase switches, and hand-tuned heuristics, making code brittle to revise when coupled joint coordination fails.</li>
-</ul>
-<h3>Weight-Space Programming: The Policy Is the Interface</h3>
-<blockquote>
-<p><strong>What if the agent directly outputs the neural network policy?</strong></p>
-</blockquote>
-<p>In WISP, the agent designs a compact neural network from scratch and writes its weights directly. Editing the weights of a large pretrained policy is generally difficult—millions of entangled, opaque parameters make the physical effect of local weight changes hard to predict. Synthesizing a <strong>small network from scratch</strong> sidesteps this bottleneck: because the agent chooses the architecture itself, it knows what each input, internal state, and weight matrix represents.</p>
-<p>This makes the policy itself a transparent interface. The agent encodes smooth, coupled sensor-to-joint reflexes that run locally at 20 Hz on a CPU, then inspects videos and sensor traces between rollouts to revise the weights directly—without gradients, reward functions, or demonstrations.</p>
-<p>We summarize the typical trade-offs across these paradigms below:</p>
-<div class="comparison inset"><table aria-label="Comparison of approaches to agentic robotics">
-<thead>
-<tr>
-<th scope="col"></th>
-<th scope="col"><strong>Direct Control</strong></th>
-<th scope="col"><strong>Agent + VLA / WAM</strong></th>
-<th scope="col"><strong>Agentic Coding</strong></th>
-<th scope="col"><strong>WISP (Ours)</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row"><strong>Agent → Robot interface</strong></th>
-<td data-method="Direct Control">Per-step joint commands</td>
-<td data-method="Agent + VLA / WAM">Language / image prompts</td>
-<td data-method="Agentic Coding">Controller code (e.g., Python)</td>
-<td data-method="WISP (Ours)"><strong>Network architecture &amp; weights</strong></td>
-</tr>
-<tr>
-<th scope="row"><strong>Low-level controller</strong></th>
-<td data-method="Direct Control">None (agent in loop)</td>
-<td data-method="Agent + VLA / WAM">Frozen pretrained VLA / WAM</td>
-<td data-method="Agentic Coding">Procedural rules &amp; heuristics</td>
-<td data-method="WISP (Ours)"><strong>Compact neural network (from scratch)</strong></td>
-</tr>
-<tr>
-<th scope="row"><strong>Adapting to contact-rich tasks</strong></th>
-<td data-method="Direct Control">Too slow for reactive feedback</td>
-<td data-method="Agent + VLA / WAM">Bounded by pretrained distribution</td>
-<td data-method="Agentic Coding">Brittle rules for coupled multi-joint contact</td>
-<td data-method="WISP (Ours)"><strong>Policy weights revised across rollouts</strong></td>
-</tr>
-<tr>
-<th scope="row"><strong>Control rate</strong></th>
-<td data-method="Direct Control">Limited by agent latency</td>
-<td data-method="Agent + VLA / WAM">Limited by backbone inference</td>
-<td data-method="Agentic Coding">High (20+ Hz, local CPU)</td>
-<td data-method="WISP (Ours)"><strong>High (20+ Hz, local CPU)</strong></td>
-</tr>
-<tr>
-<th scope="row"><strong>Runtime compute</strong></th>
-<td data-method="Direct Control">High (VLM query per step)</td>
-<td data-method="Agent + VLA / WAM">High (large backbone)</td>
-<td data-method="Agentic Coding">Minimal</td>
-<td data-method="WISP (Ours)"><strong>Minimal</strong></td>
-</tr>
-</tbody>
-</table></div></div></section>
-<section id="limits" class="section"><div class="copy-col"><div class="heading"><h2>Limitations</h2></div><p>Our work so far considers only short, contact-rich tasks that can be done without visual input. The experiments leave open how well WISP handles rapid motions such as catching a thrown ball, or longer sequences such as locating a tool, picking it up and using it.</p>
-<p>Though the controller takes no visual input (for speed and network simplicity), the agent can use vision to create and update the network. For example, the agent can set the weights of the network to move a nut to the observed location of the bolt. However, if the bolt moves during execution, the network is unlikely to perform well.</p>
-<p>We are also continuing to investigate the structure of the networks WISP produces and how it produces them and will post analyses as they become available.</p></div></section>
+  </div>
+</section>
+
+<!-- ==================== 6. LIMITATIONS ==================== -->
+<section id="limits" class="section">
+  <div class="copy-col">
+    <div class="heading"><h2>Limitations</h2></div>
+    <p>Our work so far considers only short, contact-rich tasks that can be done without visual input. The experiments leave open how well WISP handles rapid motions such as catching a thrown ball, or longer sequences such as locating a tool, picking it up and using it.</p>
+    <p>Though the controller takes no visual input (for speed and network simplicity), the agent can use vision to create and update the network. For example, the agent can set the weights of the network to move a nut to the observed location of the bolt. However, if the bolt moves during execution, the network is unlikely to perform well.</p>
+    <p class="review-edit">Looking ahead, we plan to extend WISP to longer-horizon tasks by synthesizing policies across successive subtasks and to explore compact visual inputs for online adaptation to moving targets.</p>
+  </div>
+</section>
+
 <section id="acknowledgments" class="copy-col" aria-labelledby="acknowledgments-title">
   <h2 id="acknowledgments-title">Acknowledgments</h2>
   <p>This work was supported in part by the Office of Naval Research under grant <span>N00014-24-1-2036</span>, NSF grant <span>IIS-2220876</span>, and Samsung Research America.</p>
@@ -810,9 +1190,6 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
 <li id="ref-2">John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford and Oleg Klimov. <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>. arXiv:1707.06347, 2017.</li>
 <li id="ref-3">Runyu Lu, Yubo Wu, Ethan Kou, Haotian Lin, Letian Fu, Wenli Xiao, Ajay Mandlekar, Yinzhen Xu, Guanya Shi, Ken Goldberg, Ang Chen, Mosharaf Chowdhury, Jan Kautz, Yuke Zhu, Linxi "Jim" Fan, and Guanzhi Wang. <a href="https://arxiv.org/abs/2607.00272">ASPIRE: Agentic /Skills Discovery for Robotics</a>. arXiv:2607.00272, 2026.</li>
 <li id="ref-4">Jacky Liang, Wenlong Huang, Fei Xia, Peng Xu, Karol Hausman, Brian Ichter, Pete Florence, and Andy Zeng. <a href="https://arxiv.org/abs/2209.07753">Code as Policies: Language Model Programs for Embodied Control</a>. IEEE International Conference on Robotics and Automation (ICRA), pp. 9493–9500, 2023.</li>
-<li id="ref-5">Yen-Jen Wang, Bike Zhang, Jianyu Chen and Koushil Sreenath. <a href="https://arxiv.org/abs/2309.09969">Prompt a Robot to Walk with Large Language Models</a>. 63rd IEEE Conference on Decision and Control (CDC), pp. 1531–1538, 2024.</li>
-<li id="ref-6">Gemini Robotics Team. <a href="https://arxiv.org/abs/2510.03342">Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer</a>. arXiv:2510.03342, 2025.</li>
-<li id="ref-7">NVIDIA. <a href="https://research.nvidia.com/labs/gear/gr00t-2/">GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation</a>. Technical report, 2026.</li>
 </ol>
 </section>
 </article>
@@ -988,7 +1365,7 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
     demos.forEach(d => { d.enabled = !motion.matches; });
     updateAll();
   });
-  for (const button of document.querySelectorAll('.copy, .copy-bibtex')) {
+  for (const button of document.querySelectorAll('.copy-bibtex')) {
     if (!navigator.clipboard?.writeText) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
@@ -1006,5 +1383,9 @@ Call `run_trial()` to test the saved network. Inspect the overview and `/work/da
 })();
 
 </script>
+<script src="site/trace-data.js?v=3"></script>
+<script src="site/trace-summary.js?v=3"></script>
+<script src="site/trace-real.js?v=11"></script>
+<script src="site/traces.js?v=20"></script>
 </body>
 </html>
