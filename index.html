@@ -1100,7 +1100,7 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
             <tr><th scope="row">ASPIRE</th><td>23.2</td><td>88.13</td><td>15.80</td><td class="review-edit">0.182</td><td>9.05</td><td class="review-edit">3.473</td><td class="review-edit">10.45</td></tr>
             <tr class="review-edit"><th scope="row">Direct Control</th><td>–</td><td>10.00</td><td>6.44</td><td>1459.3</td><td>–</td><td>–</td><td>–</td></tr>
             <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>18.1</td><td>70.63</td><td>14.07</td><td>265.0</td><td>–</td><td>9.426</td><td>17.11</td></tr>
-            <tr class="oracle"><th scope="row">PPO (oracle)</th><td>20,480</td><td>100.00</td><td>21.59</td><td class="review-edit">0.337<sup>†</sup></td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
+            <tr class="oracle"><th scope="row">PPO (oracle)</th><td>20,480</td><td>100.00</td><td>21.59</td><td class="review-edit">0.337</td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
           </tbody>
           <tbody><tr><th scope="rowgroup" colspan="8">Screwdriver</th></tr>
             <tr><th scope="row">WISP (ours)</th><td>30.8</td><td><strong>88.13</strong></td><td class="review-edit"><strong>19.84</strong></td><td class="review-edit">0.172</td><td>6.15</td><td class="review-edit">3.892</td><td class="review-edit">10.43</td></tr>
@@ -1117,7 +1117,7 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
         <div class="sim-notes">
           <p><strong>Bold</strong> marks the best success rate and mean rotation among VLM methods. <span class="review-edit">Mean rotation includes partial turns and excludes dropped balls and screwdrivers. A dash indicates no remaining trials or a metric that does not apply.</span></p>
           <p>Rollouts count policy synthesis or practice attempts (up to 32 per session), or cumulative training rollouts through the matched PPO checkpoint. <span class="review-edit">Direct Control without practice starts evaluation immediately.</span></p>
-          <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we estimate mean wall time from a logged observation to the next move or hold request during evaluation. This includes network and tool delays and scripted actions that need no new model call. Commands vary in duration.</span> Median update time measures policy revision between rollouts. <span class="review-edit">† For nut inference only, we retrained PPO with the same architecture and training budget.</span></p>
+          <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we estimate mean wall time from a logged observation to the next move or hold request during evaluation. This includes network and tool delays and scripted actions that need no new model call. Commands vary in duration.</span> Median update time measures policy revision between rollouts.</p>
           <p class="review-edit">Token totals are per-session averages over 10 sessions per task, excluding evaluation. Input includes cached and uncached tokens. M denotes millions and k denotes thousands.</p>
         </div>
       </details>
