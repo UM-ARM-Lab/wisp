@@ -1119,6 +1119,15 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
           <p>Rollouts count policy synthesis or practice attempts (up to 32 per session), or cumulative training rollouts through the matched PPO checkpoint. <span class="review-edit">Direct Control without practice starts evaluation immediately.</span></p>
           <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we estimate mean wall time from a logged observation to the next move or hold request during evaluation. This includes network and tool delays and scripted actions that need no new model call. Commands vary in duration.</span> Median update time measures policy revision between rollouts.</p>
           <p class="review-edit">Token totals are per-session averages over 10 sessions per task, excluding evaluation. Input includes cached and uncached tokens. M denotes millions and k denotes thousands.</p>
+          <div class="scroll review-edit"><table aria-label="Direct Control evaluation token use">
+            <caption>Direct Control inference tokens per evaluation rollout. Each entry gives mean input / output tokens across 160 rollouts. Input includes cached tokens. With-practice counts cover the evaluation fork only.</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Without practice</th><th scope="col">With practice</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tennis ball</th><td>131,035 / 738</td><td>1,288,535 / 864</td></tr>
+              <tr><th scope="row">Nut</th><td>728,663 / 3,129</td><td>976,033 / 658</td></tr>
+              <tr><th scope="row">Screwdriver</th><td>469,897 / 2,049</td><td>519,579 / 527</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </details>
     </figure>
