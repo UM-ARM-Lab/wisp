@@ -1001,7 +1001,7 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
 
     <p>We compare WISP against three baselines across three simulated tasks (budget of up to 32 rollouts per session for VLM methods): <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, which uses ChatGPT Astra 6.3 with the same observations to revise explicit Python controller code <a href="#ref-4">[4]</a>; <span class="review-edit"><strong>Direct Control</strong>, where Astra commands fingertip motions in the loop (with simulation paused during VLM decision time);</span> and <strong>PPO (oracle)</strong> <a href="#ref-2">[2]</a>, trained with ground-truth rotation rewards.</p>
 
-    <p class="review-edit">In Direct Control (with practice), Astra controls the hand for up to 32 rollouts in one conversation. After each rollout, it receives the success indicator and net rotation. For tennis, it also learns whether the ball fell and how long it held the ball. Astra decides when to begin evaluation, with no preset readiness threshold. After 32 rollouts, evaluation starts automatically. Each of the 16 held-out runs starts from an independent copy of the practice conversation and receives no score feedback.</p>
+    <p class="review-edit">In Direct Control (with practice), Astra controls the hand for up to 32 rollouts in one conversation. After each practice rollout, Astra can review recorded camera frames and per-step hand data, as in WISP. It receives no success label, object pose, net rotation, drop flag, or holding time. Astra decides when to begin evaluation, with no preset readiness threshold. After 32 rollouts, evaluation starts automatically. Each of the 16 held-out runs starts from an independent copy of the practice conversation and receives no score feedback.</p>
     <p class="review-edit">In each of the first three videos, all four methods start from the same configuration. Direct Control runs without practice. We replayed its recorded commands, so the rotation shown can differ from the original evaluation.</p>
     <div class="sim-replays inset" role="group" aria-label="Selected simulation rollouts">
       <figure>
@@ -1028,7 +1028,7 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
 
     <ul>
       <li><strong>Sample efficiency vs. RL:</strong> Using at most 32 rollouts per session, WISP reaches 67.50%–97.50% success—within <strong>2.5 percentage points</strong> of matched PPO (oracle) checkpoints trained for <strong>20,480 to 275,594 rollouts</strong> (though PPO achieves a higher mean tennis ball rotation, <span class="review-edit">24.13 vs. 14.16 rad</span>).</li>
-      <li><strong>Weights vs. code <span class="review-edit">and direct VLM control</span>:</strong> WISP outperforms both ASPIRE <span class="review-edit">and Direct Control</span> in success rate and mean rotation on every task, beating ASPIRE by ~28 percentage points on the tennis ball and screwdriver with slightly faster median revision times (6.15–9.65 s).</li>
+      <li><strong>Weights vs. code <span class="review-edit">and direct VLM control</span>:</strong> WISP outperforms ASPIRE on all three tasks in both success rate and mean rotation. On the tennis ball and screwdriver, WISP leads ASPIRE by over 28 percentage points in success rate and takes slightly less time to revise its policies (median 6.15–9.65 s). <span class="review-edit">Among the VLM-based methods, WISP leads on tennis ball spinning and nut turning, while Direct Control with practice leads on screwdriver turning.</span></li>
       <li><strong>Robustness to perturbations:</strong> With two lateral impulses per rollout <span class="review-edit">(0.058 N·s each)</span>, WISP achieves <strong>71.88% success</strong> and <span class="review-edit">12.02 rad</span> mean rotation. ASPIRE achieves 30.00% and <span class="review-edit">7.22 rad</span>.</li>
     </ul>
 
@@ -1104,10 +1104,10 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
             <tr class="oracle"><th scope="row">PPO (oracle)</th><td>20,480</td><td>100.00</td><td>21.59</td><td class="review-edit">0.337</td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
           </tbody>
           <tbody><tr><th scope="rowgroup" colspan="8">Screwdriver</th></tr>
-            <tr><th scope="row">WISP (ours)</th><td>30.8</td><td><strong>88.13</strong></td><td class="review-edit"><strong>19.84</strong></td><td class="review-edit">0.172</td><td>6.15</td><td class="review-edit">3.892</td><td class="review-edit">10.43</td></tr>
+            <tr><th scope="row">WISP (ours)</th><td>30.8</td><td>88.13</td><td class="review-edit">19.84</td><td class="review-edit">0.172</td><td>6.15</td><td class="review-edit">3.892</td><td class="review-edit">10.43</td></tr>
             <tr><th scope="row">ASPIRE</th><td>18.6</td><td>60.00</td><td class="review-edit">9.13</td><td class="review-edit">0.117</td><td>8.05</td><td class="review-edit">2.510</td><td class="review-edit">8.62</td></tr>
             <tr class="review-edit"><th scope="row">Direct Control</th><td>–</td><td>7.50</td><td>3.22</td><td>2343.2</td><td>–</td><td>–</td><td>–</td></tr>
-            <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>9.4</td><td>93.75</td><td>20.12</td><td>323.0</td><td>–</td><td>5.347</td><td>7.27</td></tr>
+            <tr class="review-edit"><th scope="row">Direct Control (with practice)</th><td>9.4</td><td><strong>93.75</strong></td><td><strong>20.12</strong></td><td>323.0</td><td>–</td><td>5.347</td><td>7.27</td></tr>
             <tr class="oracle"><th scope="row">PPO (oracle)</th><td>275,594</td><td>87.50</td><td class="review-edit">16.74</td><td class="review-edit">0.335</td><td>–</td><td class="review-edit">–</td><td class="review-edit">–</td></tr>
           </tbody>
           <tbody><tr><th scope="rowgroup" colspan="8">Tennis ball + perturbations</th></tr>
