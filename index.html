@@ -902,7 +902,8 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
 
     <p class="review-edit">Rather than using a fixed architecture, Astra chooses the layer widths, memory size, and sensor inputs for each task. On the real hand, the synthesized policies range from a single linear layer for the tennis ball (846 parameters, no hidden layers) to two-hidden-layer networks for the nut and screwdriver (up to 24,819 parameters). Select a task below to inspect its network.</p>
 
-    <div class="net-view review-edit" id="real-networks" aria-label="Final network for each task">
+    <p class="review-edit" id="network-examples-note">The diagrams below show one example policy per task. The network architecture, selected inputs, and weights can vary across independent runs of the same task.</p>
+    <div class="net-view review-edit" id="real-networks" aria-label="Example network for each task" aria-describedby="network-examples-note">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="net-arrow-mem" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#bf602b"/></marker></defs></svg>
       <div class="trace-groups">
         <span class="trace-group">Real world</span><div class="trace-tabs" role="group" aria-label="Real world networks"><button type="button" aria-pressed="true" aria-controls="net-thread">Nut</button><button type="button" aria-pressed="false" aria-controls="net-pvc">PVC pipe</button><button type="button" aria-pressed="false" aria-controls="net-tennis">Tennis ball</button><button type="button" aria-pressed="false" aria-controls="net-bottle">Bottle cap</button><button type="button" aria-pressed="false" aria-controls="net-turn">Turn screwdriver</button><button type="button" aria-pressed="false" aria-controls="net-align">Align screwdriver</button></div>
