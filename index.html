@@ -630,7 +630,7 @@ if (new URLSearchParams(location.search).get('view') === 'clean') document.getEl
               </optgroup>
             </select>
           </div>
-          <p class="prompt-credit review-edit" id="prompt-credit">We co-developed the task prompts with ChatGPT Astra.</p>
+          <p class="prompt-credit review-edit" id="prompt-credit">We co-developed the task prompts with ChatGPT Astra and Claude.</p>
           <div class="prompt-body" id="prompt-instructions">
             <h4>Goal</h4>
             <p data-field="goal">Align the Phillips screwdriver with the screw head and insert the tip into the cross recess.</p>
@@ -1002,7 +1002,9 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
   <div class="copy-col">
     <div class="heading"><h2>Simulation</h2></div>
 
-    <p>We compare WISP against three baselines across three simulated tasks (budget of up to 32 rollouts per session for VLM methods): <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, which uses ChatGPT Astra 6.3 with the same observations to revise explicit Python controller code <a href="#ref-4">[4]</a>; <span class="review-edit"><strong>Direct Control</strong>, where Astra commands fingertip motions in the loop (with simulation paused during VLM decision time);</span> and <strong>PPO (oracle)</strong> <a href="#ref-2">[2]</a>, trained with ground-truth rotation rewards.</p>
+    <p>We compare WISP against three baselines across three simulated tasks (budget of up to 32 rollouts per session for VLM methods): <strong>ASPIRE</strong> <a href="#ref-3">[3]</a>, which uses ChatGPT Astra 6.3 with the same observations to revise explicit Python controller code <a href="#ref-4">[4]</a>; <span class="review-edit"><strong>Direct Control</strong>, where Astra commands fingertip motions in the loop;</span> and <strong>PPO (oracle)</strong> <a href="#ref-2">[2]</a>, trained with ground-truth rotation rewards.</p>
+
+    <p class="review-edit">We pause the simulator during inference for all methods. Each rollout lasts up to 20 seconds of simulated time, regardless of how long the controller takes to respond. WISP, ASPIRE and PPO run a local policy. Only Direct Control waits for Astra to issue commands during a rollout.</p>
 
     <p class="review-edit">In Direct Control (with practice), Astra controls the hand for up to 32 rollouts in one conversation. After each practice rollout, Astra can review recorded camera frames and per-step hand data, as in WISP. It receives no success label, object pose, net rotation, drop flag, or holding time. Astra decides when to begin evaluation, with no preset readiness threshold. After 32 rollouts, evaluation starts automatically. Each of the 16 held-out runs starts from an independent copy of the practice conversation and receives no score feedback.</p>
     <p class="review-edit">In each of the first three videos, all four methods start from the same configuration. Direct Control runs without practice. We replayed its recorded commands, so the rotation shown can differ from the original evaluation.</p>
@@ -1122,7 +1124,7 @@ save_network({"activation": "elu", "history": H, "memory": M, "layers": [(W1, b1
         <div class="sim-notes">
           <p><strong>Bold</strong> marks the best success rate and mean rotation among VLM methods. <span class="review-edit">Mean rotation includes partial turns and excludes dropped balls and screwdrivers. A dash indicates no remaining trials or a metric that does not apply.</span></p>
           <p>Rollouts count policy synthesis or practice attempts (up to 32 per session), or cumulative training rollouts through the matched PPO checkpoint. <span class="review-edit">Direct Control without practice starts evaluation immediately.</span></p>
-          <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we measured the time from receiving a hand observation to requesting the next move or hold, including network and tool delays. For each task and practice condition, we averaged these intervals over all timed commands across 160 evaluation rollouts. We excluded initial commands with no preceding observation. Commands vary in duration. Astra can reuse scripts written during practice to issue multiple commands per model call.</span> Median update time measures policy revision between rollouts.</p>
+          <p><span class="review-edit">For WISP, ASPIRE and PPO, inference measures mean latency from observation to joint targets. For Direct Control, we measured the time from receiving a hand observation to requesting the next move or hold, including network and tool delays. For each task and practice condition, we averaged these intervals over all timed commands across 160 evaluation rollouts. We excluded initial commands with no preceding observation. Commands vary in duration.</span> Median update time measures policy revision between rollouts.</p>
           <p class="review-edit">Practice tokens are means per session over 10 sessions per task. Inference tokens are means per evaluation rollout over 160 rollouts per task and condition, excluding practice. Input includes cached tokens. Only Direct Control calls the VLM during execution. M denotes millions and k denotes thousands.</p>
         </div>
       </details>
